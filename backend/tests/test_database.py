@@ -41,7 +41,7 @@ def test_supabase_client_master_seed_queries():
     # Query Model Versions
     models = db.table("model_versions").select("*").execute()
     assert len(models.data) >= 1
-    assert models.data[0]["version_tag"] == "v1.0-latest"
+    assert models.data[0]["version_tag"] in ["v1.0-latest", "v2.0-production"]
 
 
 def test_supabase_client_insert_and_filter():

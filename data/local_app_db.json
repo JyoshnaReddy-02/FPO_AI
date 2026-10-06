@@ -1,0 +1,768 @@
+{
+  "crops": [
+    {
+      "id": "d0000000-0000-0000-0000-000000000001",
+      "name": "Paddy (Rice)",
+      "category": "Cereal",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 2.5,
+      "typical_max_yield": 7.0
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000002",
+      "name": "Maize (Corn)",
+      "category": "Cereal",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 2.0,
+      "typical_max_yield": 7.5
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000003",
+      "name": "Groundnut (Peanut)",
+      "category": "Oilseed",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 1.0,
+      "typical_max_yield": 3.5
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000004",
+      "name": "Blackgram (Urad)",
+      "category": "Pulse",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 0.4,
+      "typical_max_yield": 1.6
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000005",
+      "name": "Greengram (Moong)",
+      "category": "Pulse",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 0.4,
+      "typical_max_yield": 1.4
+    },
+    {
+      "id": "d0000000-0000-0000-0000-000000000006",
+      "name": "Cotton",
+      "category": "Fiber",
+      "yield_unit": "tonnes/ha",
+      "typical_min_yield": 0.8,
+      "typical_max_yield": 3.2
+    }
+  ],
+  "states": [
+    {
+      "id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Tamil Nadu",
+      "code": "TN",
+      "country": "India"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000002",
+      "name": "Andhra Pradesh",
+      "code": "AP",
+      "country": "India"
+    },
+    {
+      "id": "a0000000-0000-0000-0000-000000000003",
+      "name": "Karnataka",
+      "code": "KA",
+      "country": "India"
+    }
+  ],
+  "districts": [
+    {
+      "id": "b0000000-0000-0000-0000-000000000001",
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Thanjavur",
+      "code": "TN-THJ"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000002",
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Tiruvarur",
+      "code": "TN-TVR"
+    },
+    {
+      "id": "b0000000-0000-0000-0000-000000000004",
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "name": "Coimbatore",
+      "code": "TN-CBE"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "c0000000-0000-0000-0000-000000000001",
+      "name": "Kharif",
+      "code": "KHARIF"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000002",
+      "name": "Rabi",
+      "code": "RABI"
+    },
+    {
+      "id": "c0000000-0000-0000-0000-000000000004",
+      "name": "Kuruvai",
+      "code": "KURUVAI"
+    }
+  ],
+  "model_versions": [
+    {
+      "id": "e0000000-0000-0000-0000-000000000001",
+      "version_tag": "v2.0-production",
+      "algorithm": "Ridge(alpha=0.01)",
+      "is_active": true,
+      "metrics_snapshot": {
+        "mae": 0.3605,
+        "rmse": 0.4793,
+        "r2": 0.937,
+        "mape": "12.48%"
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "user_id": "test_user_001",
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.5,
+      "predicted_production_tonnes": 13.5,
+      "estimated_demand_tonnes": 11.0,
+      "potential_surplus_tonnes": 2.5,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 22.7,
+      "feature_snapshot": {
+        "rainfall_mm": 900
+      },
+      "id": "6088ceef-e98c-4297-9d96-8521dddac0c2",
+      "created_at": "2026-10-06T17:22:00.659991+00:00"
+    },
+    {
+      "id": "pred_79e2ea898710",
+      "user_id": "usr_e2e_farmer_01",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.86,
+      "predicted_production_tonnes": 14.58,
+      "estimated_demand_tonnes": 11.55,
+      "potential_surplus_tonnes": 3.03,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 26.2,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kharif",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 950.0,
+        "temp_max_c": 33.5,
+        "temp_min_c": 23.0,
+        "humidity_pct": 78.0,
+        "soil_ph": 6.8,
+        "soil_nitrogen": 210.0,
+        "soil_phosphorus": 22.0,
+        "soil_potassium": 280.0,
+        "soil_oc_pct": 0.65,
+        "hist_yield_lag_mean": 4.65,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:22:01.082170+00:00"
+    },
+    {
+      "id": "pred_c3dfb11d8bc3",
+      "user_id": "usr_test_farmer",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.52,
+      "predicted_production_tonnes": 13.56,
+      "estimated_demand_tonnes": 11.55,
+      "potential_surplus_tonnes": 2.01,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 17.4,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kuruvai",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 980.0,
+        "temp_max_c": 33.5,
+        "temp_min_c": 23.2,
+        "humidity_pct": 76.0,
+        "soil_ph": 6.8,
+        "soil_nitrogen": 240.0,
+        "soil_phosphorus": 18.0,
+        "soil_potassium": 280.0,
+        "soil_oc_pct": 0.65,
+        "hist_yield_lag_mean": 4.65,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:22:01.870488+00:00"
+    },
+    {
+      "id": "pred_c2f814658440",
+      "user_id": "usr_lookup_test",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 4.0,
+      "predicted_yield_t_per_ha": 3.26,
+      "predicted_production_tonnes": 13.04,
+      "estimated_demand_tonnes": 6.8,
+      "potential_surplus_tonnes": 6.24,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 91.8,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Coimbatore",
+        "crop": "Cotton",
+        "season": "Kharif",
+        "cultivated_area_ha": 4.0,
+        "rainfall_mm": 680.0,
+        "temp_max_c": 31.8,
+        "temp_min_c": 21.5,
+        "humidity_pct": 65.0,
+        "soil_ph": 7.4,
+        "soil_nitrogen": 260.0,
+        "soil_phosphorus": 22.0,
+        "soil_potassium": 310.0,
+        "soil_oc_pct": 0.72,
+        "hist_yield_lag_mean": 4.8,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:22:02.013352+00:00"
+    },
+    {
+      "user_id": "test_user_001",
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.5,
+      "predicted_production_tonnes": 13.5,
+      "estimated_demand_tonnes": 11.0,
+      "potential_surplus_tonnes": 2.5,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 22.7,
+      "feature_snapshot": {
+        "rainfall_mm": 900
+      },
+      "id": "5f3ac5cf-5f8a-4295-a0e6-a15117140704",
+      "created_at": "2026-10-06T17:23:23.648754+00:00"
+    },
+    {
+      "id": "pred_29df697a7863",
+      "user_id": "usr_e2e_farmer_01",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.86,
+      "predicted_production_tonnes": 14.58,
+      "estimated_demand_tonnes": 11.55,
+      "potential_surplus_tonnes": 3.03,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 26.2,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kharif",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 950.0,
+        "temp_max_c": 33.5,
+        "temp_min_c": 23.0,
+        "humidity_pct": 78.0,
+        "soil_ph": 6.8,
+        "soil_nitrogen": 210.0,
+        "soil_phosphorus": 22.0,
+        "soil_potassium": 280.0,
+        "soil_oc_pct": 0.65,
+        "hist_yield_lag_mean": 4.65,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:23:23.740712+00:00"
+    },
+    {
+      "id": "pred_899e4222ce92",
+      "user_id": "usr_test_farmer",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.52,
+      "predicted_production_tonnes": 13.56,
+      "estimated_demand_tonnes": 11.55,
+      "potential_surplus_tonnes": 2.01,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 17.4,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kuruvai",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 980.0,
+        "temp_max_c": 33.5,
+        "temp_min_c": 23.2,
+        "humidity_pct": 76.0,
+        "soil_ph": 6.8,
+        "soil_nitrogen": 240.0,
+        "soil_phosphorus": 18.0,
+        "soil_potassium": 280.0,
+        "soil_oc_pct": 0.65,
+        "hist_yield_lag_mean": 4.65,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:23:23.897723+00:00"
+    },
+    {
+      "id": "pred_abafb2195d2d",
+      "user_id": "usr_lookup_test",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 4.0,
+      "predicted_yield_t_per_ha": 3.26,
+      "predicted_production_tonnes": 13.04,
+      "estimated_demand_tonnes": 6.8,
+      "potential_surplus_tonnes": 6.24,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 91.8,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Coimbatore",
+        "crop": "Cotton",
+        "season": "Kharif",
+        "cultivated_area_ha": 4.0,
+        "rainfall_mm": 680.0,
+        "temp_max_c": 31.8,
+        "temp_min_c": 21.5,
+        "humidity_pct": 65.0,
+        "soil_ph": 7.4,
+        "soil_nitrogen": 260.0,
+        "soil_phosphorus": 22.0,
+        "soil_potassium": 310.0,
+        "soil_oc_pct": 0.72,
+        "hist_yield_lag_mean": 4.8,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-06T17:23:23.924033+00:00"
+    }
+  ],
+  "crop_listings": [
+    {
+      "id": "list_001",
+      "user_id": "usr_farmer_001",
+      "crop": "Paddy (Rice)",
+      "variety": "Ponni BPT 5204",
+      "available_quantity_tonnes": 45.0,
+      "min_order_quantity_tonnes": 5.0,
+      "price_per_tonne_inr": 28500.0,
+      "harvest_window": "Oct 2026 - Nov 2026",
+      "certified_organic": true,
+      "quality_grade": "Grade A Export",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Thanjavur",
+      "fpo_name": "Thanjavur Delta Organic Farmer Co.",
+      "created_at": "2026-10-06T10:00:00Z"
+    },
+    {
+      "id": "list_002",
+      "user_id": "usr_farmer_002",
+      "crop": "Cotton",
+      "variety": "MCU 5 Long Staple",
+      "available_quantity_tonnes": 20.0,
+      "min_order_quantity_tonnes": 2.0,
+      "price_per_tonne_inr": 64000.0,
+      "harvest_window": "Nov 2026",
+      "certified_organic": false,
+      "quality_grade": "Super Standard",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "fpo_name": "Coimbatore Cotton & Pulse Federation",
+      "created_at": "2026-10-06T11:00:00Z"
+    },
+    {
+      "id": "list_003",
+      "user_id": "usr_farmer_003",
+      "crop": "Blackgram (Urad)",
+      "variety": "LBG 752",
+      "available_quantity_tonnes": 18.5,
+      "min_order_quantity_tonnes": 3.0,
+      "price_per_tonne_inr": 82000.0,
+      "harvest_window": "Dec 2026",
+      "certified_organic": true,
+      "quality_grade": "Grade A Export",
+      "status": "active",
+      "state": "Andhra Pradesh",
+      "district": "East Godavari",
+      "fpo_name": "Godavari Delta Growers Society",
+      "created_at": "2026-10-06T12:00:00Z"
+    },
+    {
+      "id": "list_c8b30955",
+      "user_id": "usr_e2e_farmer_01",
+      "crop": "Paddy (Rice)",
+      "variety": "Ponni BPT 5204",
+      "available_quantity_tonnes": 14.0,
+      "min_order_quantity_tonnes": 2.0,
+      "price_per_tonne_inr": 29000.0,
+      "harvest_window": "Nov 2026",
+      "certified_organic": true,
+      "quality_grade": "Grade A Export",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Thanjavur",
+      "fpo_name": "Thanjavur Delta Organic Collective",
+      "created_at": "2026-10-06T17:22:01.127192+00:00"
+    },
+    {
+      "id": "list_6db586a5",
+      "user_id": "usr_farmer_099",
+      "crop": "Maize (Corn)",
+      "variety": "CO 6 Hybrid",
+      "available_quantity_tonnes": 30.0,
+      "min_order_quantity_tonnes": 5.0,
+      "price_per_tonne_inr": 21500.0,
+      "harvest_window": "Nov 2026",
+      "certified_organic": false,
+      "quality_grade": "Grade A Industrial",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Salem",
+      "fpo_name": "Salem Maize Growers Collective",
+      "created_at": "2026-10-06T17:22:01.411558+00:00"
+    },
+    {
+      "id": "list_a3ae1312",
+      "user_id": "usr_e2e_farmer_01",
+      "crop": "Paddy (Rice)",
+      "variety": "Ponni BPT 5204",
+      "available_quantity_tonnes": 14.0,
+      "min_order_quantity_tonnes": 2.0,
+      "price_per_tonne_inr": 29000.0,
+      "harvest_window": "Nov 2026",
+      "certified_organic": true,
+      "quality_grade": "Grade A Export",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Thanjavur",
+      "fpo_name": "Thanjavur Delta Organic Collective",
+      "created_at": "2026-10-06T17:23:23.753219+00:00"
+    },
+    {
+      "id": "list_02da0821",
+      "user_id": "usr_farmer_099",
+      "crop": "Maize (Corn)",
+      "variety": "CO 6 Hybrid",
+      "available_quantity_tonnes": 30.0,
+      "min_order_quantity_tonnes": 5.0,
+      "price_per_tonne_inr": 21500.0,
+      "harvest_window": "Nov 2026",
+      "certified_organic": false,
+      "quality_grade": "Grade A Industrial",
+      "status": "active",
+      "state": "Tamil Nadu",
+      "district": "Salem",
+      "fpo_name": "Salem Maize Growers Collective",
+      "created_at": "2026-10-06T17:23:23.813375+00:00"
+    }
+  ],
+  "buyer_requests": [
+    {
+      "id": "rfq_4ea35500",
+      "buyer_id": "usr_e2e_buyer_01",
+      "listing_id": "list_c8b30955",
+      "seller_id": "usr_e2e_farmer_01",
+      "crop": "Paddy (Rice)",
+      "fpo_name": "Thanjavur Delta Organic Collective",
+      "requested_quantity_tonnes": 5.0,
+      "offered_price_per_tonne_inr": 28500.0,
+      "delivery_terms": "Aggregated FPO collection center, Thanjavur",
+      "status": "accepted",
+      "created_at": "2026-10-06T17:22:01.164123+00:00",
+      "updated_at": "2026-10-06T17:22:01.191068+00:00"
+    },
+    {
+      "id": "rfq_cb13cf47",
+      "buyer_id": "usr_buyer_999",
+      "listing_id": "list_001",
+      "seller_id": "usr_farmer_001",
+      "crop": "Paddy (Rice)",
+      "fpo_name": "Thanjavur Delta Organic Farmer Co.",
+      "requested_quantity_tonnes": 10.0,
+      "offered_price_per_tonne_inr": 28000.0,
+      "delivery_terms": "Door delivery to warehouse, Trichy",
+      "status": "accepted",
+      "created_at": "2026-10-06T17:22:01.473707+00:00",
+      "updated_at": "2026-10-06T17:22:01.512790+00:00"
+    },
+    {
+      "id": "rfq_588147d7",
+      "buyer_id": "usr_e2e_buyer_01",
+      "listing_id": "list_a3ae1312",
+      "seller_id": "usr_e2e_farmer_01",
+      "crop": "Paddy (Rice)",
+      "fpo_name": "Thanjavur Delta Organic Collective",
+      "requested_quantity_tonnes": 5.0,
+      "offered_price_per_tonne_inr": 28500.0,
+      "delivery_terms": "Aggregated FPO collection center, Thanjavur",
+      "status": "accepted",
+      "created_at": "2026-10-06T17:23:23.761562+00:00",
+      "updated_at": "2026-10-06T17:23:23.771014+00:00"
+    },
+    {
+      "id": "rfq_d4618e5f",
+      "buyer_id": "usr_buyer_999",
+      "listing_id": "list_001",
+      "seller_id": "usr_farmer_001",
+      "crop": "Paddy (Rice)",
+      "fpo_name": "Thanjavur Delta Organic Farmer Co.",
+      "requested_quantity_tonnes": 10.0,
+      "offered_price_per_tonne_inr": 28000.0,
+      "delivery_terms": "Door delivery to warehouse, Trichy",
+      "status": "accepted",
+      "created_at": "2026-10-06T17:23:23.828472+00:00",
+      "updated_at": "2026-10-06T17:23:23.839585+00:00"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_8523866b",
+      "listing_id": "list_c8b30955",
+      "buyer_request_id": "rfq_4ea35500",
+      "seller_id": "usr_e2e_farmer_01",
+      "buyer_id": "usr_e2e_buyer_01",
+      "crop": "Paddy (Rice)",
+      "final_quantity_tonnes": 5.0,
+      "final_price_per_tonne_inr": 28500.0,
+      "total_amount_inr": 142500.0,
+      "status": "agreed",
+      "settlement_terms": "Mutual settlement on delivery; peer-to-peer verification",
+      "created_at": "2026-10-06T17:22:01.195681+00:00"
+    },
+    {
+      "id": "tx_cdf30195",
+      "listing_id": "list_001",
+      "buyer_request_id": "rfq_cb13cf47",
+      "seller_id": "usr_farmer_001",
+      "buyer_id": "usr_buyer_999",
+      "crop": "Paddy (Rice)",
+      "final_quantity_tonnes": 10.0,
+      "final_price_per_tonne_inr": 28000.0,
+      "total_amount_inr": 280000.0,
+      "status": "agreed",
+      "settlement_terms": "Mutual settlement on delivery; peer-to-peer verification",
+      "created_at": "2026-10-06T17:22:01.518136+00:00"
+    },
+    {
+      "id": "tx_1bc8ca41",
+      "listing_id": "list_a3ae1312",
+      "buyer_request_id": "rfq_588147d7",
+      "seller_id": "usr_e2e_farmer_01",
+      "buyer_id": "usr_e2e_buyer_01",
+      "crop": "Paddy (Rice)",
+      "final_quantity_tonnes": 5.0,
+      "final_price_per_tonne_inr": 28500.0,
+      "total_amount_inr": 142500.0,
+      "status": "agreed",
+      "settlement_terms": "Mutual settlement on delivery; peer-to-peer verification",
+      "created_at": "2026-10-06T17:23:23.773020+00:00"
+    },
+    {
+      "id": "tx_b0274c0f",
+      "listing_id": "list_001",
+      "buyer_request_id": "rfq_d4618e5f",
+      "seller_id": "usr_farmer_001",
+      "buyer_id": "usr_buyer_999",
+      "crop": "Paddy (Rice)",
+      "final_quantity_tonnes": 10.0,
+      "final_price_per_tonne_inr": 28000.0,
+      "total_amount_inr": 280000.0,
+      "status": "agreed",
+      "settlement_terms": "Mutual settlement on delivery; peer-to-peer verification",
+      "created_at": "2026-10-06T17:23:23.840637+00:00"
+    }
+  ],
+  "activity_logs": [
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_79e2ea898710",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "district": "Thanjavur",
+        "predicted_yield": 4.86,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "8f6d7e0d-f80f-4b44-8106-364cb39186ca",
+      "created_at": "2026-10-06T17:22:01.085629+00:00"
+    },
+    {
+      "action_type": "LISTING_PUBLISHED",
+      "entity_type": "CROP_LISTING",
+      "entity_id": "list_c8b30955",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "quantity": 14.0
+      },
+      "id": "f83e6ec9-bc63-4647-b122-bebd5656d6c4",
+      "created_at": "2026-10-06T17:22:01.130296+00:00"
+    },
+    {
+      "action_type": "LISTING_PUBLISHED",
+      "entity_type": "CROP_LISTING",
+      "entity_id": "list_6db586a5",
+      "details": {
+        "crop": "Maize (Corn)",
+        "quantity": 30.0
+      },
+      "id": "953af57b-4aa0-4c14-a513-7bdad3aaa012",
+      "created_at": "2026-10-06T17:22:01.417087+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_c3dfb11d8bc3",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "district": "Thanjavur",
+        "predicted_yield": 4.52,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "35acf4c8-eafc-49e7-b158-53e828830362",
+      "created_at": "2026-10-06T17:22:01.873954+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_c2f814658440",
+      "details": {
+        "crop": "Cotton",
+        "district": "Coimbatore",
+        "predicted_yield": 3.26,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "e3bbe575-8c65-4c52-9b09-7880cffb8eff",
+      "created_at": "2026-10-06T17:22:02.021749+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_29df697a7863",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "district": "Thanjavur",
+        "predicted_yield": 4.86,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "306ed96b-7424-4cd9-9456-ec2202664412",
+      "created_at": "2026-10-06T17:23:23.744985+00:00"
+    },
+    {
+      "action_type": "LISTING_PUBLISHED",
+      "entity_type": "CROP_LISTING",
+      "entity_id": "list_a3ae1312",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "quantity": 14.0
+      },
+      "id": "4462e1e8-89d1-41c2-b7f9-5aafc594ff7f",
+      "created_at": "2026-10-06T17:23:23.753219+00:00"
+    },
+    {
+      "action_type": "LISTING_PUBLISHED",
+      "entity_type": "CROP_LISTING",
+      "entity_id": "list_02da0821",
+      "details": {
+        "crop": "Maize (Corn)",
+        "quantity": 30.0
+      },
+      "id": "2930ef3a-258b-4aa3-8043-887faa380ba5",
+      "created_at": "2026-10-06T17:23:23.813375+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_899e4222ce92",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "district": "Thanjavur",
+        "predicted_yield": 4.52,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "99c5a5e5-9f69-419e-833b-b97f842b7a46",
+      "created_at": "2026-10-06T17:23:23.900851+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_abafb2195d2d",
+      "details": {
+        "crop": "Cotton",
+        "district": "Coimbatore",
+        "predicted_yield": 3.26,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "dab214d7-3e4c-433c-a069-34054acd9f37",
+      "created_at": "2026-10-06T17:23:23.924033+00:00"
+    }
+  ],
+  "notifications": [
+    {
+      "user_id": "usr_e2e_farmer_01",
+      "title": "New Buyer Inquiry for Paddy (Rice)",
+      "message": "Buyer requested 5.0 tonnes at \u20b928500.0/t.",
+      "notification_type": "inquiry",
+      "id": "ad948963-cdda-4c8a-81c7-a2e1e5832bb3",
+      "created_at": "2026-10-06T17:22:01.168498+00:00"
+    },
+    {
+      "user_id": "usr_farmer_001",
+      "title": "New Buyer Inquiry for Paddy (Rice)",
+      "message": "Buyer requested 10.0 tonnes at \u20b928000.0/t.",
+      "notification_type": "inquiry",
+      "id": "e054b08b-2a1d-4d6e-b5db-6d623095c1f0",
+      "created_at": "2026-10-06T17:22:01.478491+00:00"
+    },
+    {
+      "user_id": "usr_e2e_farmer_01",
+      "title": "New Buyer Inquiry for Paddy (Rice)",
+      "message": "Buyer requested 5.0 tonnes at \u20b928500.0/t.",
+      "notification_type": "inquiry",
+      "id": "c14af8a9-0880-420a-b8d9-b0aa6a130954",
+      "created_at": "2026-10-06T17:23:23.761562+00:00"
+    },
+    {
+      "user_id": "usr_farmer_001",
+      "title": "New Buyer Inquiry for Paddy (Rice)",
+      "message": "Buyer requested 10.0 tonnes at \u20b928000.0/t.",
+      "notification_type": "inquiry",
+      "id": "70f6ec8a-7c29-488c-956d-c93dcb4d7e6d",
+      "created_at": "2026-10-06T17:23:23.830074+00:00"
+    }
+  ]
+}

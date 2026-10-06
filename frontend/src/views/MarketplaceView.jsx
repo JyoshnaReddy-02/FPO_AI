@@ -202,17 +202,17 @@ export const MarketplaceView = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-emerald-800/80 text-emerald-200 text-xs font-semibold flex items-center space-x-1.5 shadow-xs">
               <ShoppingBag className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Direct Agricultural B2B Marketplace</span>
+              <span>{t('marketplace.headerBadge')}</span>
             </span>
             <span className="text-xs text-emerald-300">
-              Collective Bargaining • Zero Intermediary Fees
+              {t('marketplace.headerSub')}
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            FPO Harvest Directory & Order Fulfillment
+            {t('marketplace.title')}
           </h1>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-2xl">
-            Browse verified farmer producer collective inventories, submit purchase RFQs, and fulfill contracts transparently.
+            {t('marketplace.subtitle')}
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export const MarketplaceView = () => {
             className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all transform hover:scale-105"
           >
             <Plus className="w-4 h-4" />
-            <span>Post Produce Batch</span>
+            <span>{t('marketplace.postProduceBatch')}</span>
           </button>
         </div>
       </div>
@@ -238,7 +238,7 @@ export const MarketplaceView = () => {
           }`}
         >
           <ShoppingBag className="w-4 h-4" />
-          <span>Browse Available Harvests ({listings.length})</span>
+          <span>{t('marketplace.browseHarvests')} ({listings.length})</span>
         </button>
 
         <button
@@ -250,7 +250,7 @@ export const MarketplaceView = () => {
           }`}
         >
           <Clock className="w-4 h-4" />
-          <span>Purchase Inquiries & RFQs ({requests.length})</span>
+          <span>{t('marketplace.purchaseRFQs')} ({requests.length})</span>
         </button>
 
         <button
@@ -262,7 +262,7 @@ export const MarketplaceView = () => {
           }`}
         >
           <Truck className="w-4 h-4" />
-          <span>Fulfillment Ledger ({transactions.length})</span>
+          <span>{t('marketplace.fulfillmentLedger')} ({transactions.length})</span>
         </button>
 
         <button
@@ -274,7 +274,7 @@ export const MarketplaceView = () => {
           }`}
         >
           <Plus className="w-4 h-4" />
-          <span>Publish New Listing</span>
+          <span>{t('marketplace.publishNew')}</span>
         </button>
       </div>
 
@@ -288,7 +288,7 @@ export const MarketplaceView = () => {
                 <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Search by crop, variety, or FPO organization..."
+                  placeholder={t('marketplace.searchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500"
@@ -298,7 +298,7 @@ export const MarketplaceView = () => {
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
               >
-                Search
+                {t('common.search')}
               </button>
             </form>
 
@@ -308,7 +308,7 @@ export const MarketplaceView = () => {
                 onChange={(e) => setSelectedCrop(e.target.value)}
                 className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold"
               >
-                <option value="All">All Crops</option>
+                <option value="All">{t('marketplace.allCrops')}</option>
                 {CROPS_MASTER.map((c) => (
                   <option key={c.id} value={c.name}>{c.name}</option>
                 ))}
@@ -321,14 +321,14 @@ export const MarketplaceView = () => {
                   onChange={(e) => setOrganicOnly(e.target.checked)}
                   className="rounded text-emerald-600 focus:ring-emerald-500"
                 />
-                <span>🌿 Organic Only</span>
+                <span>🌿 {t('marketplace.organicOnly')}</span>
               </label>
 
               <button
                 onClick={loadData}
                 disabled={loading}
                 className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-                title="Refresh listings"
+                title={t('common.refresh')}
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -357,7 +357,7 @@ export const MarketplaceView = () => {
                       {item.certified_organic && (
                         <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center space-x-1">
                           <Sparkles className="w-3 h-3 text-emerald-500" />
-                          <span>Certified Organic</span>
+                          <span>{t('marketplace.organicOnly')}</span>
                         </span>
                       )}
                     </div>
@@ -371,29 +371,29 @@ export const MarketplaceView = () => {
                         <span>{item.district}, {item.state}</span>
                       </p>
                       {item.variety && (
-                        <p className="text-[11px] text-slate-400 mt-1">Cultivar: {item.variety} • {item.quality_grade}</p>
+                        <p className="text-[11px] text-slate-400 mt-1">{t('farmer.cultivar')}: {item.variety} • {item.quality_grade}</p>
                       )}
                     </div>
 
                     <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl space-y-2 text-xs">
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Available Volume:</span>
+                        <span className="text-slate-500">{t('marketplace.availableVolume')}:</span>
                         <span className="font-extrabold text-slate-900 dark:text-white font-mono">
-                          {item.available_quantity_tonnes} Tonnes
+                          {item.available_quantity_tonnes} {t('common.tonnes')}
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Min. Order:</span>
+                        <span className="text-slate-500">{t('marketplace.minOrder')}:</span>
                         <span className="font-mono text-slate-600 dark:text-slate-300">{item.min_order_quantity_tonnes}t</span>
                       </div>
                       <div className="flex justify-between items-center pt-1 border-t border-slate-200 dark:border-slate-700">
-                        <span className="text-slate-500">Price / Tonne:</span>
+                        <span className="text-slate-500">{t('marketplace.pricePerTonne')}:</span>
                         <span className="font-black text-emerald-600 dark:text-emerald-400 font-mono text-sm">
                           ₹{item.price_per_tonne_inr.toLocaleString()}
                         </span>
                       </div>
                       <div className="flex justify-between items-center text-[11px] text-slate-500">
-                        <span>Harvest Window:</span>
+                        <span>{t('marketplace.harvestWindow')}:</span>
                         <span className="font-medium text-slate-700 dark:text-slate-300">{item.harvest_window}</span>
                       </div>
                     </div>
@@ -404,7 +404,7 @@ export const MarketplaceView = () => {
                     className="w-full py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-xs"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Submit Purchase RFQ</span>
+                    <span>{t('marketplace.submitRFQ')}</span>
                   </button>
                 </div>
               ))}
@@ -725,7 +725,7 @@ export const MarketplaceView = () => {
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  Submit Purchase RFQ
+                  {t('marketplace.submitRFQ')}
                 </h3>
                 <p className="text-xs text-slate-500">{selectedListingForRFQ.crop} • {selectedListingForRFQ.fpo_name}</p>
               </div>
@@ -740,7 +740,7 @@ export const MarketplaceView = () => {
             <form onSubmit={handleSubmitRFQ} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                  Desired Volume (Tonnes) [Min: {selectedListingForRFQ.min_order_quantity_tonnes}t, Max: {selectedListingForRFQ.available_quantity_tonnes}t]
+                  {t('marketplace.desiredVolume')} [Min: {selectedListingForRFQ.min_order_quantity_tonnes}t, Max: {selectedListingForRFQ.available_quantity_tonnes}t]
                 </label>
                 <input
                   type="number"
@@ -756,7 +756,7 @@ export const MarketplaceView = () => {
 
               <div>
                 <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                  Offered Price (INR / Tonne) [Listing Price: ₹{selectedListingForRFQ.price_per_tonne_inr.toLocaleString()}]
+                  {t('marketplace.offeredPrice')} [Listing: ₹{selectedListingForRFQ.price_per_tonne_inr.toLocaleString()}]
                 </label>
                 <input
                   type="number"
@@ -770,7 +770,7 @@ export const MarketplaceView = () => {
 
               <div>
                 <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                  Delivery & Settlement Terms
+                  {t('marketplace.deliveryTerms')}
                 </label>
                 <textarea
                   rows="2"
@@ -782,7 +782,7 @@ export const MarketplaceView = () => {
 
               <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-1">
                 <div className="flex justify-between text-slate-500">
-                  <span>Estimated Total Amount:</span>
+                  <span>{t('marketplace.estimatedTotal')}:</span>
                   <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
                     ₹{((parseFloat(rfqQuantity) || 0) * (parseFloat(rfqPrice) || 0)).toLocaleString()}
                   </span>
@@ -795,7 +795,7 @@ export const MarketplaceView = () => {
                   onClick={() => setSelectedListingForRFQ(null)}
                   className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </button>
                 <button
                   type="submit"
@@ -803,7 +803,7 @@ export const MarketplaceView = () => {
                   className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center space-x-1.5 shadow-md"
                 >
                   {submittingRFQ ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                  <span>{submittingRFQ ? 'Submitting...' : 'Send RFQ to FPO'}</span>
+                  <span>{submittingRFQ ? 'Submitting...' : t('marketplace.sendRfqToFpo')}</span>
                 </button>
               </div>
             </form>

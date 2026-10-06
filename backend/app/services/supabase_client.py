@@ -29,9 +29,10 @@ class APIResponse:
 
 class MockTableQuery:
     """Query builder mimicking Supabase postgrest-py syntax."""
-    def __init__(self, table_name: str, store: Dict[str, List[Dict[str, Any]]]):
+    def __init__(self, table_name: str, store: Dict[str, List[Dict[str, Any]]], save_callback=None):
         self.table_name = table_name
         self.store = store
+        self.save_callback = save_callback
         self._filters = []
         self._limit_count: Optional[int] = None
         self._order_col: Optional[str] = None
@@ -83,6 +84,8 @@ class MockTableQuery:
                     new_row["created_at"] = datetime.now(timezone.utc).isoformat()
                 records.append(new_row)
                 inserted.append(new_row)
+            if self.save_callback:
+                self.save_callback()
             return APIResponse(data=inserted)
 
         # Filter
@@ -96,6 +99,8 @@ class MockTableQuery:
                 r.update(self._payload)
                 r["updated_at"] = datetime.now(timezone.utc).isoformat()
                 updated.append(r)
+            if self.save_callback:
+                self.save_callback()
             return APIResponse(data=updated)
 
         if self._action == "delete":
@@ -103,6 +108,8 @@ class MockTableQuery:
             for d in deleted:
                 if d in records:
                     records.remove(d)
+            if self.save_callback:
+                self.save_callback()
             return APIResponse(data=deleted)
 
         # Select / Sort / Limit
@@ -117,10 +124,26 @@ class MockTableQuery:
         return APIResponse(data=results)
 
 
+import json
+from pathlib import Path
+
+DB_STORE_PATH = Path(__file__).resolve().parent.parent.parent.parent / "data" / "local_app_db.json"
+
+
 class MockSupabaseClient:
-    """In-memory Supabase client pre-populated with master seed data."""
+    """In-memory and file-backed Supabase client pre-populated with master seed data."""
     def __init__(self):
-        self.store: Dict[str, List[Dict[str, Any]]] = {
+        self.store: Dict[str, List[Dict[str, Any]]] = self._load_or_init()
+
+    def _load_or_init(self) -> Dict[str, List[Dict[str, Any]]]:
+        if DB_STORE_PATH.exists():
+            try:
+                with open(DB_STORE_PATH, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
+
+        default_store = {
             "crops": [
                 {"id": "d0000000-0000-0000-0000-000000000001", "name": "Paddy (Rice)", "category": "Cereal", "yield_unit": "tonnes/ha", "typical_min_yield": 2.5, "typical_max_yield": 7.0},
                 {"id": "d0000000-0000-0000-0000-000000000002", "name": "Maize (Corn)", "category": "Cereal", "yield_unit": "tonnes/ha", "typical_min_yield": 2.0, "typical_max_yield": 7.5},
@@ -147,20 +170,35 @@ class MockSupabaseClient:
             "model_versions": [
                 {
                     "id": "e0000000-0000-0000-0000-000000000001",
-                    "version_tag": "v1.0-latest",
-                    "algorithm": "XGBoostRegressor",
+                    "version_tag": "v2.0-production",
+                    "algorithm": "Ridge(alpha=0.01)",
                     "is_active": True,
-                    "metrics_snapshot": {"mae": 0.382, "rmse": 0.514, "r2": 0.841, "mape": "8.4%"},
+                    "metrics_snapshot": {"mae": 0.3605, "rmse": 0.4793, "r2": 0.937, "mape": "12.48%"},
                 }
             ],
             "predictions": [],
             "crop_listings": [],
             "buyer_requests": [],
+            "transactions": [],
             "activity_logs": [],
         }
+        self._save(default_store)
+        return default_store
 
-    def table(self, table_name: str) -> MockTableQuery:
-        return MockTableQuery(table_name, self.store)
+    def _save(self, store_to_save: Optional[Dict[str, Any]] = None):
+        try:
+            data = store_to_save or self.store
+            DB_STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            with open(DB_STORE_PATH, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
+        except Exception:
+            pass
+
+    def save(self):
+        self._save()
+
+    def table(self, table_name: str) -> 'MockTableQuery':
+        return MockTableQuery(table_name, self.store, self.save)
 
 
 _mock_client_instance = MockSupabaseClient()

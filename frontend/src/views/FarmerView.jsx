@@ -165,7 +165,7 @@ export const FarmerView = ({ setCurrentView }) => {
             {t('common.welcome')}, {user.name}
           </h1>
           <p className="text-emerald-100 text-xs sm:text-sm">
-            Explainable AI decision cockpit for your farm plots and collective produce listings.
+            {t('farmer.welcomeSubtitle')}
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export const FarmerView = ({ setCurrentView }) => {
             className="flex-1 sm:flex-initial flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-colors"
           >
             <Volume2 className="w-4 h-4" />
-            <span>{t('common.ttsListen')} (Audio Report)</span>
+            <span>{t('farmer.audioReport')}</span>
           </button>
           
           <button
@@ -185,7 +185,7 @@ export const FarmerView = ({ setCurrentView }) => {
             className="flex-1 sm:flex-initial flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md transition-colors"
           >
             <Plus className="w-4 h-4" />
-            <span>Add Plot & Forecast</span>
+            <span>{t('farmer.addPlotForecast')}</span>
           </button>
         </div>
       </div>
@@ -194,53 +194,53 @@ export const FarmerView = ({ setCurrentView }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
-            <span>Total Cultivated Area</span>
+            <span>{t('farmer.totalArea')}</span>
             <MapPin className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalArea} <span className="text-xs font-semibold text-slate-500">Hectares</span>
+            {totalArea} <span className="text-xs font-semibold text-slate-500">{t('common.hectares')}</span>
           </div>
           <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-            {activeCrops.length} Active Farm Plots
+            {activeCrops.length} {t('farmer.activePlots')}
           </div>
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
-            <span>Predicted Total Production</span>
+            <span>{t('farmer.predictedProduction')}</span>
             <TrendingUp className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalProduction} <span className="text-xs font-semibold text-slate-500">Tonnes</span>
+            {totalProduction} <span className="text-xs font-semibold text-slate-500">{t('common.tonnes')}</span>
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400">
-            Formula: Yield (t/ha) × Area (ha)
+            {t('farmer.formulaProduction')}
           </div>
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
-            <span>Estimated Local Demand</span>
+            <span>{t('farmer.estimatedLocalDemand')}</span>
             <Layers className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalDemand} <span className="text-xs font-semibold text-slate-500">Tonnes</span>
+            {totalDemand} <span className="text-xs font-semibold text-slate-500">{t('common.tonnes')}</span>
           </div>
           <div className="text-[11px] text-amber-600 font-medium">
-            Strictly: "Estimated Demand"
+            {t('farmer.strictlyDemand')}
           </div>
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
-            <span>Market Risk Status</span>
+            <span>{t('farmer.marketRisk')}</span>
             <AlertTriangle className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-lg font-black text-amber-600 dark:text-amber-400">
-            Potential Surplus Risk
+            {t('common.potentialSurplusRisk')}
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400">
-            Recommend collective pre-contracting
+            {t('farmer.recommendAction')}
           </div>
         </div>
       </div>
@@ -250,13 +250,13 @@ export const FarmerView = ({ setCurrentView }) => {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <Sprout className="w-5 h-5 text-emerald-600" />
-            <span>Active Plots & Explainable Forecasts</span>
+            <span>{t('farmer.activePlotsTitle')}</span>
           </h2>
           <button
             onClick={() => setIsPredictModalOpen(true)}
             className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center space-x-1"
           >
-            <span>+ Add Another Plot</span>
+            <span>+ {t('farmer.addAnotherPlot')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -305,15 +305,15 @@ export const FarmerView = ({ setCurrentView }) => {
                 {/* Forecast Metric Grid */}
                 <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-center">
                   <div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Predicted Yield</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{t('farmer.predictedYield')}</div>
                     <div className="text-base font-bold text-slate-900 dark:text-white">{crop.predictedYield} t/ha</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Predicted Production</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{t('farmer.predictedProduction')}</div>
                     <div className="text-base font-bold text-emerald-600 dark:text-emerald-400">{crop.predictedProduction} t</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Estimated Demand</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{t('common.estimatedDemand')}</div>
                     <div className="text-base font-bold text-slate-700 dark:text-slate-300">{crop.estimatedDemand} t</div>
                   </div>
                 </div>
@@ -323,7 +323,7 @@ export const FarmerView = ({ setCurrentView }) => {
                   <div className="flex items-center justify-between font-bold text-emerald-900 dark:text-emerald-300">
                     <span className="flex items-center space-x-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>{t('brand.name')} Explanation</span>
+                      <span>{t('farmer.whyThisPrediction')}</span>
                     </span>
                     <button
                       onClick={() => speakText(explanationText)}
@@ -344,14 +344,14 @@ export const FarmerView = ({ setCurrentView }) => {
                     onClick={() => setCurrentView('prediction')}
                     className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
-                    View Full SHAP Force Plot
+                    {t('nav.yieldPrediction')}
                   </button>
                   <button
                     onClick={() => setCurrentView('marketplace')}
                     className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center space-x-1"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Create Produce Listing</span>
+                    <span>{t('farmer.postBatchToMarket')}</span>
                   </button>
                 </div>
               </div>
@@ -367,7 +367,7 @@ export const FarmerView = ({ setCurrentView }) => {
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center space-x-2">
                 <Sprout className="w-5 h-5 text-emerald-600" />
-                <span>Forecast New Crop Plot</span>
+                <span>{t('farmer.createNewForecast')}</span>
               </h3>
               <button
                 onClick={() => setIsPredictModalOpen(false)}
@@ -378,13 +378,13 @@ export const FarmerView = ({ setCurrentView }) => {
             </div>
 
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Enter your plot details to execute the production model and receive localized explainable advice.
+              {t('farmer.enterPlotDetails')}
             </p>
 
             <form onSubmit={handleRunNewPrediction} className="space-y-4 text-xs">
               <div>
                 <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                  Select Crop
+                  {t('farmer.cropCommodity')}
                 </label>
                 <select
                   value={newPlotForm.crop}
@@ -400,7 +400,7 @@ export const FarmerView = ({ setCurrentView }) => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                    Season
+                    {t('common.season')}
                   </label>
                   <select
                     value={newPlotForm.season}
@@ -415,7 +415,7 @@ export const FarmerView = ({ setCurrentView }) => {
 
                 <div>
                   <label className="block font-semibold mb-1 text-slate-700 dark:text-slate-300">
-                    Area (Hectares)
+                    {t('farmer.cultivatedArea')}
                   </label>
                   <input
                     type="number"
@@ -440,7 +440,7 @@ export const FarmerView = ({ setCurrentView }) => {
                   onClick={() => setIsPredictModalOpen(false)}
                   className="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </button>
                 <button
                   type="submit"
@@ -450,12 +450,12 @@ export const FarmerView = ({ setCurrentView }) => {
                   {isSubmitting ? (
                     <>
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Forecasting...</span>
+                      <span>{t('farmer.calculating')}</span>
                     </>
                   ) : (
                     <>
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Forecast & Save</span>
+                      <span>{t('farmer.calculateForecast')}</span>
                     </>
                   )}
                 </button>

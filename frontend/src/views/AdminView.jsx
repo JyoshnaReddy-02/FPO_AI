@@ -76,17 +76,17 @@ export const AdminView = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-purple-800/80 text-purple-200 text-xs font-semibold flex items-center space-x-1.5 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-purple-300" />
-              <span>Admin Telemetry & Model Governance</span>
+              <span>{t('admin.badge')}</span>
             </span>
             <span className="text-xs text-purple-300 font-mono">
               Model: {telemetry?.model_version || 'v2.0-production'} • Python 3.12 Engine
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Governance, Empirical Benchmarks & Audit Logs
+            {t('admin.title')}
           </h1>
           <p className="text-purple-200 text-xs sm:text-sm max-w-2xl">
-            Live telemetry for model drift, time-aware cross validation metrics, data leakage prevention audits, and marketplace activity.
+            {t('admin.subtitle')}
           </p>
         </div>
 
@@ -97,11 +97,11 @@ export const AdminView = () => {
             className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-purple-800/60 hover:bg-purple-700/60 border border-purple-600/50 text-xs font-semibold transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh Telemetry</span>
+            <span>{t('admin.refreshTelemetry')}</span>
           </button>
           <span className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-xs font-mono text-emerald-300">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Status: {overview?.system_status || 'Operational'}</span>
+            <span>Status: {overview?.system_status || t('admin.operational')}</span>
           </span>
         </div>
       </div>
@@ -109,7 +109,7 @@ export const AdminView = () => {
       {/* KPI Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Inference Queries</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{t('admin.inferencesRun')}</div>
           <div className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
             {overview?.total_predictions ?? '24'}
           </div>
@@ -120,7 +120,7 @@ export const AdminView = () => {
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Active Produce Listings</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{t('admin.activeListings')}</div>
           <div className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
             {overview?.total_listings ?? '4'}
           </div>
@@ -130,7 +130,7 @@ export const AdminView = () => {
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Buyer Purchase RFQs</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{t('admin.buyerRFQs')}</div>
           <div className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
             {overview?.total_buyer_requests ?? '2'}
           </div>
@@ -140,7 +140,7 @@ export const AdminView = () => {
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Completed Transactions</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">{t('admin.completedTx')}</div>
           <div className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
             {overview?.total_transactions ?? '1'}
           </div>
@@ -161,7 +161,7 @@ export const AdminView = () => {
           }`}
         >
           <Cpu className="w-4 h-4" />
-          <span>Feature Ablation & Regressors</span>
+          <span>{t('admin.tabAblation')}</span>
         </button>
 
         <button
@@ -173,7 +173,7 @@ export const AdminView = () => {
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>Global vs Crop-Specific</span>
+          <span>{t('admin.tabCrops')}</span>
         </button>
 
         <button
@@ -185,7 +185,7 @@ export const AdminView = () => {
           }`}
         >
           <Database className="w-4 h-4" />
-          <span>Data Provenance & Leakage Audit</span>
+          <span>{t('admin.tabData')}</span>
         </button>
 
         <button
@@ -197,7 +197,7 @@ export const AdminView = () => {
           }`}
         >
           <Activity className="w-4 h-4" />
-          <span>Audit Trail ({activityLogs.length})</span>
+          <span>{t('admin.tabLogs')} ({activityLogs.length})</span>
         </button>
       </div>
 
