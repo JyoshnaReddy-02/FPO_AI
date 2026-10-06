@@ -30,54 +30,61 @@ export async function fetchPredictions(userId = null) {
   return res.json();
 }
 
-export async function fetchMarketplaceListings(filters = {}) {
+export async function fetchPredictionDetail(predictionId) {
+  const res = await fetch(`${API_BASE}/predictions/${predictionId}`);
+  if (!res.ok) throw new Error('Failed to fetch prediction detail');
+  return res.json();
+}
+
+// Marketplace API
+export async function fetchListings(filters = {}) {
   const params = new URLSearchParams();
   if (filters.crop && filters.crop !== 'All') params.append('crop', filters.crop);
   if (filters.state && filters.state !== 'All') params.append('state', filters.state);
   if (filters.district && filters.district !== 'All') params.append('district', filters.district);
-  if (filters.organic !== undefined) params.append('organic', filters.organic);
+  if (filters.organicOnly) params.append('organic_only', 'true');
+  if (filters.query) params.append('q', filters.query);
 
-  const qs = params.toString() ? `?${params.toString()}` : '';
-  const res = await fetch(`${API_BASE}/marketplace/listings${qs}`);
-  if (!res.ok) throw new Error('Failed to fetch marketplace listings');
+  const res = await fetch(`${API_BASE}/marketplace/listings?${params.toString()}`);
+  if (!res.ok) throw new Error('Failed to fetch listings');
   return res.json();
 }
 
-export async function submitPurchaseRequest(payload) {
+export async function submitBuyerRequest(payload) {
   const res = await fetch(`${API_BASE}/marketplace/requests`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
-    const errorData = await res.json().catch(() => ({}));
-    throw new Error(errorData.detail || 'Purchase request failed');
-  }
-  return res.json();
-}
-
-export async function createMarketplaceListing(payload) {
-  const res = await fetch(`${API_BASE}/marketplace/listings`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => ({}));
-    throw new Error(errorData.detail || 'Create listing failed');
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || 'Failed to submit buyer request');
   }
   return res.json();
 }
 
 export async function fetchBuyerRequests(buyerId = null) {
-  const url = buyerId ? `${API_BASE}/marketplace/requests?buyer_id=${buyerId}` : `${API_BASE}/marketplace/requests`;
+  const url = buyerId
+    ? `${API_BASE}/marketplace/requests?buyer_id=${buyerId}`
+    : `${API_BASE}/marketplace/requests`;
   const res = await fetch(url);
   if (!res.ok) throw new Error('Failed to fetch buyer requests');
   return res.json();
 }
 
-export async function fetchTransactions() {
-  const res = await fetch(`${API_BASE}/marketplace/transactions`);
+export async function fetchTransactions(userId = null) {
+  const url = userId
+    ? `${API_BASE}/marketplace/transactions?user_id=${userId}`
+    : `${API_BASE}/marketplace/transactions`;
+  const res = await fetch(url);
   if (!res.ok) throw new Error('Failed to fetch transactions');
+  return res.json();
+}
+
+export async function updateRequestStatus(requestId, status) {
+  const res = await fetch(`${API_BASE}/marketplace/requests/${requestId}/status?new_status=${status}`, {
+    method: 'PATCH',
+  });
+  if (!res.ok) throw new Error('Failed to update request status');
   return res.json();
 }
