@@ -316,7 +316,7 @@ def get_admin_overview() -> Dict[str, Any]:
     listings = db.table("crop_listings").select("*").execute().data
     requests = db.table("buyer_requests").select("*").execute().data
     txs = db.table("transactions").select("*").execute().data
-    preds = db.table("prediction_logs").select("*").execute().data
+    preds = db.table("predictions").select("*").execute().data
 
     return {
         "total_predictions": len(preds),
