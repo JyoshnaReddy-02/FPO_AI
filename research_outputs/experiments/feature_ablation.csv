@@ -1,0 +1,13 @@
+feature_group,group_name,model,num_input_features,test_mae,test_rmse,test_r2,test_mape
+A,Basic Ag Features,GradientBoosting,5,0.4115,0.5212,0.9255,15.91
+A,Basic Ag Features,Ridge,5,0.4143,0.523,0.925,16.23
+A,Basic Ag Features,XGBoost,5,0.4224,0.5336,0.9219,16.47
+B,Ag + Weather,Ridge,9,0.4111,0.5222,0.9252,15.99
+B,Ag + Weather,GradientBoosting,9,0.4292,0.5392,0.9202,17.07
+B,Ag + Weather,XGBoost,9,0.4313,0.5399,0.92,17.21
+C,Ag + Weather + Soil,Ridge,14,0.4111,0.5222,0.9252,15.99
+C,Ag + Weather + Soil,GradientBoosting,14,0.4235,0.5345,0.9216,17.12
+C,Ag + Weather + Soil,XGBoost,14,0.4255,0.5353,0.9214,16.94
+D,Ag + Weather + Soil + Historical Yield,Ridge,16,0.3553,0.4793,0.937,12.48
+D,Ag + Weather + Soil + Historical Yield,GradientBoosting,16,0.3786,0.5044,0.9302,13.33
+D,Ag + Weather + Soil + Historical Yield,XGBoost,16,0.3824,0.5148,0.9273,13.4

@@ -1,0 +1,7 @@
+crop,global_test_rmse,global_test_r2,crop_specific_test_rmse,crop_specific_test_r2,better_approach,delta_rmse
+Paddy (Rice),0.6022,0.0949,0.6151,0.0559,Global Multi-Crop,0.0129
+Maize (Corn),0.7512,-0.2524,0.7574,-0.2731,Global Multi-Crop,0.0062
+Groundnut (Peanut),0.3219,0.0202,0.3169,0.0504,Crop-Specific,-0.005
+Blackgram (Urad),0.2377,-0.5439,0.2741,-1.0532,Global Multi-Crop,0.0364
+Greengram (Moong),0.1907,-0.7933,0.1828,-0.6482,Crop-Specific,-0.0079
+Cotton,0.384,-0.2249,0.411,-0.4035,Global Multi-Crop,0.027
