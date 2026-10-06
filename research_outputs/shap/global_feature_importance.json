@@ -1,0 +1,142 @@
+[
+  {
+    "feature": "hist_yield_lag_mean",
+    "mean_abs_shap_t_per_ha": 0.8423011099046347
+  },
+  {
+    "feature": "crop_Paddy (Rice)",
+    "mean_abs_shap_t_per_ha": 0.43542364540464645
+  },
+  {
+    "feature": "crop_Maize (Corn)",
+    "mean_abs_shap_t_per_ha": 0.39429379638218165
+  },
+  {
+    "feature": "crop_Greengram (Moong)",
+    "mean_abs_shap_t_per_ha": 0.23164390888276618
+  },
+  {
+    "feature": "crop_Blackgram (Urad)",
+    "mean_abs_shap_t_per_ha": 0.19345024568014862
+  },
+  {
+    "feature": "crop_Groundnut (Peanut)",
+    "mean_abs_shap_t_per_ha": 0.10171814925521733
+  },
+  {
+    "feature": "rainfall_mm",
+    "mean_abs_shap_t_per_ha": 0.08182068034518233
+  },
+  {
+    "feature": "crop_Cotton",
+    "mean_abs_shap_t_per_ha": 0.07073890656435826
+  },
+  {
+    "feature": "season_Kharif",
+    "mean_abs_shap_t_per_ha": 0.06741501147463955
+  },
+  {
+    "feature": "season_Rabi",
+    "mean_abs_shap_t_per_ha": 0.06018594080022554
+  },
+  {
+    "feature": "temp_max_c",
+    "mean_abs_shap_t_per_ha": 0.05592109604884967
+  },
+  {
+    "feature": "season_Summer",
+    "mean_abs_shap_t_per_ha": 0.045321758539977795
+  },
+  {
+    "feature": "season_Kuruvai",
+    "mean_abs_shap_t_per_ha": 0.03003079500374143
+  },
+  {
+    "feature": "temp_min_c",
+    "mean_abs_shap_t_per_ha": 0.025468628744860552
+  },
+  {
+    "feature": "humidity_pct",
+    "mean_abs_shap_t_per_ha": 0.02460081884184249
+  },
+  {
+    "feature": "season_Samba",
+    "mean_abs_shap_t_per_ha": 0.017194605264893317
+  },
+  {
+    "feature": "soil_oc_pct",
+    "mean_abs_shap_t_per_ha": 0.009026175679592921
+  },
+  {
+    "feature": "state_Tamil Nadu",
+    "mean_abs_shap_t_per_ha": 0.007838418627889174
+  },
+  {
+    "feature": "district_Salem",
+    "mean_abs_shap_t_per_ha": 0.005101488669906197
+  },
+  {
+    "feature": "soil_phosphorus",
+    "mean_abs_shap_t_per_ha": 0.005095239709612435
+  },
+  {
+    "feature": "soil_potassium",
+    "mean_abs_shap_t_per_ha": 0.00382197344066759
+  },
+  {
+    "feature": "soil_nitrogen",
+    "mean_abs_shap_t_per_ha": 0.0036314731176246666
+  },
+  {
+    "feature": "state_Andhra Pradesh",
+    "mean_abs_shap_t_per_ha": 0.003081443480989635
+  },
+  {
+    "feature": "cultivated_area_ha",
+    "mean_abs_shap_t_per_ha": 0.003074861658459737
+  },
+  {
+    "feature": "hist_yield_lag_std",
+    "mean_abs_shap_t_per_ha": 0.002817872320788228
+  },
+  {
+    "feature": "district_East Godavari",
+    "mean_abs_shap_t_per_ha": 0.0023233002329056678
+  },
+  {
+    "feature": "soil_ph",
+    "mean_abs_shap_t_per_ha": 0.0019548448833471457
+  },
+  {
+    "feature": "district_Mandya",
+    "mean_abs_shap_t_per_ha": 0.0017656491824738622
+  },
+  {
+    "feature": "state_Karnataka",
+    "mean_abs_shap_t_per_ha": 0.0017656491824503489
+  },
+  {
+    "feature": "district_Thanjavur",
+    "mean_abs_shap_t_per_ha": 0.0013757410674339126
+  },
+  {
+    "feature": "district_Madurai",
+    "mean_abs_shap_t_per_ha": 0.001159431213893872
+  },
+  {
+    "feature": "district_Tiruvarur",
+    "mean_abs_shap_t_per_ha": 0.001027957036890729
+  },
+  {
+    "feature": "district_Coimbatore",
+    "mean_abs_shap_t_per_ha": 0.0008886451948243117
+  },
+  {
+    "feature": "district_Anantapur",
+    "mean_abs_shap_t_per_ha": 0.0005184547672120679
+  },
+  {
+    "feature": "district_Nagapattinam",
+    "mean_abs_shap_t_per_ha": 0.00010647621018381163
+  }
+]
