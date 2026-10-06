@@ -1,0 +1,76 @@
+{
+  "feature_group": "D",
+  "champion": "Linear Regression (Ridge)",
+  "models": {
+    "Linear Regression (Ridge)": {
+      "validation": {
+        "mae": 0.3172,
+        "rmse": 0.4363,
+        "r2": 0.9478,
+        "mape": 11.71
+      },
+      "test": {
+        "mae": 0.3553,
+        "rmse": 0.4793,
+        "r2": 0.937,
+        "mape": 12.48
+      }
+    },
+    "Random Forest": {
+      "validation": {
+        "mae": 0.3194,
+        "rmse": 0.4491,
+        "r2": 0.9447,
+        "mape": 11.44
+      },
+      "test": {
+        "mae": 0.3816,
+        "rmse": 0.511,
+        "r2": 0.9284,
+        "mape": 13.48
+      }
+    },
+    "Extra Trees": {
+      "validation": {
+        "mae": 0.3445,
+        "rmse": 0.4874,
+        "r2": 0.9348,
+        "mape": 12.22
+      },
+      "test": {
+        "mae": 0.3992,
+        "rmse": 0.5286,
+        "r2": 0.9234,
+        "mape": 14.34
+      }
+    },
+    "Gradient Boosting": {
+      "validation": {
+        "mae": 0.3308,
+        "rmse": 0.4647,
+        "r2": 0.9408,
+        "mape": 11.56
+      },
+      "test": {
+        "mae": 0.3786,
+        "rmse": 0.5044,
+        "r2": 0.9302,
+        "mape": 13.33
+      }
+    },
+    "XGBoost": {
+      "validation": {
+        "mae": 0.3392,
+        "rmse": 0.4859,
+        "r2": 0.9353,
+        "mape": 11.88
+      },
+      "test": {
+        "mae": 0.3824,
+        "rmse": 0.5148,
+        "r2": 0.9273,
+        "mape": 13.4
+      }
+    }
+  }
+}

@@ -6,7 +6,12 @@ feature groups (A, B, C, D) with strict temporal partitioning.
 
 from typing import Dict, List, Tuple, Any, Optional
 import os
+import sys
 from pathlib import Path
+
+backend_dir = Path(__file__).resolve().parent.parent.parent
+if str(backend_dir) not in sys.path:
+    sys.path.insert(0, str(backend_dir))
 import joblib
 import numpy as np
 import pandas as pd
