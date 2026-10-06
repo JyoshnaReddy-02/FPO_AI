@@ -69,5 +69,29 @@
     "surplusStatus": "बाज़ार जोखिम स्थिति",
     "recentListings": "सक्रिय फ़सल उत्पाद सूचियाँ",
     "activeOrders": "आने वाले खरीदार अनुरोध"
+  },
+  "marketplace": {
+    "browseHarvests": "उपलब्ध उपज देखें",
+    "postBatch": "नया उत्पाद बैच पोस्ट करें",
+    "purchaseRFQs": "खरीदार अनुरोध व आरएफक्यू",
+    "fulfillmentLedger": "व्यापार अनुबंध बहीखाता",
+    "availableVolume": "उपलब्ध मात्रा",
+    "minOrder": "न्यूनतम ऑर्डर",
+    "pricePerTonne": "मूल्य / टन",
+    "harvestWindow": "कटाई / आपूर्ति अवधि",
+    "submitRFQ": "खरीद आरएफक्यू भेजें",
+    "acceptContract": "अनुबंध स्वीकारें व निष्पादित करें",
+    "reject": "अस्वीकार करें",
+    "contractExecuted": "अनुबंध निष्पादित",
+    "inquiryClosed": "अनुरोध समाप्त"
+  },
+  "ml": {
+    "featureAblation": "फ़ीचर विलोपन व मॉडल तुलना",
+    "cropComparison": "वैश्विक बनाम फ़सल-विशिष्ट मॉडल",
+    "dataProvenance": "डेटा स्रोत सत्यापन व लीकेज ऑडिट",
+    "auditTrail": "प्रणाली गतिविधि ऑडिट ट्रेल",
+    "championModel": "उत्पादन में अग्रणी मॉडल",
+    "shapExplanation": "SHAP व्याख्यात्मक विश्लेषण",
+    "zeroLeakage": "शून्य लीकेज प्रमाणित"
   }
 }

@@ -69,5 +69,29 @@
     "surplusStatus": "Market Risk Status",
     "recentListings": "Active Produce Listings",
     "activeOrders": "Incoming Buyer Inquiries"
+  },
+  "marketplace": {
+    "browseHarvests": "Browse Available Harvests",
+    "postBatch": "Post Produce Batch",
+    "purchaseRFQs": "Purchase Inquiries & RFQs",
+    "fulfillmentLedger": "Fulfillment Ledger",
+    "availableVolume": "Available Volume",
+    "minOrder": "Min. Order",
+    "pricePerTonne": "Price / Tonne",
+    "harvestWindow": "Harvest Window",
+    "submitRFQ": "Submit Purchase RFQ",
+    "acceptContract": "Accept & Execute Contract",
+    "reject": "Reject",
+    "contractExecuted": "Contract Executed",
+    "inquiryClosed": "Inquiry Closed"
+  },
+  "ml": {
+    "featureAblation": "Feature Ablation & Regressors",
+    "cropComparison": "Global vs Crop-Specific",
+    "dataProvenance": "Data Provenance & Leakage Audit",
+    "auditTrail": "Audit Trail",
+    "championModel": "Champion in Production",
+    "shapExplanation": "SHAP Explainability",
+    "zeroLeakage": "Zero Temporal Leakage"
   }
 }
