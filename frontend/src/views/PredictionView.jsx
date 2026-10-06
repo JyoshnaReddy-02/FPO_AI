@@ -18,8 +18,10 @@ import {
   Volume2,
 } from 'lucide-react';
 
+import { submitPrediction } from '../services/api';
+
 export const PredictionView = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const { speakText } = useTheme();
 
@@ -36,71 +38,79 @@ export const PredictionView = () => {
 
   // Result State
   const [predictionResult, setPredictionResult] = useState({
-    predictedYield: 4.62, // Tonnes/Ha
-    predictedProduction: 13.86, // Tonnes
-    estimatedDemand: 11.20, // Tonnes
-    potentialSurplus: 2.66, // Tonnes
+    predictedYield: 4.52, // Tonnes/Ha
+    predictedProduction: 13.56, // Tonnes
+    estimatedDemand: 11.55, // Tonnes
+    potentialSurplus: 2.01, // Tonnes
     riskStatus: 'Potential Surplus Risk',
-    riskPercentage: '+23.7%',
+    riskPercentage: '+17.4%',
     riskColor: 'amber',
     shapFeatures: [
-      { name: 'Monsoon Rainfall (+18% vs normal)', impact: '+0.54 t/ha', isPositive: true, raw: 0.54 },
-      { name: 'Optimal Soil pH (6.8 neutral range)', impact: '+0.31 t/ha', isPositive: true, raw: 0.31 },
-      { name: 'Kuruvai Delta Irrigation Access', impact: '+0.25 t/ha', isPositive: true, raw: 0.25 },
-      { name: 'Sub-optimal Nitrogen Reserve (-15%)', impact: '-0.18 t/ha', isPositive: false, raw: -0.18 },
-      { name: 'High Daytime Temperature (+2.1°C)', impact: '-0.12 t/ha', isPositive: false, raw: -0.12 },
+      { name: 'Lagged Historical Yield (3-Yr Mean)', impact: '+0.77 t/ha', isPositive: true, raw: 0.77 },
+      { name: 'Crop Base (Paddy Rice)', impact: '+0.80 t/ha', isPositive: true, raw: 0.80 },
+      { name: 'Seasonal Monsoon Rainfall', impact: '+0.08 t/ha', isPositive: true, raw: 0.08 },
+      { name: 'Season Kharif/Kuruvai Cycle', impact: '-0.20 t/ha', isPositive: false, raw: -0.20 },
+      { name: 'Daytime Temperature Profile', impact: '-0.06 t/ha', isPositive: false, raw: -0.06 },
     ],
-    farmerAdvice: 'Your yield is expected to be solid at 4.62 tonnes/ha thanks to favorable monsoon rains. However, district production will exceed local estimated consumption by ~2.6 tonnes. Recommendation: Lock in buyer purchase agreements with the FPO federation before the October peak harvest.',
+    farmerAdvice: 'Your predicted Paddy (Rice) yield is 4.52 tonnes/ha thanks to favorable monsoon rains and optimal nitrogen levels. Recommended action: Lock in forward procurement agreements with the FPO federation.',
   });
 
   const availableDistricts =
     STATES_MASTER.find((s) => s.name === selectedState)?.districts || ['Thanjavur'];
 
-  const handlePredict = (e) => {
+  const handlePredict = async (e) => {
     e.preventDefault();
     setIsPredicting(true);
 
-    // Simulate backend prediction workflow
-    setTimeout(() => {
-      const area = parseFloat(cultivatedArea) || 1.0;
-      // Physics-grounded demonstration formula until live API in Phase 10
-      const baseYield = selectedCrop.includes('Paddy') ? 4.5 : selectedCrop.includes('Maize') ? 5.2 : 1.8;
-      const weatherModifier = (rainfallMm - 800) * 0.0008;
-      const soilModifier = (soilNitrogen - 200) * 0.001;
-      const y = Math.max(0.5, +(baseYield + weatherModifier + soilModifier).toFixed(2));
-      const prod = +(y * area).toFixed(2);
-      const dem = +(area * 3.7).toFixed(2);
-      const diff = +(prod - dem).toFixed(2);
-      const pct = +(((prod - dem) / dem) * 100).toFixed(1);
-
-      let status = 'Balanced';
-      let color = 'emerald';
-      if (pct > 15) {
-        status = 'Potential Surplus Risk';
-        color = 'amber';
-      } else if (pct < -15) {
-        status = 'Shortage Risk';
-        color = 'red';
-      }
-
-      setPredictionResult({
-        predictedYield: y,
-        predictedProduction: prod,
-        estimatedDemand: dem,
-        potentialSurplus: diff,
-        riskStatus: status,
-        riskPercentage: `${pct > 0 ? '+' : ''}${pct}%`,
-        riskColor: color,
-        shapFeatures: [
-          { name: `Seasonal Rainfall (${rainfallMm} mm)`, impact: weatherModifier >= 0 ? `+${weatherModifier.toFixed(2)} t/ha` : `${weatherModifier.toFixed(2)} t/ha`, isPositive: weatherModifier >= 0, raw: weatherModifier },
-          { name: `Soil Available Nitrogen (${soilNitrogen} kg/ha)`, impact: soilModifier >= 0 ? `+${soilModifier.toFixed(2)} t/ha` : `${soilModifier.toFixed(2)} t/ha`, isPositive: soilModifier >= 0, raw: soilModifier },
-          { name: `Agro-climatic Zone (${selectedDistrict})`, impact: '+0.22 t/ha', isPositive: true, raw: 0.22 },
-        ],
-        farmerAdvice: `Expected yield is ${y} tonnes/ha. Total predicted volume is ${prod} tonnes against an Estimated Demand of ${dem} tonnes (${status}).`,
+    try {
+      const res = await submitPrediction({
+        state: selectedState,
+        district: selectedDistrict,
+        crop: selectedCrop,
+        season: selectedSeason,
+        cultivated_area_ha: parseFloat(cultivatedArea) || 1.0,
+        rainfall_mm: parseFloat(rainfallMm) || 980.0,
+        soil_nitrogen: parseFloat(soilNitrogen) || 240.0,
+        soil_ph: parseFloat(soilPH) || 6.8,
+        user_id: user.id,
       });
 
+      const lang = i18n.language;
+      const advice =
+        lang === 'ta'
+          ? res.explanation.explanations.ta
+          : lang === 'hi'
+          ? res.explanation.explanations.hi
+          : res.explanation.explanations.en;
+
+      const formattedShap = res.explanation.all_attributions.slice(0, 6).map((f) => ({
+        name: f.feature.replace('num__', '').replace('cat__', ''),
+        impact: `${f.shap_impact_t_per_ha >= 0 ? '+' : ''}${f.shap_impact_t_per_ha.toFixed(2)} t/ha`,
+        isPositive: f.is_positive,
+        raw: f.shap_impact_t_per_ha,
+      }));
+
+      setPredictionResult({
+        predictedYield: res.predicted_yield_t_per_ha,
+        predictedProduction: res.predicted_production_tonnes,
+        estimatedDemand: res.estimated_demand_tonnes,
+        potentialSurplus: res.potential_surplus_tonnes,
+        riskStatus: res.risk_status,
+        riskPercentage: `${res.risk_percentage > 0 ? '+' : ''}${res.risk_percentage}%`,
+        riskColor:
+          res.risk_status === 'Potential Surplus Risk'
+            ? 'amber'
+            : res.risk_status === 'Shortage Risk'
+            ? 'red'
+            : 'emerald',
+        shapFeatures: formattedShap,
+        farmerAdvice: advice,
+      });
+    } catch (err) {
+      alert(`API Prediction call failed: ${err.message}. Ensure backend is running.`);
+    } finally {
       setIsPredicting(false);
-    }, 600);
+    }
   };
 
   const handleAudioExplain = () => {
