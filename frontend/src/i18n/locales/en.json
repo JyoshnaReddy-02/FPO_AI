@@ -1,0 +1,73 @@
+{
+  "brand": {
+    "name": "FPO AI",
+    "tagline": "Explainable AI Agricultural Decision Support & Marketplace"
+  },
+  "nav": {
+    "home": "Home",
+    "farmerDashboard": "Farmer Dashboard",
+    "buyerDashboard": "Buyer Marketplace",
+    "adminDashboard": "FPO Admin & ML Ops",
+    "yieldPrediction": "Yield & Risk Prediction",
+    "marketplace": "Marketplace",
+    "research": "Research & XAI",
+    "login": "Sign In",
+    "signup": "Register",
+    "logout": "Sign Out",
+    "role": "Role"
+  },
+  "roles": {
+    "farmer": "Farmer / FPO Member",
+    "buyer": "Institutional Buyer",
+    "admin": "FPO Administrator"
+  },
+  "common": {
+    "welcome": "Welcome back",
+    "switchLanguage": "Language",
+    "switchRole": "Active Role",
+    "notifications": "Notifications",
+    "highContrast": "High Contrast Mode",
+    "ttsListen": "Listen (TTS)",
+    "loading": "Loading data...",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "filter": "Filter",
+    "search": "Search...",
+    "state": "State",
+    "district": "District",
+    "crop": "Crop",
+    "season": "Season",
+    "area": "Cultivated Area",
+    "hectares": "Hectares",
+    "tonnes": "Tonnes",
+    "tonnesPerHectare": "Tonnes / Hectare",
+    "estimatedDemand": "Estimated Demand",
+    "potentialSurplusRisk": "Potential Surplus Risk",
+    "balanced": "Balanced",
+    "shortageRisk": "Shortage Risk"
+  },
+  "auth": {
+    "title": "Welcome to FPO AI",
+    "subtitle": "Accessible agricultural intelligence for collective prosperity",
+    "tabLogin": "Sign In",
+    "tabRegister": "Create Account",
+    "emailOrPhone": "Email or Mobile Number",
+    "password": "Password",
+    "fullName": "Full Name",
+    "selectRole": "Select Your Primary Role",
+    "submitLogin": "Sign In to Workspace",
+    "submitRegister": "Register New Account",
+    "demoTip": "Tip: Use demo quick-switch to test role-specific workflows."
+  },
+  "dashboard": {
+    "farmerTitle": "Farmer Collective Operations",
+    "buyerTitle": "Agricultural Procurement Portal",
+    "adminTitle": "Admin, Analytics & ML Telemetry",
+    "quickStats": "Operational Snapshot",
+    "activeFarms": "Registered Plots",
+    "latestPrediction": "Latest Yield Forecast",
+    "surplusStatus": "Market Risk Status",
+    "recentListings": "Active Produce Listings",
+    "activeOrders": "Incoming Buyer Inquiries"
+  }
+}

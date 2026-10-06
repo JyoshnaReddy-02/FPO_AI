@@ -1,0 +1,73 @@
+{
+  "brand": {
+    "name": "FPO AI",
+    "tagline": "व्याख्यात्मक एआई कृषि निर्णय समर्थन एवं बाज़ार मंच"
+  },
+  "nav": {
+    "home": "होम",
+    "farmerDashboard": "किसान डैशबोर्ड",
+    "buyerDashboard": "क्रेता बाज़ार",
+    "adminDashboard": "एफपीओ व्यवस्थापक एवं एमएल",
+    "yieldPrediction": "उपज व जोखिम पूर्वानुमान",
+    "marketplace": "कृषि बाज़ार",
+    "research": "अनुसंधान एवं XAI",
+    "login": "लॉग इन",
+    "signup": "पंजीकरण करें",
+    "logout": "लॉग आउट",
+    "role": "भूमिका"
+  },
+  "roles": {
+    "farmer": "किसान / एफपीओ सदस्य",
+    "buyer": "संस्थागत खरीदार / व्यापारी",
+    "admin": "एफपीओ प्रशासक"
+  },
+  "common": {
+    "welcome": "पुनः स्वागत है",
+    "switchLanguage": "भाषा",
+    "switchRole": "सक्रिय भूमिका",
+    "notifications": "सूचनाएं",
+    "highContrast": "उच्च कंट्रास्ट मोड",
+    "ttsListen": "सुनें (टीटीएस)",
+    "loading": "डेटा लोड हो रहा है...",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "filter": "फ़िल्टर",
+    "search": "खोजें...",
+    "state": "राज्य",
+    "district": "ज़िला",
+    "crop": "फ़सल",
+    "season": "मौसम / ऋतु",
+    "area": "कृषि योग्य क्षेत्रफल",
+    "hectares": "हेक्टेयर",
+    "tonnes": "टन",
+    "tonnesPerHectare": "टन / हेक्टेयर",
+    "estimatedDemand": "अनुमानित मांग",
+    "potentialSurplusRisk": "संभावित अधिशेष जोखिम",
+    "balanced": "संतुलित स्थिति",
+    "shortageRisk": "संभावित कमी जोखिम"
+  },
+  "auth": {
+    "title": "FPO AI में आपका स्वागत है",
+    "subtitle": "सामूहिक समृद्धि के लिए सुलभ कृषि बुद्धिमत्ता",
+    "tabLogin": "लॉग इन करें",
+    "tabRegister": "नया खाता बनाएं",
+    "emailOrPhone": "ईमेल अथवा मोबाइल नंबर",
+    "password": "पासवर्ड",
+    "fullName": "पूरा नाम",
+    "selectRole": "अपनी प्राथमिक भूमिका चुनें",
+    "submitLogin": "कार्यक्षेत्र में प्रवेश करें",
+    "submitRegister": "नया खाता पंजीकृत करें",
+    "demoTip": "सुझाव: भूमिका-विशिष्ट कार्यप्रणाली जांचने हेतु डेमो स्विच का उपयोग करें।"
+  },
+  "dashboard": {
+    "farmerTitle": "किसान सामूहिक संचालन केंद्र",
+    "buyerTitle": "कृषि खरीद व व्यापार पोर्टल",
+    "adminTitle": "एफपीओ प्रशासन विश्लेषण एवं एमएल टेलीमेट्री",
+    "quickStats": "परिचालन सारांश",
+    "activeFarms": "पंजीकृत खेत",
+    "latestPrediction": "नवीनतम उपज पूर्वानुमान",
+    "surplusStatus": "बाज़ार जोखिम स्थिति",
+    "recentListings": "सक्रिय फ़सल उत्पाद सूचियाँ",
+    "activeOrders": "आने वाले खरीदार अनुरोध"
+  }
+}
