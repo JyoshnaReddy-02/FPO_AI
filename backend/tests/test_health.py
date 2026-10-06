@@ -22,3 +22,6 @@ def test_health_endpoint():
     assert data["status"] == "ok"
     assert data["service"] == "fpo-ai-backend"
     assert "version" in data
+    assert "database" in data
+    assert data["database"]["connected"] is True
+    assert data["database"]["seed_crops_count"] >= 6
