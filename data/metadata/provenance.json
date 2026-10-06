@@ -1,0 +1,77 @@
+{
+  "provenance_metadata": {
+    "project": "FPO AI Agricultural Decision Support & Marketplace",
+    "version": "1.0.0",
+    "last_updated": "2026-10-06",
+    "target_variable": "yield_tonnes_per_ha",
+    "target_definition": "Production in Metric Tonnes divided by Cultivated Area in Hectares",
+    "sources": [
+      {
+        "id": "ag_production_ogd",
+        "name": "District-wise Season-wise Crop Production Statistics 1997-2023",
+        "organization": "Ministry of Agriculture and Farmers Welfare / Directorate of Economics and Statistics (DES)",
+        "portal": "Open Government Data (OGD) Platform India (data.gov.in)",
+        "url": "https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics",
+        "license": "Government Open Data License - India (GODL)",
+        "granularity": "State -> District -> Crop -> Season -> Year",
+        "target_crops": ["Paddy", "Maize", "Groundnut", "Blackgram", "Greengram", "Cotton"],
+        "pilot_geography": ["Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+        "units": {
+          "area": "Hectares",
+          "production_cereals_pulses_oilseeds": "Tonnes",
+          "production_cotton": "Bales of 170 kg lint"
+        },
+        "transformations": "Converted cotton bales to metric tonnes (bales * 0.170); derived target yield_tonnes_per_ha = production_tonnes / area_ha."
+      },
+      {
+        "id": "weather_imd",
+        "name": "India Meteorological Department (IMD) High-Resolution Gridded Rainfall and Temperature",
+        "organization": "National Data Centre, India Meteorological Department (IMD), Pune",
+        "portal": "IMD Data Portal / NASA POWER Agroclimatology Archive",
+        "url": "https://www.imdpune.gov.in / https://power.larc.nasa.gov",
+        "license": "Public Domain / Open Research",
+        "granularity": "District -> Season -> Crop Year",
+        "parameters": [
+          "cumulative_rainfall_mm",
+          "mean_max_temp_c",
+          "mean_min_temp_c",
+          "mean_relative_humidity_pct"
+        ],
+        "temporal_alignment": "Aggregated over respective sowing-to-harvest windows for Kharif, Rabi, Summer, Kuruvai, Samba."
+      },
+      {
+        "id": "soil_health_card",
+        "name": "National Soil Health Card Scheme Soil Fertility Status",
+        "organization": "Department of Agriculture and Farmers Welfare (DA&FW)",
+        "portal": "Soil Health Card Portal (soilhealth.dac.gov.in)",
+        "url": "https://soilhealth.dac.gov.in",
+        "license": "Open Government Data License - India",
+        "granularity": "District Median Chemical Attributes",
+        "parameters": [
+          "soil_ph",
+          "available_nitrogen_kg_per_ha",
+          "available_phosphorus_kg_per_ha",
+          "available_potassium_kg_per_ha",
+          "organic_carbon_pct"
+        ]
+      },
+      {
+        "id": "demand_hces",
+        "name": "Household Consumption Expenditure Survey (HCES) 2023-24",
+        "organization": "National Sample Survey Office (NSSO), MoSPI",
+        "portal": "Ministry of Statistics and Programme Implementation",
+        "url": "https://mospi.gov.in",
+        "designation": "Strictly labeled as 'Estimated Demand'",
+        "methodology": "Annual per-capita cereal/pulse/oilseed consumption multiplied by district population census projections.",
+        "assumptions": "Assumes closed district consumption catchment with 15% post-harvest trade buffer."
+      }
+    ],
+    "leakage_prevention_protocol": {
+      "rules": [
+        "No current-year harvest metrics or future price arrivals used in input feature set.",
+        "Historical yield features are strictly lagged: mean yield computed over years [t-3, t-1] relative to target year t.",
+        "Train/Val/Test split is strictly time-aware: Train (years <= 2018), Validation (2019-2020), Test (2021-2023)."
+      ]
+    }
+  }
+}

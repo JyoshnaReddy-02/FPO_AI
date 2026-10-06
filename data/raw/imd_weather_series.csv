@@ -1,0 +1,856 @@
+state,district,crop_year,season,rainfall_mm,temp_max_c,temp_min_c,humidity_pct,data_source
+Tamil Nadu,Thanjavur,2005,Kuruvai,439.9,36.7,25.6,68.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2005,Samba,1010.6,33.0,22.9,74.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2005,Kharif,846.5,33.1,22.6,76.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2005,Rabi,522.5,30.8,19.9,69.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2005,Summer,433.7,35.2,25.3,60.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2006,Kuruvai,461.7,38.2,25.1,68.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2006,Samba,993.1,32.4,23.8,78.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2006,Kharif,1085.4,33.1,22.7,74.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2006,Rabi,579.9,30.3,20.1,64.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2006,Summer,439.6,37.1,25.1,57.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2007,Kuruvai,433.4,38.2,24.6,60.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2007,Samba,1069.5,34.3,23.5,80.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2007,Kharif,1051.7,34.1,22.5,72.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2007,Rabi,585.0,31.0,19.6,72.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2007,Summer,427.4,37.2,24.9,64.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2008,Kuruvai,430.1,36.0,25.5,64.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2008,Samba,1114.2,34.6,23.2,80.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2008,Kharif,1042.9,34.1,22.7,75.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2008,Rabi,640.3,31.3,20.5,66.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2008,Summer,434.8,37.6,26.6,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2009,Kuruvai,497.9,36.3,25.1,60.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2009,Samba,1146.8,33.0,24.5,78.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2009,Kharif,1086.8,33.0,23.1,74.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2009,Rabi,628.5,30.1,21.0,72.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2009,Summer,536.3,37.5,25.5,64.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2010,Kuruvai,454.9,36.6,25.3,67.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2010,Samba,1248.8,33.0,23.2,79.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2010,Kharif,1242.6,33.8,23.6,74.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2010,Rabi,769.5,30.0,21.1,70.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2010,Summer,530.8,36.4,23.9,67.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2011,Kuruvai,529.3,36.9,25.9,62.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2011,Samba,1041.0,32.7,23.0,80.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2011,Kharif,1094.6,32.1,22.5,69.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2011,Rabi,555.6,30.5,20.7,69.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2011,Summer,439.3,37.0,25.0,61.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2012,Kuruvai,417.6,35.8,26.3,65.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2012,Samba,710.0,35.4,23.8,74.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2012,Kharif,657.7,32.4,23.8,81.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2012,Rabi,580.5,29.9,20.4,67.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2012,Summer,469.0,35.3,25.1,57.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2013,Kuruvai,396.4,36.4,25.4,60.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2013,Samba,964.6,33.3,23.8,75.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2013,Kharif,830.7,33.2,23.2,81.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2013,Rabi,500.8,31.3,20.7,68.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2013,Summer,432.5,38.5,24.6,57.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2014,Kuruvai,349.4,36.7,25.1,66.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2014,Samba,888.9,34.4,22.9,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2014,Kharif,819.5,32.5,23.0,81.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2014,Rabi,632.6,31.3,20.2,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2014,Summer,332.7,36.1,24.3,69.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2015,Kuruvai,390.7,36.5,25.3,57.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2015,Samba,1000.2,34.6,22.1,78.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2015,Kharif,924.3,34.9,23.3,75.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2015,Rabi,520.4,30.4,20.4,71.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2015,Summer,342.6,35.5,24.5,56.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2016,Kuruvai,381.7,36.3,25.5,65.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2016,Samba,624.5,32.4,23.1,79.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2016,Kharif,589.4,34.4,23.7,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2016,Rabi,492.4,31.0,20.4,70.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2016,Summer,445.3,36.5,24.8,67.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2017,Kuruvai,324.8,36.3,24.7,59.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2017,Samba,820.4,33.2,22.5,78.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2017,Kharif,797.3,34.0,23.3,71.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2017,Rabi,481.5,29.9,19.3,67.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2017,Summer,392.9,37.9,26.1,64.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2018,Kuruvai,382.5,37.0,24.8,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2018,Samba,854.5,32.1,23.8,74.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2018,Kharif,810.5,33.8,24.1,75.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2018,Rabi,512.7,30.1,19.4,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2018,Summer,371.9,37.2,25.5,63.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2019,Kuruvai,357.7,34.6,24.0,65.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2019,Samba,903.0,33.5,22.9,75.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2019,Kharif,874.0,32.6,24.1,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2019,Rabi,613.1,30.9,19.9,72.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2019,Summer,374.8,38.7,26.3,63.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2020,Kuruvai,459.5,38.0,24.7,63.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2020,Samba,1089.0,32.2,23.2,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2020,Kharif,1175.4,32.1,23.0,72.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2020,Rabi,558.7,29.6,21.2,68.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2020,Summer,403.6,35.0,25.7,63.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2021,Kuruvai,472.4,37.9,25.5,57.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2021,Samba,1171.8,34.3,23.0,77.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2021,Kharif,1139.3,34.3,23.9,72.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2021,Rabi,535.7,29.5,21.7,67.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2021,Summer,483.5,37.3,25.5,65.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2022,Kuruvai,458.8,35.6,24.7,63.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2022,Samba,1004.8,33.0,23.2,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2022,Kharif,1012.2,33.5,22.8,74.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2022,Rabi,609.7,31.4,19.9,71.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2022,Summer,521.7,36.3,25.5,68.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2023,Kuruvai,497.9,36.9,25.5,58.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2023,Samba,1050.1,34.8,23.0,79.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2023,Kharif,979.7,33.2,23.9,76.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2023,Rabi,612.1,29.6,18.9,71.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Thanjavur,2023,Summer,476.7,36.8,25.9,63.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2005,Kuruvai,481.2,37.9,25.0,68.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2005,Samba,925.3,33.2,22.8,76.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2005,Kharif,959.6,33.5,23.5,79.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2005,Rabi,521.5,29.2,20.8,72.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2005,Summer,365.1,35.3,26.1,61.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2006,Kuruvai,432.6,37.0,24.2,58.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2006,Samba,1066.2,33.1,22.9,76.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2006,Kharif,1056.5,32.9,22.3,80.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2006,Rabi,582.9,31.1,20.4,70.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2006,Summer,440.6,37.1,24.9,68.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2007,Kuruvai,500.3,37.1,26.0,64.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2007,Samba,1034.9,34.2,22.6,79.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2007,Kharif,1136.3,33.8,22.5,77.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2007,Rabi,730.9,30.2,20.6,73.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2007,Summer,463.4,36.4,25.6,65.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2008,Kuruvai,465.7,35.8,25.2,54.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2008,Samba,1050.1,33.2,23.4,75.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2008,Kharif,1060.2,34.9,24.2,74.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2008,Rabi,658.9,30.4,19.7,67.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2008,Summer,517.0,35.7,25.3,56.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2009,Kuruvai,507.4,37.6,23.4,58.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2009,Samba,1074.4,34.6,23.2,74.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2009,Kharif,1031.2,32.9,22.9,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2009,Rabi,714.1,30.4,20.3,81.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2009,Summer,476.6,36.4,24.4,63.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2010,Kuruvai,490.4,38.0,24.4,66.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2010,Samba,1327.5,33.4,21.9,74.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2010,Kharif,1299.6,33.9,23.1,74.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2010,Rabi,682.0,30.5,19.7,71.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2010,Summer,510.6,38.5,25.0,58.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2011,Kuruvai,482.0,38.5,24.9,60.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2011,Samba,1013.3,32.2,23.7,79.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2011,Kharif,1088.1,34.9,23.1,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2011,Rabi,689.6,30.9,20.6,73.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2011,Summer,469.0,38.3,24.7,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2012,Kuruvai,430.7,36.1,25.9,62.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2012,Samba,671.0,32.4,22.1,78.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2012,Kharif,615.3,34.2,22.9,76.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2012,Rabi,599.6,29.8,20.3,70.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2012,Summer,449.8,35.9,26.0,58.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2013,Kuruvai,372.3,36.4,24.3,61.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2013,Samba,917.2,33.5,23.1,71.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2013,Kharif,842.0,32.9,23.8,80.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2013,Rabi,552.9,30.4,20.3,68.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2013,Summer,384.4,36.2,25.0,60.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2014,Kuruvai,399.2,37.2,25.9,62.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2014,Samba,913.7,33.0,23.7,75.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2014,Kharif,964.5,33.5,22.1,79.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2014,Rabi,537.4,30.7,20.8,72.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2014,Summer,427.1,37.3,25.6,64.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2015,Kuruvai,367.1,36.1,25.6,65.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2015,Samba,1006.6,32.7,22.7,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2015,Kharif,1099.0,33.3,23.0,70.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2015,Rabi,360.9,30.6,21.8,74.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2015,Summer,400.0,36.0,24.6,60.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2016,Kuruvai,356.9,37.0,24.7,60.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2016,Samba,564.2,33.8,23.1,67.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2016,Kharif,522.8,32.5,22.9,75.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2016,Rabi,527.9,29.7,19.2,72.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2016,Summer,449.9,37.5,25.1,60.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2017,Kuruvai,357.2,37.0,24.9,68.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2017,Samba,819.7,32.9,22.7,81.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2017,Kharif,831.7,33.7,22.4,74.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2017,Rabi,569.4,29.8,19.8,65.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2017,Summer,293.3,36.6,24.8,64.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2018,Kuruvai,345.6,36.8,24.2,64.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2018,Samba,886.8,33.4,22.7,75.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2018,Kharif,822.5,33.0,23.6,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2018,Rabi,466.3,31.1,18.8,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2018,Summer,300.1,36.8,24.2,63.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2019,Kuruvai,332.3,35.8,25.6,57.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2019,Samba,942.3,32.7,22.5,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2019,Kharif,921.3,33.3,22.8,80.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2019,Rabi,555.7,29.4,21.2,66.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2019,Summer,375.6,37.4,24.3,60.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2020,Kuruvai,381.3,36.0,25.6,60.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2020,Samba,1152.8,34.4,24.4,76.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2020,Kharif,1044.7,32.4,22.3,79.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2020,Rabi,547.1,30.1,20.5,71.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2020,Summer,397.1,35.5,24.5,58.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2021,Kuruvai,470.1,37.9,24.9,61.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2021,Samba,1056.6,33.4,23.5,74.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2021,Kharif,1152.6,33.4,23.3,74.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2021,Rabi,525.9,31.0,20.0,70.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2021,Summer,455.5,36.6,25.9,71.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2022,Kuruvai,434.9,38.1,24.2,65.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2022,Samba,947.0,33.6,23.3,73.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2022,Kharif,944.2,32.8,25.0,79.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2022,Rabi,613.0,29.9,20.5,80.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2022,Summer,551.7,37.2,24.1,59.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2023,Kuruvai,435.7,37.4,25.7,61.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2023,Samba,1060.8,33.5,22.7,82.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2023,Kharif,1062.1,34.9,23.4,77.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2023,Rabi,611.4,30.5,21.4,68.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Tiruvarur,2023,Summer,501.6,35.8,25.0,62.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2005,Kuruvai,427.6,37.6,24.4,63.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2005,Samba,1006.0,33.0,22.6,73.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2005,Kharif,950.9,34.2,22.7,80.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2005,Rabi,521.2,29.9,20.9,66.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2005,Summer,406.8,37.5,25.3,63.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2006,Kuruvai,462.7,37.8,26.5,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2006,Samba,1102.0,34.9,22.9,71.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2006,Kharif,1018.8,31.8,23.6,78.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2006,Rabi,713.2,30.5,21.2,74.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2006,Summer,517.5,38.2,24.8,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2007,Kuruvai,462.0,36.1,25.0,55.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2007,Samba,1008.3,33.0,23.8,73.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2007,Kharif,989.9,32.5,22.9,76.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2007,Rabi,626.6,30.7,20.5,79.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2007,Summer,459.1,37.6,25.1,56.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2008,Kuruvai,544.3,35.7,25.3,57.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2008,Samba,1018.9,33.9,22.9,77.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2008,Kharif,995.6,33.7,23.9,74.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2008,Rabi,684.3,30.3,19.7,66.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2008,Summer,464.2,38.0,24.8,63.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2009,Kuruvai,472.0,37.9,24.7,63.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2009,Samba,1002.9,34.1,23.3,74.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2009,Kharif,1075.8,34.5,22.8,78.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2009,Rabi,625.5,31.2,21.1,75.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2009,Summer,508.6,38.2,24.4,69.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2010,Kuruvai,520.1,36.9,26.0,58.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2010,Samba,1297.7,33.3,23.7,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2010,Kharif,1181.3,35.4,24.1,77.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2010,Rabi,641.2,31.8,20.8,65.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2010,Summer,491.3,37.2,24.7,62.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2011,Kuruvai,412.4,36.2,24.9,58.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2011,Samba,1108.3,33.4,22.8,74.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2011,Kharif,1025.5,33.1,22.3,77.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2011,Rabi,604.1,31.8,21.0,71.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2011,Summer,462.1,37.3,24.6,65.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2012,Kuruvai,463.1,36.5,25.0,65.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2012,Samba,679.0,33.2,23.2,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2012,Kharif,704.8,33.5,22.2,80.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2012,Rabi,605.2,30.1,20.7,71.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2012,Summer,397.3,35.2,24.8,62.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2013,Kuruvai,368.0,37.6,25.7,69.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2013,Samba,833.4,32.4,24.3,70.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2013,Kharif,920.7,33.8,23.3,77.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2013,Rabi,619.8,30.8,21.3,65.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2013,Summer,373.1,38.5,24.2,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2014,Kuruvai,403.7,36.9,24.5,59.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2014,Samba,1001.0,34.4,22.5,70.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2014,Kharif,910.8,34.0,23.1,73.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2014,Rabi,544.2,30.9,19.7,70.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2014,Summer,397.7,35.9,25.9,66.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2015,Kuruvai,366.9,36.3,24.3,65.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2015,Samba,1063.5,33.8,24.0,73.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2015,Kharif,967.2,33.4,23.5,81.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2015,Rabi,497.7,31.6,20.9,69.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2015,Summer,383.0,36.9,25.0,57.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2016,Kuruvai,350.4,36.7,26.5,56.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2016,Samba,574.8,33.5,22.7,79.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2016,Kharif,567.5,33.4,23.5,68.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2016,Rabi,593.9,29.9,20.0,69.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2016,Summer,301.9,37.1,25.2,59.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2017,Kuruvai,418.1,38.5,25.2,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2017,Samba,866.2,33.1,23.7,71.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2017,Kharif,889.1,31.8,23.9,80.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2017,Rabi,474.0,30.4,20.8,68.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2017,Summer,318.4,37.2,26.0,53.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2018,Kuruvai,385.3,36.1,25.1,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2018,Samba,870.0,34.0,24.3,78.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2018,Kharif,777.3,33.5,22.9,71.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2018,Rabi,532.5,30.6,20.3,65.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2018,Summer,325.5,35.8,26.6,67.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2019,Kuruvai,457.8,36.8,25.6,58.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2019,Samba,772.7,33.9,23.3,79.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2019,Kharif,815.1,33.3,23.9,78.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2019,Rabi,446.0,30.1,20.9,67.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2019,Summer,382.2,38.8,24.8,59.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2020,Kuruvai,424.6,36.0,26.8,63.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2020,Samba,1129.1,33.0,23.4,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2020,Kharif,1158.8,33.2,22.9,77.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2020,Rabi,576.1,30.5,19.3,65.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2020,Summer,434.8,36.1,23.7,62.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2021,Kuruvai,478.3,36.4,24.6,54.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2021,Samba,1155.7,33.3,24.1,76.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2021,Kharif,1105.2,34.2,23.3,76.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2021,Rabi,551.4,30.0,19.0,71.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2021,Summer,451.6,36.4,25.3,61.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2022,Kuruvai,404.0,35.2,24.8,61.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2022,Samba,1001.2,33.8,22.9,79.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2022,Kharif,938.7,33.9,23.9,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2022,Rabi,576.1,30.3,19.9,67.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2022,Summer,436.5,36.1,25.1,61.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2023,Kuruvai,487.6,37.0,23.8,58.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2023,Samba,871.2,34.1,23.0,80.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2023,Kharif,997.2,32.0,23.0,79.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2023,Rabi,734.9,29.8,21.7,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Nagapattinam,2023,Summer,514.0,37.2,24.3,62.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2005,Kuruvai,408.8,35.6,25.5,58.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2005,Samba,981.2,34.0,22.1,77.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2005,Kharif,953.0,34.1,22.8,77.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2005,Rabi,597.8,30.6,20.8,75.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2005,Summer,336.9,36.5,26.3,63.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2006,Kuruvai,534.1,35.5,23.8,65.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2006,Samba,947.8,33.7,23.0,76.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2006,Kharif,1048.5,32.4,22.5,67.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2006,Rabi,661.7,30.2,21.0,79.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2006,Summer,470.1,36.2,24.0,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2007,Kuruvai,426.3,38.1,25.0,62.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2007,Samba,1082.3,34.0,23.7,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2007,Kharif,1117.1,34.2,23.2,76.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2007,Rabi,726.0,30.2,20.2,63.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2007,Summer,495.0,38.3,25.4,63.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2008,Kuruvai,524.7,36.2,24.0,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2008,Samba,1051.4,32.4,23.2,75.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2008,Kharif,1078.5,33.1,22.7,74.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2008,Rabi,544.5,30.2,21.3,64.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2008,Summer,487.1,37.3,26.4,60.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2009,Kuruvai,548.1,36.7,23.8,65.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2009,Samba,1026.7,32.1,23.2,67.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2009,Kharif,1134.5,33.7,23.3,72.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2009,Rabi,707.9,30.3,20.4,71.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2009,Summer,458.8,37.0,24.8,62.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2010,Kuruvai,458.4,37.5,25.0,60.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2010,Samba,1251.1,33.6,23.3,80.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2010,Kharif,1258.4,33.2,23.2,75.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2010,Rabi,695.9,29.7,21.0,70.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2010,Summer,499.8,37.4,25.3,60.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2011,Kuruvai,372.4,38.6,25.3,58.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2011,Samba,1097.5,33.2,22.8,77.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2011,Kharif,1061.9,34.2,23.4,74.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2011,Rabi,665.2,31.3,19.7,71.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2011,Summer,517.5,37.7,24.5,57.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2012,Kuruvai,462.7,38.1,24.8,60.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2012,Samba,672.6,33.6,22.8,74.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2012,Kharif,617.1,34.0,23.9,81.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2012,Rabi,615.5,30.8,20.7,74.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2012,Summer,459.3,35.9,24.7,60.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2013,Kuruvai,368.4,37.8,24.7,58.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2013,Samba,921.7,32.6,23.5,80.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2013,Kharif,1013.8,34.4,22.4,78.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2013,Rabi,611.9,30.1,20.6,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2013,Summer,394.4,37.4,24.4,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2014,Kuruvai,366.4,37.5,25.2,58.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2014,Samba,896.2,34.9,22.9,73.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2014,Kharif,860.1,33.7,23.5,69.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2014,Rabi,621.9,31.4,19.5,69.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2014,Summer,403.3,37.9,24.6,59.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2015,Kuruvai,357.1,37.4,25.1,64.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2015,Samba,1056.7,32.9,23.1,73.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2015,Kharif,1015.2,33.1,23.6,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2015,Rabi,535.9,29.8,21.1,66.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2015,Summer,372.1,36.4,24.4,56.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2016,Kuruvai,393.7,37.3,25.1,60.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2016,Samba,555.7,33.5,24.4,75.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2016,Kharif,493.0,33.9,23.4,78.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2016,Rabi,494.4,30.8,21.7,69.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2016,Summer,306.1,36.6,25.8,65.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2017,Kuruvai,266.7,36.6,24.9,60.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2017,Samba,799.2,32.0,23.0,75.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2017,Kharif,707.4,34.1,23.5,75.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2017,Rabi,561.7,30.2,21.0,63.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2017,Summer,385.0,35.7,25.5,64.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2018,Kuruvai,379.4,36.9,25.9,71.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2018,Samba,868.9,33.3,23.4,72.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2018,Kharif,839.4,32.2,23.3,75.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2018,Rabi,470.1,29.8,19.3,71.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2018,Summer,325.3,35.7,24.7,61.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2019,Kuruvai,324.9,37.0,25.8,60.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2019,Samba,896.2,33.6,22.7,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2019,Kharif,901.1,33.1,22.9,76.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2019,Rabi,500.2,30.9,20.4,74.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2019,Summer,373.8,37.3,24.9,57.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2020,Kuruvai,352.5,37.6,25.3,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2020,Samba,1164.7,33.6,23.0,85.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2020,Kharif,1099.6,34.0,22.8,75.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2020,Rabi,465.1,30.3,21.0,65.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2020,Summer,393.0,35.4,26.7,57.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2021,Kuruvai,421.3,36.1,25.7,66.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2021,Samba,1045.9,33.0,22.1,77.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2021,Kharif,1174.5,33.3,22.5,72.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2021,Rabi,592.1,31.6,20.4,71.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2021,Summer,431.5,36.2,23.8,59.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2022,Kuruvai,453.0,35.5,25.0,64.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2022,Samba,1102.3,32.9,22.2,75.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2022,Kharif,1050.6,33.0,23.0,76.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2022,Rabi,545.4,30.5,20.8,72.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2022,Summer,460.1,39.4,25.0,57.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2023,Kuruvai,460.8,37.0,24.5,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2023,Samba,1131.6,32.8,22.3,77.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2023,Kharif,1025.4,33.1,23.3,78.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2023,Rabi,669.4,30.9,20.6,68.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Coimbatore,2023,Summer,482.8,37.6,25.0,58.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2005,Kuruvai,470.1,36.1,25.3,63.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2005,Samba,977.7,33.2,22.7,74.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2005,Kharif,869.8,34.1,24.0,83.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2005,Rabi,547.9,31.0,21.2,72.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2005,Summer,414.8,36.0,24.6,58.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2006,Kuruvai,425.7,36.6,25.3,66.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2006,Samba,938.2,33.3,23.0,78.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2006,Kharif,975.9,34.1,22.6,77.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2006,Rabi,515.1,30.5,20.9,71.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2006,Summer,427.7,38.2,24.2,57.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2007,Kuruvai,417.0,34.8,24.6,62.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2007,Samba,947.5,33.9,23.0,74.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2007,Kharif,922.5,33.7,22.5,74.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2007,Rabi,618.2,30.1,19.8,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2007,Summer,483.9,36.7,24.7,59.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2008,Kuruvai,483.8,37.4,25.9,59.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2008,Samba,1026.9,33.8,23.7,76.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2008,Kharif,1039.4,33.1,23.1,80.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2008,Rabi,670.6,30.8,19.8,68.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2008,Summer,476.2,36.7,25.2,64.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2009,Kuruvai,541.7,36.1,26.0,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2009,Samba,1148.0,33.0,23.2,75.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2009,Kharif,996.0,34.3,24.2,81.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2009,Rabi,621.3,30.8,20.3,72.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2009,Summer,450.8,35.0,24.6,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2010,Kuruvai,500.0,36.6,25.2,63.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2010,Samba,1229.6,34.8,22.8,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2010,Kharif,1303.0,33.5,23.6,81.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2010,Rabi,681.4,30.4,20.1,63.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2010,Summer,370.3,38.0,25.6,55.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2011,Kuruvai,495.0,37.4,23.9,67.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2011,Samba,1155.3,34.5,21.1,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2011,Kharif,1052.6,33.1,22.6,75.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2011,Rabi,644.2,29.3,20.7,66.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2011,Summer,470.8,35.9,25.7,63.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2012,Kuruvai,484.4,36.6,24.7,60.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2012,Samba,827.2,32.5,23.5,85.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2012,Kharif,687.2,33.7,23.2,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2012,Rabi,584.2,31.1,20.4,71.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2012,Summer,439.2,38.5,23.9,62.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2013,Kuruvai,460.0,38.1,25.3,58.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2013,Samba,893.7,34.7,22.2,75.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2013,Kharif,945.0,33.7,22.5,79.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2013,Rabi,584.0,30.2,18.9,75.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2013,Summer,403.9,36.2,26.0,66.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2014,Kuruvai,415.9,35.4,24.1,68.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2014,Samba,795.6,34.1,23.1,71.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2014,Kharif,924.0,34.3,22.3,79.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2014,Rabi,531.4,28.5,21.7,66.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2014,Summer,436.3,37.2,24.4,58.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2015,Kuruvai,300.4,35.5,25.2,62.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2015,Samba,1017.5,33.7,23.3,81.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2015,Kharif,1000.4,35.2,23.2,71.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2015,Rabi,546.2,29.0,20.8,67.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2015,Summer,413.1,35.7,25.4,57.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2016,Kuruvai,453.1,36.6,24.9,62.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2016,Samba,565.0,33.5,23.0,73.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2016,Kharif,586.0,32.8,22.3,76.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2016,Rabi,604.5,30.3,20.5,68.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2016,Summer,320.0,37.8,25.7,60.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2017,Kuruvai,360.8,36.8,25.6,62.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2017,Samba,845.2,34.1,23.1,80.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2017,Kharif,844.4,32.9,22.8,76.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2017,Rabi,542.4,29.6,20.8,66.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2017,Summer,393.9,36.3,25.1,65.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2018,Kuruvai,421.3,36.2,25.9,61.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2018,Samba,728.6,32.4,23.0,82.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2018,Kharif,901.8,33.3,22.2,81.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2018,Rabi,554.6,29.7,19.9,73.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2018,Summer,322.4,35.3,25.1,57.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2019,Kuruvai,345.6,37.1,24.9,58.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2019,Samba,908.0,34.0,22.9,77.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2019,Kharif,906.5,34.0,22.2,79.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2019,Rabi,473.0,30.3,21.5,72.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2019,Summer,380.3,37.0,25.7,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2020,Kuruvai,438.8,37.8,23.7,65.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2020,Samba,1041.7,35.2,22.7,78.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2020,Kharif,1246.0,33.1,23.8,75.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2020,Rabi,624.5,30.6,21.5,65.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2020,Summer,346.3,37.5,23.6,61.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2021,Kuruvai,421.3,37.8,25.4,62.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2021,Samba,1073.8,34.5,23.4,72.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2021,Kharif,1204.5,34.1,22.0,76.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2021,Rabi,634.5,29.5,20.7,67.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2021,Summer,480.3,36.9,24.7,64.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2022,Kuruvai,423.9,36.4,23.5,63.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2022,Samba,946.9,33.1,22.5,79.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2022,Kharif,967.4,33.6,23.0,72.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2022,Rabi,651.0,30.0,20.4,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2022,Summer,492.9,37.4,24.4,63.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2023,Kuruvai,481.4,36.2,26.3,62.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2023,Samba,960.4,34.2,22.2,75.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2023,Kharif,1046.4,32.9,23.5,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2023,Rabi,625.6,29.8,20.6,60.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Madurai,2023,Summer,467.8,38.1,25.1,64.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2005,Kuruvai,409.2,35.4,26.2,62.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2005,Samba,1026.0,31.9,22.5,77.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2005,Kharif,919.7,33.0,22.1,81.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2005,Rabi,539.5,30.6,19.8,70.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2005,Summer,434.9,38.1,24.7,63.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2006,Kuruvai,457.5,36.5,24.6,63.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2006,Samba,991.6,33.8,22.6,77.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2006,Kharif,1046.7,33.0,23.7,67.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2006,Rabi,633.5,30.6,21.1,72.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2006,Summer,487.1,37.8,24.3,58.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2007,Kuruvai,512.2,36.7,26.3,65.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2007,Samba,1135.7,34.6,23.2,71.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2007,Kharif,973.4,34.9,24.2,73.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2007,Rabi,791.3,29.8,19.0,68.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2007,Summer,503.0,36.6,25.3,68.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2008,Kuruvai,487.6,36.6,25.6,60.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2008,Samba,1133.8,32.2,22.8,77.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2008,Kharif,1154.2,34.8,23.0,79.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2008,Rabi,645.1,29.6,20.8,65.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2008,Summer,439.2,36.9,25.4,57.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2009,Kuruvai,490.9,38.3,25.2,60.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2009,Samba,995.0,34.3,23.1,76.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2009,Kharif,1069.3,34.3,23.9,73.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2009,Rabi,697.5,30.0,20.2,64.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2009,Summer,527.8,36.8,25.4,60.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2010,Kuruvai,500.9,36.2,23.7,56.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2010,Samba,1250.3,34.8,23.1,75.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2010,Kharif,1301.9,33.9,24.1,74.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2010,Rabi,572.1,31.3,18.9,73.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2010,Summer,460.5,36.7,25.1,65.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2011,Kuruvai,456.2,36.2,24.2,59.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2011,Samba,1027.4,34.3,22.9,79.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2011,Kharif,993.2,33.3,23.7,74.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2011,Rabi,676.5,30.3,21.0,72.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2011,Summer,421.0,37.1,24.1,59.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2012,Kuruvai,485.5,37.1,25.2,55.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2012,Samba,694.7,34.3,24.2,77.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2012,Kharif,724.4,32.7,23.0,75.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2012,Rabi,650.2,31.9,20.8,69.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2012,Summer,434.6,36.7,25.2,60.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2013,Kuruvai,396.8,36.8,26.0,54.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2013,Samba,947.2,33.1,23.2,78.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2013,Kharif,919.6,33.9,22.8,74.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2013,Rabi,590.2,30.8,20.9,60.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2013,Summer,396.6,36.6,25.0,64.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2014,Kuruvai,407.0,36.7,26.3,56.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2014,Samba,997.3,34.2,22.8,81.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2014,Kharif,1038.9,33.2,22.4,74.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2014,Rabi,530.0,32.7,20.4,66.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2014,Summer,312.3,35.5,25.3,59.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2015,Kuruvai,361.1,36.2,25.7,62.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2015,Samba,1194.8,33.9,23.0,75.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2015,Kharif,1135.4,32.9,22.6,75.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2015,Rabi,574.4,29.8,21.3,73.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2015,Summer,325.0,35.9,24.8,59.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2016,Kuruvai,448.2,38.1,25.3,63.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2016,Samba,528.0,34.5,23.2,81.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2016,Kharif,606.9,32.8,22.9,72.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2016,Rabi,509.7,30.3,19.4,76.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2016,Summer,340.9,36.1,24.9,63.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2017,Kuruvai,335.2,37.4,23.8,66.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2017,Samba,728.1,34.0,23.2,73.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2017,Kharif,829.3,33.3,22.9,76.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2017,Rabi,492.3,29.5,20.8,66.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2017,Summer,307.7,37.7,24.4,57.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2018,Kuruvai,354.3,38.4,23.5,62.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2018,Samba,864.9,33.2,23.6,78.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2018,Kharif,859.0,34.1,23.0,73.7,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2018,Rabi,586.8,30.6,21.0,70.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2018,Summer,355.2,36.1,25.8,60.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2019,Kuruvai,389.5,38.5,24.0,57.4,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2019,Samba,933.7,33.2,23.9,75.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2019,Kharif,932.6,34.2,23.4,70.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2019,Rabi,491.2,31.5,19.8,65.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2019,Summer,342.0,37.3,24.6,61.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2020,Kuruvai,460.6,35.8,25.2,68.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2020,Samba,1052.1,33.1,22.8,76.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2020,Kharif,1172.6,33.9,22.2,77.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2020,Rabi,626.6,29.2,18.7,70.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2020,Summer,436.2,37.4,24.4,60.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2021,Kuruvai,408.2,37.3,24.9,61.2,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2021,Samba,1253.2,34.1,23.7,80.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2021,Kharif,1215.9,32.4,23.5,78.6,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2021,Rabi,554.2,29.9,20.7,65.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2021,Summer,412.0,36.8,25.2,55.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2022,Kuruvai,456.8,36.9,24.4,71.3,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2022,Samba,925.2,34.1,23.9,75.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2022,Kharif,1165.2,32.1,23.6,79.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2022,Rabi,605.2,31.2,20.5,79.1,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2022,Summer,448.2,36.3,25.4,68.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2023,Kuruvai,467.8,37.5,25.5,60.9,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2023,Samba,1176.9,32.2,22.9,76.8,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2023,Kharif,991.7,33.6,22.8,75.0,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2023,Rabi,508.9,30.9,22.0,70.5,IMD Gridded 0.25deg Series
+Tamil Nadu,Salem,2023,Summer,527.0,36.7,25.2,63.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2005,Kuruvai,433.4,37.3,25.0,64.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2005,Samba,935.6,32.9,22.9,76.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2005,Kharif,874.6,34.5,23.0,77.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2005,Rabi,571.3,31.5,20.2,73.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2005,Summer,474.1,38.7,25.1,70.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2006,Kuruvai,450.7,35.3,24.4,60.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2006,Samba,995.7,32.9,23.3,77.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2006,Kharif,1069.3,33.5,24.2,78.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2006,Rabi,613.4,30.1,20.3,72.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2006,Summer,374.8,35.9,22.9,61.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2007,Kuruvai,508.3,37.5,24.7,59.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2007,Samba,982.4,32.8,22.9,77.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2007,Kharif,1040.8,33.3,23.3,73.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2007,Rabi,646.3,30.2,21.2,72.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2007,Summer,471.9,39.2,25.9,66.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2008,Kuruvai,444.7,37.1,24.9,62.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2008,Samba,1183.3,33.2,23.1,75.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2008,Kharif,1114.6,32.7,23.1,76.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2008,Rabi,583.0,30.7,19.9,67.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2008,Summer,414.5,39.5,26.3,64.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2009,Kuruvai,512.3,37.4,25.6,65.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2009,Samba,1054.4,35.2,23.6,74.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2009,Kharif,1202.3,33.6,20.9,79.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2009,Rabi,701.1,30.9,19.8,66.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2009,Summer,490.2,35.1,23.7,59.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2010,Kuruvai,488.2,38.1,25.9,62.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2010,Samba,1207.4,32.1,22.9,75.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2010,Kharif,1299.3,32.6,22.7,78.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2010,Rabi,784.8,31.0,19.7,74.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2010,Summer,541.8,36.4,24.6,62.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2011,Kuruvai,539.6,38.3,25.1,68.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2011,Samba,1079.5,34.1,23.5,78.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2011,Kharif,1092.9,33.8,22.6,71.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2011,Rabi,622.0,30.7,20.9,74.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2011,Summer,451.8,36.0,25.3,52.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2012,Kuruvai,480.5,37.0,25.6,61.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2012,Samba,721.1,33.8,23.4,70.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2012,Kharif,791.3,31.6,24.4,70.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2012,Rabi,624.5,31.2,19.9,67.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2012,Summer,412.0,37.1,23.9,63.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2013,Kuruvai,389.6,36.3,25.4,59.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2013,Samba,1028.8,34.3,23.3,75.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2013,Kharif,1057.8,32.4,24.4,78.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2013,Rabi,525.4,31.0,20.8,74.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2013,Summer,406.6,37.0,24.8,57.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2014,Kuruvai,361.7,36.8,25.1,69.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2014,Samba,905.2,33.2,22.7,76.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2014,Kharif,953.5,33.6,23.0,82.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2014,Rabi,422.4,30.5,21.4,71.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2014,Summer,361.0,36.6,26.1,55.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2015,Kuruvai,375.8,36.6,25.1,58.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2015,Samba,989.9,32.2,23.7,77.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2015,Kharif,1110.5,33.7,23.0,78.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2015,Rabi,575.6,29.7,20.8,67.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2015,Summer,459.3,35.5,25.7,68.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2016,Kuruvai,388.3,37.1,24.3,67.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2016,Samba,561.0,33.9,23.0,76.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2016,Kharif,587.6,33.4,23.2,78.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2016,Rabi,422.2,30.9,21.8,72.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2016,Summer,365.1,35.1,24.0,59.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2017,Kuruvai,330.4,37.1,25.2,67.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2017,Samba,913.0,35.0,22.1,80.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2017,Kharif,783.2,34.0,24.1,71.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2017,Rabi,549.5,29.7,19.4,70.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2017,Summer,370.1,37.4,25.4,53.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2018,Kuruvai,378.8,35.7,24.8,59.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2018,Samba,720.8,34.7,22.3,77.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2018,Kharif,801.6,34.1,23.2,75.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2018,Rabi,493.0,30.0,20.6,70.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2018,Summer,271.9,36.5,25.8,60.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2019,Kuruvai,358.9,36.1,25.6,55.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2019,Samba,926.6,32.9,22.0,78.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2019,Kharif,975.2,33.8,22.5,75.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2019,Rabi,524.3,29.8,20.9,69.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2019,Summer,329.3,36.5,25.8,60.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2020,Kuruvai,396.5,37.5,24.9,68.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2020,Samba,1025.9,34.0,24.1,72.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2020,Kharif,1105.3,33.6,23.9,80.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2020,Rabi,544.7,31.2,20.6,74.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2020,Summer,400.0,36.6,25.4,57.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2021,Kuruvai,358.4,36.2,25.0,61.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2021,Samba,1082.6,32.7,23.6,81.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2021,Kharif,1243.5,34.1,23.8,74.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2021,Rabi,585.1,31.6,20.3,71.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2021,Summer,457.5,38.0,24.4,60.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2022,Kuruvai,366.9,35.5,25.6,62.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2022,Samba,1045.2,34.3,24.2,79.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2022,Kharif,917.9,33.1,23.1,79.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2022,Rabi,598.7,30.8,20.9,70.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2022,Summer,479.8,35.8,25.9,60.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2023,Kuruvai,435.2,35.4,26.2,67.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2023,Samba,1043.1,33.3,24.0,73.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2023,Kharif,978.0,32.1,23.8,70.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2023,Rabi,711.8,30.7,19.7,68.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,East Godavari,2023,Summer,442.0,35.7,25.6,61.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2005,Kuruvai,530.7,36.6,23.8,68.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2005,Samba,972.2,33.7,22.9,74.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2005,Kharif,1057.2,33.2,24.1,79.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2005,Rabi,537.8,31.0,20.6,61.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2005,Summer,428.8,37.7,26.4,58.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2006,Kuruvai,503.7,36.5,24.7,65.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2006,Samba,962.3,34.0,23.6,76.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2006,Kharif,1080.5,33.9,23.2,75.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2006,Rabi,648.1,31.0,20.1,71.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2006,Summer,431.3,36.9,25.1,57.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2007,Kuruvai,498.8,36.4,24.0,61.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2007,Samba,1043.4,33.2,22.5,77.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2007,Kharif,1034.0,32.8,23.5,74.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2007,Rabi,659.2,30.6,21.1,70.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2007,Summer,431.3,36.9,26.1,55.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2008,Kuruvai,542.6,35.1,24.6,61.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2008,Samba,1187.3,33.5,22.0,79.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2008,Kharif,1069.1,34.3,23.6,74.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2008,Rabi,674.4,30.5,20.1,71.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2008,Summer,524.4,36.6,25.2,56.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2009,Kuruvai,428.9,36.3,25.7,60.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2009,Samba,966.5,33.5,23.2,73.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2009,Kharif,1154.5,33.4,23.6,78.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2009,Rabi,641.2,30.3,20.1,67.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2009,Summer,548.6,35.5,24.0,63.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2010,Kuruvai,517.9,38.2,23.1,63.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2010,Samba,1296.9,34.6,23.1,74.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2010,Kharif,1310.7,33.0,23.4,74.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2010,Rabi,618.7,31.9,22.0,69.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2010,Summer,528.6,37.4,25.2,68.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2011,Kuruvai,478.6,36.8,24.8,56.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2011,Samba,1076.8,33.1,23.1,75.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2011,Kharif,1030.0,33.7,23.5,75.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2011,Rabi,628.5,30.8,20.9,70.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2011,Summer,437.3,36.5,25.1,56.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2012,Kuruvai,416.2,37.8,24.8,62.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2012,Samba,692.4,32.4,22.7,71.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2012,Kharif,722.1,33.8,23.3,75.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2012,Rabi,595.0,31.6,20.7,70.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2012,Summer,438.8,35.7,25.8,64.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2013,Kuruvai,383.7,36.4,25.0,55.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2013,Samba,910.6,32.9,23.8,73.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2013,Kharif,1072.9,34.3,23.8,79.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2013,Rabi,588.2,30.7,19.7,72.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2013,Summer,491.8,35.6,24.3,68.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2014,Kuruvai,426.4,37.1,24.3,61.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2014,Samba,991.7,35.1,23.4,78.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2014,Kharif,853.8,34.1,23.6,76.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2014,Rabi,454.2,31.2,20.4,68.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2014,Summer,295.3,36.2,25.0,67.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2015,Kuruvai,347.6,36.8,25.1,59.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2015,Samba,995.2,33.2,24.0,74.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2015,Kharif,988.4,32.1,22.9,74.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2015,Rabi,583.6,30.6,20.9,64.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2015,Summer,399.9,36.8,24.3,63.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2016,Kuruvai,341.2,36.5,25.5,69.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2016,Samba,615.7,33.6,22.8,76.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2016,Kharif,583.3,33.8,22.1,77.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2016,Rabi,501.3,30.7,21.1,76.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2016,Summer,377.4,37.0,24.4,56.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2017,Kuruvai,372.8,36.7,25.0,67.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2017,Samba,712.9,33.6,23.0,74.4,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2017,Kharif,980.7,33.1,23.6,71.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2017,Rabi,506.6,29.8,19.7,69.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2017,Summer,353.4,37.8,24.3,59.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2018,Kuruvai,301.4,37.0,25.6,64.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2018,Samba,842.2,33.3,22.8,76.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2018,Kharif,858.0,35.2,22.7,75.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2018,Rabi,500.5,31.3,21.6,64.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2018,Summer,336.8,36.1,25.8,57.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2019,Kuruvai,407.8,36.8,24.7,66.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2019,Samba,883.3,32.9,23.6,73.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2019,Kharif,915.4,33.3,22.9,75.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2019,Rabi,501.9,30.4,20.3,71.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2019,Summer,340.6,36.6,25.2,60.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2020,Kuruvai,377.8,37.5,24.6,65.7,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2020,Samba,1119.4,34.8,24.1,78.5,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2020,Kharif,1168.7,33.3,23.3,72.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2020,Rabi,649.6,30.4,20.6,69.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2020,Summer,428.2,39.1,25.4,54.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2021,Kuruvai,421.3,36.7,26.7,65.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2021,Samba,1114.9,33.4,22.9,76.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2021,Kharif,1004.5,34.5,23.9,74.9,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2021,Rabi,587.3,30.4,21.4,70.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2021,Summer,426.6,36.3,25.9,57.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2022,Kuruvai,437.4,38.3,24.2,58.0,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2022,Samba,993.9,33.3,23.1,77.8,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2022,Kharif,1082.7,34.3,23.5,76.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2022,Rabi,719.5,30.8,21.3,69.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2022,Summer,516.2,38.0,25.6,62.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2023,Kuruvai,484.7,36.7,24.7,58.2,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2023,Samba,1108.7,34.0,23.5,73.3,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2023,Kharif,1111.1,32.6,22.1,81.6,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2023,Rabi,632.1,31.0,19.8,65.1,IMD Gridded 0.25deg Series
+Andhra Pradesh,Anantapur,2023,Summer,456.4,38.3,23.8,59.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2005,Kuruvai,431.5,37.1,25.9,59.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2005,Samba,931.0,33.4,23.4,68.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2005,Kharif,1018.1,33.0,23.1,79.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2005,Rabi,558.9,30.8,20.8,74.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2005,Summer,388.5,37.0,26.5,63.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2006,Kuruvai,481.3,37.6,25.1,59.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2006,Samba,1010.1,33.0,22.3,74.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2006,Kharif,1062.9,33.6,22.9,78.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2006,Rabi,589.5,31.1,21.3,69.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2006,Summer,494.2,38.7,24.1,54.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2007,Kuruvai,378.6,35.8,24.0,63.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2007,Samba,951.5,33.2,23.2,74.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2007,Kharif,1011.3,32.3,23.8,76.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2007,Rabi,549.8,30.4,20.7,73.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2007,Summer,407.3,36.5,25.4,62.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2008,Kuruvai,487.0,37.9,24.7,64.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2008,Samba,1149.1,33.8,22.6,73.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2008,Kharif,1067.6,33.7,23.2,81.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2008,Rabi,636.2,30.1,21.5,71.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2008,Summer,474.0,36.2,24.5,64.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2009,Kuruvai,517.5,37.3,26.1,54.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2009,Samba,1016.2,34.1,22.6,76.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2009,Kharif,1019.7,32.8,24.0,77.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2009,Rabi,636.1,30.2,19.7,68.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2009,Summer,557.7,36.6,25.1,57.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2010,Kuruvai,520.4,37.9,24.6,65.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2010,Samba,1236.5,34.3,22.4,75.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2010,Kharif,1119.9,33.7,23.4,76.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2010,Rabi,693.6,29.8,20.9,71.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2010,Summer,508.6,37.5,25.0,65.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2011,Kuruvai,460.3,36.1,24.2,67.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2011,Samba,1038.6,32.3,23.3,80.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2011,Kharif,994.9,34.0,22.2,79.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2011,Rabi,649.0,30.0,20.0,66.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2011,Summer,420.0,36.2,23.8,66.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2012,Kuruvai,465.0,36.4,26.0,61.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2012,Samba,741.9,34.8,23.1,79.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2012,Kharif,631.8,33.6,23.5,75.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2012,Rabi,600.5,29.6,19.7,73.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2012,Summer,458.0,37.8,25.2,56.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2013,Kuruvai,442.1,38.4,26.0,58.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2013,Samba,757.1,34.6,23.9,73.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2013,Kharif,996.7,33.8,22.5,75.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2013,Rabi,612.9,30.2,20.0,66.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2013,Summer,455.7,36.7,25.6,64.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2014,Kuruvai,380.4,37.8,24.9,62.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2014,Samba,988.9,33.4,23.9,77.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2014,Kharif,909.8,33.4,23.9,75.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2014,Rabi,512.5,30.1,20.4,65.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2014,Summer,474.4,36.5,24.9,60.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2015,Kuruvai,357.1,35.8,24.8,57.5,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2015,Samba,1029.5,32.9,23.0,76.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2015,Kharif,1103.6,33.8,23.2,73.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2015,Rabi,534.9,31.1,20.5,72.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2015,Summer,422.4,37.0,24.2,64.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2016,Kuruvai,362.9,36.6,24.3,55.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2016,Samba,541.6,33.4,22.4,75.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2016,Kharif,543.6,33.4,23.7,78.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2016,Rabi,520.6,28.8,19.7,67.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2016,Summer,369.5,37.0,25.1,59.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2017,Kuruvai,283.1,35.7,25.0,67.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2017,Samba,826.4,33.8,22.6,77.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2017,Kharif,888.1,32.2,22.9,73.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2017,Rabi,519.8,30.8,19.9,64.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2017,Summer,325.2,37.9,24.5,62.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2018,Kuruvai,356.6,38.2,24.9,65.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2018,Samba,903.4,31.8,23.3,78.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2018,Kharif,861.4,33.8,23.6,73.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2018,Rabi,531.8,31.5,19.9,73.9,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2018,Summer,310.8,38.2,25.8,62.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2019,Kuruvai,363.5,35.9,25.5,57.4,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2019,Samba,857.0,34.2,23.3,85.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2019,Kharif,838.8,33.4,22.1,77.5,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2019,Rabi,556.3,32.3,20.8,66.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2019,Summer,414.9,37.0,25.1,61.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2020,Kuruvai,459.1,37.8,25.5,60.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2020,Samba,1031.5,32.1,23.5,77.5,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2020,Kharif,1100.6,32.2,22.2,76.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2020,Rabi,652.4,30.6,21.3,71.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2020,Summer,421.0,37.5,24.6,64.5,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2021,Kuruvai,408.2,37.3,24.4,71.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2021,Samba,1211.6,33.7,23.5,73.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2021,Kharif,1080.5,33.6,23.2,75.6,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2021,Rabi,605.5,29.3,20.9,75.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2021,Summer,451.3,37.2,26.0,59.3,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2022,Kuruvai,507.5,36.3,23.8,59.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2022,Samba,1007.2,34.8,24.5,78.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2022,Kharif,960.7,32.5,23.0,80.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2022,Rabi,568.6,31.1,21.7,70.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2022,Summer,473.3,36.9,26.0,63.7,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2023,Kuruvai,461.3,35.4,25.0,60.8,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2023,Samba,1065.0,33.9,22.4,74.2,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2023,Kharif,1034.4,32.9,23.0,82.1,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2023,Rabi,538.0,29.8,20.2,79.0,IMD Gridded 0.25deg Series
+Karnataka,Mandya,2023,Summer,573.2,37.1,24.7,58.7,IMD Gridded 0.25deg Series
