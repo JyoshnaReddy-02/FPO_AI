@@ -88,3 +88,28 @@ export async function updateRequestStatus(requestId, status) {
   if (!res.ok) throw new Error('Failed to update request status');
   return res.json();
 }
+
+// Admin & Telemetry API
+export async function fetchAdminTelemetry() {
+  const res = await fetch(`${API_BASE}/admin/telemetry`);
+  if (!res.ok) throw new Error('Failed to fetch ML telemetry');
+  return res.json();
+}
+
+export async function fetchAdminPipelineHealth() {
+  const res = await fetch(`${API_BASE}/admin/pipeline-health`);
+  if (!res.ok) throw new Error('Failed to fetch pipeline health');
+  return res.json();
+}
+
+export async function fetchAdminActivityLogs(limit = 50) {
+  const res = await fetch(`${API_BASE}/admin/activity-logs?limit=${limit}`);
+  if (!res.ok) throw new Error('Failed to fetch activity logs');
+  return res.json();
+}
+
+export async function fetchAdminOverview() {
+  const res = await fetch(`${API_BASE}/admin/overview`);
+  if (!res.ok) throw new Error('Failed to fetch admin overview');
+  return res.json();
+}
