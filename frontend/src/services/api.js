@@ -50,6 +50,19 @@ export async function fetchListings(filters = {}) {
   return res.json();
 }
 
+export async function createListing(payload) {
+  const res = await fetch(`${API_BASE}/marketplace/listings`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || 'Failed to create listing');
+  }
+  return res.json();
+}
+
 export async function submitBuyerRequest(payload) {
   const res = await fetch(`${API_BASE}/marketplace/requests`, {
     method: 'POST',
