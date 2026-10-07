@@ -19,8 +19,18 @@ import {
 
 export const HomeView = ({ setCurrentView }) => {
   const { t } = useTranslation();
-  const { switchRole } = useAuth();
+  const { switchRole, isAuthenticated, setShowAuthModal, setAuthIntentPortal } = useAuth();
   const { speakText } = useTheme();
+
+  const handlePortalSelect = (targetRole) => {
+    if (!isAuthenticated) {
+      if (setAuthIntentPortal) setAuthIntentPortal(targetRole);
+      setShowAuthModal(true);
+      return;
+    }
+    switchRole(targetRole);
+    setCurrentView(targetRole);
+  };
 
   return (
     <div className="space-y-12 pb-12">
@@ -100,7 +110,7 @@ export const HomeView = ({ setCurrentView }) => {
           {/* Farmer Card */}
           <div
             id="card-role-farmer"
-            onClick={() => { switchRole('farmer'); setCurrentView('farmer'); }}
+            onClick={() => handlePortalSelect('farmer')}
             className="group cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-xl transition-all"
           >
             <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -121,7 +131,7 @@ export const HomeView = ({ setCurrentView }) => {
           {/* Buyer Card */}
           <div
             id="card-role-buyer"
-            onClick={() => { switchRole('buyer'); setCurrentView('buyer'); }}
+            onClick={() => handlePortalSelect('buyer')}
             className="group cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-xl transition-all"
           >
             <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -142,7 +152,7 @@ export const HomeView = ({ setCurrentView }) => {
           {/* Admin Card */}
           <div
             id="card-role-admin"
-            onClick={() => { switchRole('admin'); setCurrentView('admin'); }}
+            onClick={() => handlePortalSelect('admin')}
             className="group cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-xl transition-all"
           >
             <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">

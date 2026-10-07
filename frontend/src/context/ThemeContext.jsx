@@ -37,40 +37,155 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('fpo_large_text', largeText);
   }, [largeText]);
 
-  // Farmer Accessibility: Text-To-Speech (TTS) engine
-  const speakText = (text) => {
-    if (!('speechSynthesis' in window)) {
-      alert('Speech synthesis is not supported in this browser.');
-      return;
-    }
+  // Farmer Accessibility: Text-To-Speech (TTS) engine with robust Indic fallback
+  const [voices, setVoices] = useState([]);
+  const activeAudioRef = React.useRef(null);
 
-    window.speechSynthesis.cancel();
-    if (isSpeaking) {
-      setIsSpeaking(false);
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    const langMap = {
-      en: 'en-IN',
-      ta: 'ta-IN',
-      hi: 'hi-IN',
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const updateVoices = () => {
+      const v = window.speechSynthesis.getVoices();
+      if (v && v.length > 0) setVoices(v);
     };
-    utterance.lang = langMap[i18n.language] || 'en-IN';
-    utterance.rate = 0.9; // Slightly slower for clarity in rural and regional contexts
-
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-
-    window.speechSynthesis.speak(utterance);
-  };
+    updateVoices();
+    window.speechSynthesis.onvoiceschanged = updateVoices;
+  }, []);
 
   const stopSpeaking = () => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      setIsSpeaking(false);
     }
+    if (activeAudioRef.current) {
+      activeAudioRef.current.pause();
+      activeAudioRef.current.src = '';
+      activeAudioRef.current = null;
+    }
+    setIsSpeaking(false);
+  };
+
+  const playGoogleAudioChunks = (chunks, langCode) => {
+    if (!chunks || chunks.length === 0) {
+      setIsSpeaking(false);
+      return;
+    }
+
+    let currentIndex = 0;
+    const playNext = () => {
+      if (currentIndex >= chunks.length) {
+        setIsSpeaking(false);
+        activeAudioRef.current = null;
+        return;
+      }
+      const chunkText = chunks[currentIndex].trim();
+      currentIndex += 1;
+      if (!chunkText) {
+        playNext();
+        return;
+      }
+
+      const encoded = encodeURIComponent(chunkText.slice(0, 180));
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${langCode}&q=${encoded}`;
+      const audio = new Audio(url);
+      activeAudioRef.current = audio;
+
+      audio.onended = () => {
+        playNext();
+      };
+      audio.onerror = () => {
+        console.warn('Audio streaming error, advancing chunk');
+        playNext();
+      };
+
+      audio.play().catch((err) => {
+        console.warn('Audio play blocked or interrupted', err);
+        setIsSpeaking(false);
+      });
+    };
+
+    setIsSpeaking(true);
+    playNext();
+  };
+
+  const speakText = (text) => {
+    if (!text || typeof text !== 'string') return;
+
+    if (isSpeaking) {
+      stopSpeaking();
+      return;
+    }
+
+    const currentLang = i18n.language || 'en';
+    const cleanText = text.replace(/[\*\#\_\[\]]/g, '').trim();
+
+    // Chunk sentences for smooth playback without browser truncation
+    const chunks = cleanText
+      .split(/(?<=[.!?।\n])\s+/)
+      .filter((s) => s.trim().length > 0);
+
+    const available = voices.length > 0 ? voices : (window.speechSynthesis?.getVoices() || []);
+    
+    // Look for a regional voice matching the current language
+    let matchedVoice = null;
+    if (currentLang === 'ta') {
+      matchedVoice = available.find(
+        (v) => v.lang.toLowerCase().includes('ta') || v.name.toLowerCase().includes('tamil')
+      );
+    } else if (currentLang === 'hi') {
+      matchedVoice = available.find(
+        (v) => v.lang.toLowerCase().includes('hi') || v.name.toLowerCase().includes('hindi')
+      );
+    } else {
+      matchedVoice = available.find(
+        (v) => v.lang.toLowerCase().includes('en-in') || v.lang.toLowerCase().startsWith('en')
+      );
+    }
+
+    // If Tamil or Hindi and no native browser voice is installed, use Google TTS stream for crystal-clear Indic audio
+    if ((currentLang === 'ta' || currentLang === 'hi') && !matchedVoice) {
+      playGoogleAudioChunks(chunks, currentLang);
+      return;
+    }
+
+    if (!('speechSynthesis' in window)) {
+      playGoogleAudioChunks(chunks, currentLang);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    setIsSpeaking(true);
+
+    let chunkIdx = 0;
+    const speakNextChunk = () => {
+      if (chunkIdx >= chunks.length) {
+        setIsSpeaking(false);
+        return;
+      }
+      const segment = chunks[chunkIdx];
+      chunkIdx += 1;
+
+      const utterance = new SpeechSynthesisUtterance(segment);
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+        utterance.lang = matchedVoice.lang;
+      } else {
+        utterance.lang = currentLang === 'ta' ? 'ta-IN' : currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+      }
+      utterance.rate = 0.92;
+
+      utterance.onend = () => {
+        speakNextChunk();
+      };
+      utterance.onerror = (e) => {
+        console.warn('Utterance error, falling back to audio stream for remaining text', e);
+        window.speechSynthesis.cancel();
+        // Fallback to audio stream if speech synthesis fails mid-way
+        playGoogleAudioChunks(chunks.slice(chunkIdx - 1), currentLang);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    };
+
+    speakNextChunk();
   };
 
   return (

@@ -2,43 +2,103 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { STATES_MASTER } from '../data/agriMaster';
-import { X, Shield, Sprout, ShoppingBag, BarChart3, CheckCircle2 } from 'lucide-react';
+import { X, Shield, Sprout, ShoppingBag, BarChart3, CheckCircle2, AlertCircle, ArrowRight, KeyRound } from 'lucide-react';
 
 export const AuthModal = () => {
   const { t } = useTranslation();
-  const { showAuthModal, setShowAuthModal, user, role, switchRole, login, logout, isAuthenticated } = useAuth();
-  const [tab, setTab] = useState('login'); // 'login' | 'register'
-  const [selectedRole, setSelectedRole] = useState(role);
+  const {
+    showAuthModal,
+    setShowAuthModal,
+    authIntentPortal,
+    register,
+    login,
+    loginAsDemo,
+    role: currentRole,
+  } = useAuth();
+
+  const [tab, setTab] = useState('register'); // 'register' | 'login'
+  const [selectedRole, setSelectedRole] = useState(authIntentPortal || currentRole || 'farmer');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
   const [formData, setFormData] = useState({
     name: '',
     identifier: '',
+    phone: '',
+    email: '',
     password: '',
+    fpoName: '',
+    companyName: '',
     state: 'Tamil Nadu',
     district: 'Thanjavur',
   });
-  const [statusMsg, setStatusMsg] = useState('');
 
   if (!showAuthModal) return null;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    switchRole(selectedRole);
-    login({ ...formData, role: selectedRole });
-    setStatusMsg(`Successfully authenticated as ${selectedRole}!`);
-    setTimeout(() => {
-      setShowAuthModal(false);
-      setStatusMsg('');
-    }, 600);
+  const handleRoleSelect = (r) => {
+    setSelectedRole(r);
+    setErrorMessage('');
   };
 
-  const handleRoleQuickSelect = (r) => {
-    setSelectedRole(r);
-    switchRole(r);
+  const handleRegisterSubmit = (e) => {
+    e.preventDefault();
+    setErrorMessage('');
+    try {
+      const payload = {
+        role: selectedRole,
+        name: formData.name,
+        identifier: formData.identifier || formData.email || formData.phone,
+        email: formData.email || formData.identifier,
+        phone: formData.phone,
+        password: formData.password,
+        fpoName: selectedRole === 'farmer' ? formData.fpoName || `${formData.name} Farmer Collective` : undefined,
+        companyName: selectedRole === 'buyer' ? formData.companyName || formData.name : undefined,
+        state: formData.state,
+        district: formData.district,
+      };
+
+      register(payload);
+      setSuccessMessage(`Account created successfully! Welcome to the ${selectedRole.toUpperCase()} Portal.`);
+      setTimeout(() => {
+        setShowAuthModal(false);
+        setSuccessMessage('');
+      }, 1000);
+    } catch (err) {
+      setErrorMessage(err.message || 'Registration failed');
+    }
+  };
+
+  const handleLoginSubmit = (e) => {
+    e.preventDefault();
+    setErrorMessage('');
+    try {
+      login({
+        identifier: formData.identifier,
+        password: formData.password,
+        roleHint: selectedRole,
+      });
+      setSuccessMessage(`Signed in successfully! Loading ${selectedRole.toUpperCase()} Portal...`);
+      setTimeout(() => {
+        setShowAuthModal(false);
+        setSuccessMessage('');
+      }, 800);
+    } catch (err) {
+      setErrorMessage(err.message || 'Login failed');
+    }
+  };
+
+  const handleDemoClick = (roleType) => {
+    loginAsDemo(roleType);
+    setSuccessMessage(`Signed in as Demo ${roleType.toUpperCase()}!`);
+    setTimeout(() => {
+      setShowAuthModal(false);
+      setSuccessMessage('');
+    }, 600);
   };
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-200">
         
         {/* Close Button */}
         <button
@@ -51,53 +111,57 @@ export const AuthModal = () => {
 
         {/* Modal Header */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-emerald-600 to-green-700 flex items-center justify-center text-white shadow-md shadow-emerald-600/20">
             <Sprout className="w-7 h-7" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-            {t('auth.title')}
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+            {tab === 'register' ? 'Create Your FPO AI Account' : 'Sign In to Your Portal'}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            {t('auth.subtitle')}
+            {tab === 'register'
+              ? 'Join certified agricultural federations, buyers, and agronomists'
+              : 'Enter your verified credentials or select 1-click demo access'}
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mb-6">
-          <button
-            id="auth-tab-login"
-            onClick={() => setTab('login')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
-              tab === 'login'
-                ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
-          >
-            {t('auth.tabLogin')}
-          </button>
+        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mb-5">
           <button
             id="auth-tab-register"
-            onClick={() => setTab('register')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
+            type="button"
+            onClick={() => { setTab('register'); setErrorMessage(''); }}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
               tab === 'register'
                 ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            {t('auth.tabRegister')}
+            1. Sign Up (Register)
+          </button>
+          <button
+            id="auth-tab-login"
+            type="button"
+            onClick={() => { setTab('login'); setErrorMessage(''); }}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+              tab === 'login'
+                ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            2. Sign In (Log In)
           </button>
         </div>
 
-        {/* Role Selector Cards */}
+        {/* Role Selector */}
         <div className="mb-5">
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            {t('auth.selectRole')}
+          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+            Select Account Role:
           </label>
           <div className="grid grid-cols-3 gap-2">
             {[
-              { id: 'farmer', label: 'Farmer', icon: Sprout },
-              { id: 'buyer', label: 'Buyer', icon: ShoppingBag },
-              { id: 'admin', label: 'Admin', icon: BarChart3 },
+              { id: 'farmer', label: 'Farmer / FPO', icon: Sprout, color: 'emerald' },
+              { id: 'buyer', label: 'Produce Buyer', icon: ShoppingBag, color: 'blue' },
+              { id: 'admin', label: 'FPO Admin', icon: BarChart3, color: 'purple' },
             ].map((item) => {
               const Icon = item.icon;
               const isSelected = selectedRole === item.id;
@@ -106,92 +170,253 @@ export const AuthModal = () => {
                   key={item.id}
                   type="button"
                   id={`select-role-${item.id}`}
-                  onClick={() => handleRoleQuickSelect(item.id)}
+                  onClick={() => handleRoleSelect(item.id)}
                   className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all ${
                     isSelected
-                      ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-600'
-                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-600 dark:text-slate-400'
+                      ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 ring-2 ring-emerald-500/30 font-bold'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-600 dark:text-slate-400 font-medium'
                   }`}
                 >
-                  <Icon className="w-5 h-5 mb-1" />
-                  <span className="text-xs font-semibold">{item.label}</span>
+                  <Icon className="w-5 h-5 mb-1 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-xs">{item.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Auth Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {tab === 'register' && (
+        {/* Alerts */}
+        {errorMessage && (
+          <div className="mb-4 flex items-center space-x-2 text-xs text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 p-3 rounded-xl border border-rose-200 dark:border-rose-800">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
+        {successMessage && (
+          <div className="mb-4 flex items-center space-x-2 text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 p-3 rounded-xl border border-emerald-200 dark:border-emerald-800">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{successMessage}</span>
+          </div>
+        )}
+
+        {/* Register Form */}
+        {tab === 'register' ? (
+          <form onSubmit={handleRegisterSubmit} className="space-y-3.5 text-xs">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                {t('auth.fullName')}
+              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                {selectedRole === 'farmer'
+                  ? 'Farmer / Member Full Name *'
+                  : selectedRole === 'buyer'
+                  ? 'Buyer / Procurement Manager Name *'
+                  : 'Official Admin Name *'}
               </label>
               <input
-                id="auth-input-name"
+                id="reg-input-name"
                 type="text"
                 required
-                placeholder="e.g. Muthukumar S."
+                placeholder={selectedRole === 'farmer' ? 'e.g. Muthukumar S.' : 'e.g. Rajesh Sharma'}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
               />
             </div>
-          )}
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              {t('auth.emailOrPhone')}
-            </label>
-            <input
-              id="auth-input-identifier"
-              type="text"
-              required
-              placeholder="e.g. 9840123456 or farmer@delta-fpo.org"
-              value={formData.identifier}
-              onChange={(e) => setFormData({ ...formData, identifier: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
-            />
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Mobile / Phone Number *
+                </label>
+                <input
+                  id="reg-input-phone"
+                  type="text"
+                  required
+                  placeholder="e.g. 9840123456"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                />
+              </div>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              {t('auth.password')}
-            </label>
-            <input
-              id="auth-input-password"
-              type="password"
-              required
-              placeholder="••••••••"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
-            />
-          </div>
-
-          {statusMsg && (
-            <div className="flex items-center space-x-2 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 p-2 rounded-lg">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>{statusMsg}</span>
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Email Address
+                </label>
+                <input
+                  id="reg-input-email"
+                  type="email"
+                  placeholder="e.g. muthu@delta-agri.in"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                />
+              </div>
             </div>
-          )}
 
-          <button
-            type="submit"
-            id="auth-submit-button"
-            className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-sm shadow-md shadow-emerald-600/20 transition-colors"
-          >
-            {tab === 'login' ? t('auth.submitLogin') : t('auth.submitRegister')}
-          </button>
-        </form>
+            {selectedRole === 'farmer' && (
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  FPO / Cooperative Collective Name
+                </label>
+                <input
+                  id="reg-input-fpo"
+                  type="text"
+                  placeholder="e.g. Thanjavur Delta Organic Producer Co."
+                  value={formData.fpoName}
+                  onChange={(e) => setFormData({ ...formData, fpoName: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                />
+              </div>
+            )}
 
-        {/* Demo Fast Sign-in Hint */}
-        <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            {t('auth.demoTip')}
+            {selectedRole === 'buyer' && (
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Company / Organization Name
+                </label>
+                <input
+                  id="reg-input-company"
+                  type="text"
+                  placeholder="e.g. Agritech Commodities India Ltd"
+                  value={formData.companyName}
+                  onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  State
+                </label>
+                <select
+                  id="reg-input-state"
+                  value={formData.state}
+                  onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                >
+                  {STATES_MASTER.map((s) => (
+                    <option key={s.id} value={s.name}>{s.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  District
+                </label>
+                <input
+                  id="reg-input-district"
+                  type="text"
+                  value={formData.district}
+                  onChange={(e) => setFormData({ ...formData, district: e.target.value })}
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Account Password *
+              </label>
+              <input
+                id="reg-input-password"
+                type="password"
+                required
+                placeholder="Choose a secure password (min 6 chars)"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="auth-btn-register-submit"
+              className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center space-x-2 mt-2"
+            >
+              <span>Complete Sign Up & Enter {selectedRole.toUpperCase()} Portal</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+        ) : (
+          /* Sign In Form */
+          <form onSubmit={handleLoginSubmit} className="space-y-3.5 text-xs">
+            <div>
+              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Registered Mobile or Email *
+              </label>
+              <input
+                id="login-input-identifier"
+                type="text"
+                required
+                placeholder="e.g. 9840123456 or muthu.farmer@fpo-ai.org"
+                value={formData.identifier}
+                onChange={(e) => setFormData({ ...formData, identifier: e.target.value })}
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Password *
+              </label>
+              <input
+                id="login-input-password"
+                type="password"
+                required
+                placeholder="••••••••"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="auth-btn-login-submit"
+              className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center space-x-2"
+            >
+              <span>Sign In to {selectedRole.toUpperCase()} Portal</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+        )}
+
+        {/* 1-Click Fast Demo Logins */}
+        <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2 text-center">
+            ⚡ Quick 1-Click Demo Access for Evaluation:
           </p>
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              id="demo-login-farmer"
+              onClick={() => handleDemoClick('farmer')}
+              className="px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold text-center"
+            >
+              🌾 Demo Farmer
+            </button>
+            <button
+              type="button"
+              id="demo-login-buyer"
+              onClick={() => handleDemoClick('buyer')}
+              className="px-2 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300 text-[11px] font-bold text-center"
+            >
+              🛒 Demo Buyer
+            </button>
+            <button
+              type="button"
+              id="demo-login-admin"
+              onClick={() => handleDemoClick('admin')}
+              className="px-2 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/60 dark:hover:bg-purple-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 text-[11px] font-bold text-center"
+            >
+              ⚙️ Demo Admin
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
   );
