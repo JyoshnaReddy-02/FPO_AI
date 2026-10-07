@@ -167,10 +167,8 @@ def submit_buyer_request(data: BuyerRequestCreate) -> Dict[str, Any]:
         raise ValueError(f"Crop listing '{data.listing_id}' not found")
     listing = listings_res.data[0]
 
-    if data.requested_quantity_tonnes < listing.get("min_order_quantity_tonnes", 1.0):
-        raise ValueError(
-            f"Requested quantity {data.requested_quantity_tonnes}t is below min order {listing.get('min_order_quantity_tonnes')}t"
-        )
+    if data.requested_quantity_tonnes <= 0:
+        raise ValueError("Requested quantity must be greater than 0 tonnes")
 
     req_id = f"rfq_{uuid.uuid4().hex[:8]}"
     now_iso = datetime.now(timezone.utc).isoformat()

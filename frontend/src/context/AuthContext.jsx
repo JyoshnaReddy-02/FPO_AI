@@ -118,6 +118,9 @@ export const AuthProvider = ({ children }) => {
       fpoName: userData.fpoName || `${userData.name}'s Producer Unit`,
       state: userData.state || 'Tamil Nadu',
       district: userData.district || 'Thanjavur',
+      cultivatedArea: userData.cultivatedArea || 2.5,
+      primaryCrop: userData.primaryCrop || 'Paddy (Rice)',
+      season: userData.season || 'Kuruvai',
       createdAt: new Date().toISOString(),
     };
 

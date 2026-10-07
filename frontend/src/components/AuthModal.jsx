@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
-import { STATES_MASTER } from '../data/agriMaster';
+import { STATES_MASTER, CROPS_MASTER } from '../data/agriMaster';
 import { X, Shield, Sprout, ShoppingBag, BarChart3, CheckCircle2, AlertCircle, ArrowRight, KeyRound } from 'lucide-react';
 
 export const AuthModal = () => {
@@ -31,6 +31,9 @@ export const AuthModal = () => {
     companyName: '',
     state: 'Tamil Nadu',
     district: 'Thanjavur',
+    cultivatedArea: '2.5',
+    primaryCrop: 'Paddy (Rice)',
+    season: 'Kuruvai',
   });
 
   if (!showAuthModal) return null;
@@ -55,6 +58,9 @@ export const AuthModal = () => {
         companyName: selectedRole === 'buyer' ? formData.companyName || formData.name : undefined,
         state: formData.state,
         district: formData.district,
+        cultivatedArea: selectedRole === 'farmer' ? (parseFloat(formData.cultivatedArea) || 2.5) : undefined,
+        primaryCrop: selectedRole === 'farmer' ? (formData.primaryCrop || 'Paddy (Rice)') : undefined,
+        season: selectedRole === 'farmer' ? (formData.season || 'Kuruvai') : undefined,
       };
 
       register(payload);
@@ -218,7 +224,7 @@ export const AuthModal = () => {
                 placeholder={selectedRole === 'farmer' ? 'e.g. Muthukumar S.' : 'e.g. Rajesh Sharma'}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
               />
             </div>
 
@@ -234,7 +240,7 @@ export const AuthModal = () => {
                   placeholder="e.g. 9840123456"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
                 />
               </div>
 
@@ -248,25 +254,78 @@ export const AuthModal = () => {
                   placeholder="e.g. muthu@delta-agri.in"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
                 />
               </div>
             </div>
 
             {selectedRole === 'farmer' && (
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  FPO / Cooperative Collective Name
-                </label>
-                <input
-                  id="reg-input-fpo"
-                  type="text"
-                  placeholder="e.g. Thanjavur Delta Organic Producer Co."
-                  value={formData.fpoName}
-                  onChange={(e) => setFormData({ ...formData, fpoName: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
-                />
-              </div>
+              <>
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    FPO / Cooperative Collective Name
+                  </label>
+                  <input
+                    id="reg-input-fpo"
+                    type="text"
+                    placeholder="e.g. Thanjavur Delta Organic Producer Co."
+                    value={formData.fpoName}
+                    onChange={(e) => setFormData({ ...formData, fpoName: e.target.value })}
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-emerald-50/50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200/60 dark:border-emerald-800/50">
+                  <div>
+                    <label className="block font-semibold text-emerald-800 dark:text-emerald-300 mb-1">
+                      Cultivated Area (ha) *
+                    </label>
+                    <input
+                      id="reg-input-area"
+                      type="number"
+                      step="0.1"
+                      min="0.1"
+                      required
+                      placeholder="e.g. 2.5"
+                      value={formData.cultivatedArea}
+                      onChange={(e) => setFormData({ ...formData, cultivatedArea: e.target.value })}
+                      className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-emerald-300 dark:border-emerald-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-bold text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold text-emerald-800 dark:text-emerald-300 mb-1">
+                      Primary Crop *
+                    </label>
+                    <select
+                      id="reg-input-crop"
+                      value={formData.primaryCrop}
+                      onChange={(e) => setFormData({ ...formData, primaryCrop: e.target.value })}
+                      className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-emerald-300 dark:border-emerald-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
+                    >
+                      {CROPS_MASTER.map((c) => (
+                        <option key={c.id} value={c.name} className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800">{c.name}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold text-emerald-800 dark:text-emerald-300 mb-1">
+                      Season *
+                    </label>
+                    <select
+                      id="reg-input-season"
+                      value={formData.season}
+                      onChange={(e) => setFormData({ ...formData, season: e.target.value })}
+                      className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-emerald-300 dark:border-emerald-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
+                    >
+                      <option value="Kuruvai" className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800">Kuruvai / Kharif</option>
+                      <option value="Rabi" className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800">Rabi</option>
+                      <option value="Summer" className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800">Summer / Zaid</option>
+                    </select>
+                  </div>
+                </div>
+              </>
             )}
 
             {selectedRole === 'buyer' && (
@@ -280,7 +339,7 @@ export const AuthModal = () => {
                   placeholder="e.g. Agritech Commodities India Ltd"
                   value={formData.companyName}
                   onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
                 />
               </div>
             )}
@@ -294,10 +353,10 @@ export const AuthModal = () => {
                   id="reg-input-state"
                   value={formData.state}
                   onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
                 >
                   {STATES_MASTER.map((s) => (
-                    <option key={s.id} value={s.name}>{s.name}</option>
+                    <option key={s.id} value={s.name} className="text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800">{s.name}</option>
                   ))}
                 </select>
               </div>
@@ -311,7 +370,7 @@ export const AuthModal = () => {
                   type="text"
                   value={formData.district}
                   onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
                 />
               </div>
             </div>
@@ -327,7 +386,7 @@ export const AuthModal = () => {
                 placeholder="Choose a secure password (min 6 chars)"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
               />
             </div>
 
@@ -354,7 +413,7 @@ export const AuthModal = () => {
                 placeholder="e.g. 9840123456 or muthu.farmer@fpo-ai.org"
                 value={formData.identifier}
                 onChange={(e) => setFormData({ ...formData, identifier: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
               />
             </div>
 
@@ -369,7 +428,7 @@ export const AuthModal = () => {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full px-3 py-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-hidden font-medium text-xs"
               />
             </div>
 

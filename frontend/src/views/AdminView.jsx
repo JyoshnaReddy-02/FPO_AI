@@ -65,7 +65,34 @@ export const AdminView = () => {
 
   const filteredLogs = activityLogs.filter((log) => {
     if (filterAction === 'ALL') return true;
-    return (log.action_type || '').includes(filterAction);
+    const act = (log.action_type || '').toUpperCase();
+    const ent = (log.entity_type || '').toUpperCase();
+    if (filterAction === 'MODEL') {
+      return (
+        act.includes('MODEL') ||
+        act.includes('PREDICTION') ||
+        act.includes('INFERENCE') ||
+        act.includes('ABLATION') ||
+        ent.includes('MODEL') ||
+        ent.includes('PREDICTION')
+      );
+    }
+    if (filterAction === 'LISTING') {
+      return act.includes('LISTING') || ent.includes('LISTING');
+    }
+    if (filterAction === 'INQUIRY') {
+      return (
+        act.includes('REQUEST') ||
+        act.includes('INQUIRY') ||
+        act.includes('RFQ') ||
+        ent.includes('REQUEST') ||
+        ent.includes('BUYER')
+      );
+    }
+    if (filterAction === 'TRANSACTION') {
+      return act.includes('TRANSACTION') || act.includes('PAYMENT') || ent.includes('TRANSACTION');
+    }
+    return act.includes(filterAction);
   });
 
   return (

@@ -81,25 +81,83 @@ export const FarmerView = ({ setCurrentView }) => {
   const { user } = useAuth();
   const { speakText, isSpeaking, largeText } = useTheme();
 
-  // Persistent crop plots stored in localStorage
-  const [activeCrops, setActiveCrops] = useState(() => {
+  // Helper to load or initialize plots personalized for the logged-in farmer
+  const getInitialCropsForUser = (currentUser) => {
+    if (!currentUser) return INITIAL_CROPS;
+    const userKey = `fpo_farmer_crops_${currentUser.id}`;
     try {
-      const stored = localStorage.getItem('fpo_farmer_active_crops');
+      const stored = localStorage.getItem(userKey);
       if (stored) return JSON.parse(stored);
     } catch {}
-    return INITIAL_CROPS;
-  });
+
+    // Default demo farmer keeps the multi-plot benchmark
+    if (currentUser.id === 'usr_farmer_001') {
+      return INITIAL_CROPS;
+    }
+
+    // New farmer (e.g. Nayana) initializes with their own entered registered land area and primary crop
+    const area = parseFloat(currentUser.cultivatedArea) || 2.5;
+    const crop = currentUser.primaryCrop || 'Paddy (Rice)';
+    const season = currentUser.season || 'Kuruvai';
+    const district = currentUser.district || 'Thanjavur';
+    const state = currentUser.state || 'Tamil Nadu';
+    const yieldEst = crop.includes('Rice') || crop.includes('Paddy') ? 4.52 : crop.includes('Corn') || crop.includes('Maize') ? 5.10 : crop.includes('Groundnut') ? 2.15 : crop.includes('Cotton') ? 1.85 : 0.88;
+    const prodEst = parseFloat((area * yieldEst).toFixed(2));
+    const demandEst = parseFloat((prodEst * 0.86).toFixed(2));
+    const surplusEst = parseFloat((prodEst - demandEst).toFixed(2));
+
+    const personalized = [
+      {
+        id: `plot_${currentUser.id}_01`,
+        crop: crop,
+        variety: `${crop} Certified Commercial Variety`,
+        season: season,
+        area: area,
+        predictedYield: yieldEst,
+        predictedProduction: prodEst,
+        estimatedDemand: demandEst,
+        potentialSurplus: surplusEst,
+        riskStatus: 'Balanced',
+        riskPercentage: '+4.5%',
+        riskColor: 'emerald',
+        district: district,
+        state: state,
+        harvestDate: 'Nov 2026',
+        isListed: false,
+        listedPrice: crop.includes('Rice') ? 28500 : crop.includes('Cotton') ? 64000 : 32000,
+        explanationEn: `Registered ${area} ha parcel in ${district}, ${state}. Baseline yield predicted at ${yieldEst} tonnes/ha for ${season} season.`,
+        explanationTa: `${district} மாவட்டத்தில் பதிவுசெய்யப்பட்ட ${area} ஹெக்டேர் நிலம். ${season} பருவ விளைச்சல் கணிக்கப்பட்டது.`,
+        explanationHi: `${district} में पंजीकृत ${area} हेक्टेयर खेत. ${season} मौसम के लिए अनुमानित उपज ${yieldEst} टन/हेक्टेयर.`,
+        explanationTe: `${district} జిల్లాలో నమోదు చేయబడిన ${area} హెక్టార్ల సాగు భూమి. ${season} సీజన్‌కు అంచనా వేసిన దిగుబడి ${yieldEst} టన్నులు/హెక్టార్.`,
+      },
+    ];
+
+    try {
+      localStorage.setItem(userKey, JSON.stringify(personalized));
+    } catch {}
+    return personalized;
+  };
+
+  // Persistent crop plots stored in localStorage scoped per user
+  const [activeCrops, setActiveCrops] = useState(() => getInitialCropsForUser(user));
+
+  // Re-sync crops whenever active user changes
+  useEffect(() => {
+    setActiveCrops(getInitialCropsForUser(user));
+  }, [user?.id]);
 
   useEffect(() => {
-    localStorage.setItem('fpo_farmer_active_crops', JSON.stringify(activeCrops));
-  }, [activeCrops]);
+    if (user?.id) {
+      localStorage.setItem(`fpo_farmer_crops_${user.id}`, JSON.stringify(activeCrops));
+    }
+  }, [activeCrops, user?.id]);
 
   const [isPredictModalOpen, setIsPredictModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [newPlotForm, setNewPlotForm] = useState({
-    crop: 'Maize (Corn)',
-    season: 'Kharif',
-    area: 2.0,
+    crop: user?.primaryCrop || 'Maize (Corn)',
+    season: user?.season || 'Kharif',
+    area: user?.cultivatedArea || 2.0,
     district: user?.district || 'Thanjavur',
     state: user?.state || 'Tamil Nadu',
   });
@@ -236,14 +294,16 @@ export const FarmerView = ({ setCurrentView }) => {
   const readFarmerSummary = () => {
     const lang = i18n.language || 'en';
     let announcement = '';
+    const firstCrop = activeCrops[0]?.crop || 'Crops';
+    const firstYield = activeCrops[0]?.predictedYield || 4.52;
     if (lang === 'ta') {
-      announcement = `வணக்கம் ${user?.name || 'உழவரே'}. நீங்கள் ${activeCrops.length} பதிவு செய்யப்பட்ட நிலங்களைக் கொண்டுள்ளீர்கள். மொத்த கணிக்கப்பட்ட உற்பத்தி ${totalProduction} டன்கள். மதிப்பிடப்பட்ட தேவை ${totalDemand} டன்கள். உங்கள் நெல் பயிருக்கு 2.5 ஹெக்டேரில் கணிக்கப்பட்ட விளைச்சல் 4.52 டன்கள், சாத்தியமான உபரி ஆபத்து உள்ளது. உளுந்து பயிர் உற்பத்தி 1.06 டன்கள் சமநிலையில் உள்ளது. விளைபொருட்களை நேரடியாக சந்தையில் விற்க அல்லது புதிய பயிர் சேர்க்க கீழே உள்ள விருப்பங்களை பயன்படுத்தவும்.`;
+      announcement = `வணக்கம் ${user?.name || 'உழவரே'}. நீங்கள் ${activeCrops.length} பதிவு செய்யப்பட்ட நிலங்களைக் கொண்டுள்ளீர்கள். மொத்த பதிவு செய்யப்பட்ட சாகுபடி பரப்பு ${totalArea} ஹெக்டேர். மொத்த கணிக்கப்பட்ட உற்பத்தி ${totalProduction} டன்கள். மதிப்பிடப்பட்ட தேவை ${totalDemand} டன்கள். உங்கள் ${firstCrop} பயிருக்கு கணிக்கப்பட்ட விளைச்சல் ${firstYield} டன்கள். விளைபொருட்களை நேரடியாக சந்தையில் விற்க அல்லது புதிய பயிர் சேர்க்க விருப்பங்களை பயன்படுத்தவும்.`;
     } else if (lang === 'hi') {
-      announcement = `नमस्ते ${user?.name || 'किसान भाई'}. आपके पास ${activeCrops.length} पंजीकृत खेत हैं. कुल अनुमानित उत्पादन ${totalProduction} टन है. अनुमानित मांग ${totalDemand} टन है. धान की फसल के लिए अनुमानित उपज 4.52 टन/हेक्टेयर है, संभावित अधिशेष जोखिम है. उड़द फसल 1.06 टन संतुलित है. उत्पाद को बाज़ार में बेचने के लिए नीचे दिए गए बटन पर क्लिक करें.`;
+      announcement = `नमस्ते ${user?.name || 'किसान भाई'}. आपके पास ${activeCrops.length} पंजीकृत खेत हैं. कुल पंजीकृत खेती क्षेत्र ${totalArea} हेक्टेयर है. कुल अनुमानित उत्पादन ${totalProduction} टन है. अनुमानित मांग ${totalDemand} टन है. आपकी ${firstCrop} फसल के लिए अनुमानित उपज ${firstYield} टन प्रति हेक्टेयर है. उत्पाद को बाज़ार में बेचने के लिए नीचे दिए गए बटन पर क्लिक करें.`;
     } else if (lang === 'te') {
-      announcement = `నమస్కారం ${user?.name || 'రైతు సోదరా'}. మీకు ${activeCrops.length} నమోదైన పొలాలు ఉన్నాయి. మొత్తం అంచనా ఉత్పత్తి ${totalProduction} టన్నులు. అంచనా డిమాండ్ ${totalDemand} టన్నులు. వరి పంటకు అంచనా దిగుబడి 4.52 టన్నులు, సంభావ్య మిగులు ప్రమాదం ఉంది. మినుము పంట ఉత్పత్తి 1.06 టన్నులు సమతుల్యంగా ఉంది. పంటలను మార్కెట్‌లో విక్రయించడానికి లేదా కొత్త పంటను జోడించడానికి క్రింది ఎంపికలను ఉపయోగించండి.`;
+      announcement = `నమస్కారం ${user?.name || 'రైతు సోదరా'}. మీకు ${activeCrops.length} నమోదైన పొలాలు ఉన్నాయి. మొత్తం నమోదిత సాగు విస్తీర్ణం ${totalArea} హెక్టార్లు. మొత్తం అంచనా ఉత్పత్తి ${totalProduction} టన్నులు. అంచనా డిమాండ్ ${totalDemand} టన్నులు. మీ ${firstCrop} పంటకు అంచనా దిగుబడి ${firstYield} టన్నులు. పంటలను మార్కెట్‌లో విక్రయించడానికి లేదా కొత్త పంటను జోడించడానికి క్రింది ఎంపికలను ఉపయోగించండి.`;
     } else {
-      announcement = `Hello ${user?.name || 'Farmer'}. You have ${activeCrops.length} active registered plots in ${user?.district || 'Thanjavur'}. Total predicted production is ${totalProduction} tonnes against an Estimated Demand of ${totalDemand} tonnes. Paddy shows 4.52 tonnes/ha with potential surplus risk. Blackgram shows 1.06 tonnes and is balanced. You can register new forecasts or list crops directly on the marketplace.`;
+      announcement = `Hello ${user?.name || 'Farmer'}. You have ${activeCrops.length} active registered plots in ${user?.district || 'your district'}. Total registered cultivated area is ${totalArea} hectares. Total predicted production is ${totalProduction} tonnes against an Estimated Demand of ${totalDemand} tonnes. ${firstCrop} shows ${firstYield} tonnes/ha yield forecast.`;
     }
     speakText(announcement);
   };

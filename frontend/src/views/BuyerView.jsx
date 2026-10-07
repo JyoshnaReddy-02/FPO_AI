@@ -48,7 +48,7 @@ export const BuyerView = () => {
   const [rfqNotes, setRfqNotes] = useState('');
   const [isSubmittingRfq, setIsSubmittingRfq] = useState(false);
 
-  // Card-level interactive order quantity state: { [listingId]: number }
+  // Card-level interactive order quantity state: { [listingId]: number | string }
   const [orderQuantities, setOrderQuantities] = useState({});
 
   const getSelectedQty = (item) => {
@@ -58,21 +58,27 @@ export const BuyerView = () => {
     return item.min_order_quantity_tonnes || 5;
   };
 
-  const handleQtyChange = (itemId, val, minQty, maxQty) => {
-    const parsed = parseFloat(val);
-    if (isNaN(parsed)) {
-      setOrderQuantities((prev) => ({ ...prev, [itemId]: minQty || 1 }));
+  const handleQtyChange = (itemId, val) => {
+    // Buyer can freely enter whatever quantity in tonnes they desire
+    setOrderQuantities((prev) => ({ ...prev, [itemId]: val }));
+  };
+
+  const handleQtyBlur = (item) => {
+    const raw = orderQuantities[item.id];
+    const parsed = parseFloat(raw);
+    const maxQty = item.available_quantity_tonnes || 1000;
+    if (isNaN(parsed) || parsed <= 0) {
+      setOrderQuantities((prev) => ({ ...prev, [item.id]: 1 }));
       return;
     }
-    const clamped = Math.max(minQty || 1, Math.min(maxQty || 1000, parsed));
-    setOrderQuantities((prev) => ({ ...prev, [itemId]: clamped }));
+    const safe = Math.min(maxQty, Math.max(0.5, parsed));
+    setOrderQuantities((prev) => ({ ...prev, [item.id]: safe }));
   };
 
   const handleQtyStep = (item, delta) => {
-    const current = getSelectedQty(item);
-    const minQty = item.min_order_quantity_tonnes || 1;
+    const current = parseFloat(getSelectedQty(item)) || 1;
     const maxQty = item.available_quantity_tonnes || 1000;
-    const next = Math.max(minQty, Math.min(maxQty, parseFloat((current + delta).toFixed(1))));
+    const next = Math.min(maxQty, Math.max(0.5, parseFloat((current + delta).toFixed(1))));
     setOrderQuantities((prev) => ({ ...prev, [item.id]: next }));
   };
 
@@ -351,7 +357,7 @@ export const BuyerView = () => {
                           Order Quantity:
                         </span>
                         <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400">
-                          (Min: {item.min_order_quantity_tonnes}t / Max: {item.available_quantity_tonnes}t)
+                          (Max Available: {item.available_quantity_tonnes}t)
                         </span>
                       </div>
 
@@ -361,7 +367,7 @@ export const BuyerView = () => {
                           type="button"
                           id={`qty-minus-${item.id}`}
                           onClick={() => handleQtyStep(item, -1)}
-                          disabled={selectedQty <= (item.min_order_quantity_tonnes || 1)}
+                          disabled={parseFloat(selectedQty) <= 0.5}
                           className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-extrabold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center shadow-xs transition-colors"
                           title="Decrease 1 tonne"
                         >
@@ -372,19 +378,13 @@ export const BuyerView = () => {
                           <input
                             type="number"
                             id={`qty-input-${item.id}`}
-                            min={item.min_order_quantity_tonnes || 1}
+                            min="0.5"
                             max={item.available_quantity_tonnes || 1000}
                             step="0.5"
                             value={selectedQty}
-                            onChange={(e) =>
-                              handleQtyChange(
-                                item.id,
-                                e.target.value,
-                                item.min_order_quantity_tonnes,
-                                item.available_quantity_tonnes
-                              )
-                            }
-                            className="w-full text-center font-extrabold text-sm py-1.5 px-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                            onChange={(e) => handleQtyChange(item.id, e.target.value)}
+                            onBlur={() => handleQtyBlur(item)}
+                            className="w-full text-center font-extrabold text-sm py-1.5 px-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-hidden [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           />
                           <span className="absolute right-2 top-2 text-[10px] font-bold text-slate-400 pointer-events-none">
                             t
@@ -395,7 +395,7 @@ export const BuyerView = () => {
                           type="button"
                           id={`qty-plus-${item.id}`}
                           onClick={() => handleQtyStep(item, 1)}
-                          disabled={selectedQty >= (item.available_quantity_tonnes || 1000)}
+                          disabled={parseFloat(selectedQty) >= (item.available_quantity_tonnes || 1000)}
                           className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-extrabold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 flex items-center justify-center shadow-xs transition-colors"
                           title="Increase 1 tonne"
                         >
@@ -407,42 +407,28 @@ export const BuyerView = () => {
                       <div className="flex items-center space-x-1.5 pt-0.5">
                         <button
                           type="button"
-                          onClick={() =>
-                            handleQtyChange(
-                              item.id,
-                              item.min_order_quantity_tonnes,
-                              item.min_order_quantity_tonnes,
-                              item.available_quantity_tonnes
-                            )
-                          }
+                          onClick={() => handleQtyChange(item.id, 2)}
                           className="flex-1 py-1 text-[10px] font-bold rounded-md bg-white dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
                         >
-                          Min ({item.min_order_quantity_tonnes}t)
+                          2t
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            handleQtyChange(
-                              item.id,
-                              Math.min(item.available_quantity_tonnes, 10),
-                              item.min_order_quantity_tonnes,
-                              item.available_quantity_tonnes
-                            )
-                          }
+                          onClick={() => handleQtyChange(item.id, 5)}
+                          className="flex-1 py-1 text-[10px] font-bold rounded-md bg-white dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
+                        >
+                          5t
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleQtyChange(item.id, 10)}
                           className="flex-1 py-1 text-[10px] font-bold rounded-md bg-white dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
                         >
                           10t
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            handleQtyChange(
-                              item.id,
-                              item.available_quantity_tonnes,
-                              item.min_order_quantity_tonnes,
-                              item.available_quantity_tonnes
-                            )
-                          }
+                          onClick={() => handleQtyChange(item.id, item.available_quantity_tonnes)}
                           className="flex-1 py-1 text-[10px] font-bold rounded-md bg-white dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
                         >
                           All ({item.available_quantity_tonnes}t)
