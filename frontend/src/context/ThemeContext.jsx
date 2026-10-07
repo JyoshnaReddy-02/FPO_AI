@@ -63,47 +63,55 @@ export const ThemeProvider = ({ children }) => {
     setIsSpeaking(false);
   };
 
-  const playGoogleAudioChunks = (chunks, langCode) => {
-    if (!chunks || chunks.length === 0) {
+  const playBackendAudio = (textToPlay, langCode) => {
+    if (!textToPlay || !textToPlay.trim()) {
       setIsSpeaking(false);
       return;
     }
 
-    let currentIndex = 0;
-    const playNext = () => {
-      if (currentIndex >= chunks.length) {
-        setIsSpeaking(false);
-        activeAudioRef.current = null;
-        return;
-      }
-      const chunkText = chunks[currentIndex].trim();
-      currentIndex += 1;
-      if (!chunkText) {
-        playNext();
-        return;
-      }
-
-      const encoded = encodeURIComponent(chunkText.slice(0, 180));
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${langCode}&q=${encoded}`;
-      const audio = new Audio(url);
-      activeAudioRef.current = audio;
-
-      audio.onended = () => {
-        playNext();
-      };
-      audio.onerror = () => {
-        console.warn('Audio streaming error, advancing chunk');
-        playNext();
-      };
-
-      audio.play().catch((err) => {
-        console.warn('Audio play blocked or interrupted', err);
-        setIsSpeaking(false);
-      });
-    };
+    if (activeAudioRef.current) {
+      activeAudioRef.current.pause();
+      activeAudioRef.current.src = '';
+      activeAudioRef.current = null;
+    }
 
     setIsSpeaking(true);
-    playNext();
+    const encoded = encodeURIComponent(textToPlay.trim().slice(0, 500));
+    const url = `http://localhost:8000/api/v1/tts/synthesize?text=${encoded}&lang=${langCode}`;
+    const audio = new Audio(url);
+    activeAudioRef.current = audio;
+
+    audio.onended = () => {
+      setIsSpeaking(false);
+      activeAudioRef.current = null;
+    };
+
+    audio.onerror = (e) => {
+      console.warn('Backend TTS error, falling back to browser speech synthesis', e);
+      setIsSpeaking(false);
+      activeAudioRef.current = null;
+      // Fallback to browser synthesis if backend unreachable
+      fallbackBrowserSpeech(textToPlay, langCode);
+    };
+
+    audio.play().catch((err) => {
+      console.warn('Audio play was interrupted or blocked by browser autoplay policy', err);
+      setIsSpeaking(false);
+      activeAudioRef.current = null;
+    });
+  };
+
+  const fallbackBrowserSpeech = (textToPlay, langCode) => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    setIsSpeaking(true);
+
+    const utterance = new SpeechSynthesisUtterance(textToPlay);
+    utterance.lang = langCode === 'ta' ? 'ta-IN' : langCode === 'te' ? 'te-IN' : langCode === 'hi' ? 'hi-IN' : 'en-IN';
+    utterance.rate = 0.9;
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    window.speechSynthesis.speak(utterance);
   };
 
   const speakText = (text) => {
@@ -117,79 +125,8 @@ export const ThemeProvider = ({ children }) => {
     const currentLang = i18n.language || 'en';
     const cleanText = text.replace(/[\*\#\_\[\]]/g, '').trim();
 
-    // Chunk sentences for smooth playback without browser truncation
-    const chunks = cleanText
-      .split(/(?<=[.!?।\n])\s+/)
-      .filter((s) => s.trim().length > 0);
-
-    const available = voices.length > 0 ? voices : (window.speechSynthesis?.getVoices() || []);
-    
-    // Look for a regional voice matching the current language
-    let matchedVoice = null;
-    if (currentLang === 'ta') {
-      matchedVoice = available.find(
-        (v) => v.lang.toLowerCase().includes('ta') || v.name.toLowerCase().includes('tamil')
-      );
-    } else if (currentLang === 'hi') {
-      matchedVoice = available.find(
-        (v) => v.lang.toLowerCase().includes('hi') || v.name.toLowerCase().includes('hindi')
-      );
-    } else if (currentLang === 'te') {
-      matchedVoice = available.find(
-        (v) => v.lang.toLowerCase().includes('te') || v.name.toLowerCase().includes('telugu')
-      );
-    } else {
-      matchedVoice = available.find(
-        (v) => v.lang.toLowerCase().includes('en-in') || v.lang.toLowerCase().startsWith('en')
-      );
-    }
-
-    // If Tamil, Hindi, or Telugu and no native browser voice is installed, use Google TTS stream for crystal-clear Indic audio
-    if ((currentLang === 'ta' || currentLang === 'hi' || currentLang === 'te') && !matchedVoice) {
-      playGoogleAudioChunks(chunks, currentLang);
-      return;
-    }
-
-    if (!('speechSynthesis' in window)) {
-      playGoogleAudioChunks(chunks, currentLang);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    setIsSpeaking(true);
-
-    let chunkIdx = 0;
-    const speakNextChunk = () => {
-      if (chunkIdx >= chunks.length) {
-        setIsSpeaking(false);
-        return;
-      }
-      const segment = chunks[chunkIdx];
-      chunkIdx += 1;
-
-      const utterance = new SpeechSynthesisUtterance(segment);
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
-        utterance.lang = matchedVoice.lang;
-      } else {
-        utterance.lang = currentLang === 'ta' ? 'ta-IN' : currentLang === 'hi' ? 'hi-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN';
-      }
-      utterance.rate = 0.92;
-
-      utterance.onend = () => {
-        speakNextChunk();
-      };
-      utterance.onerror = (e) => {
-        console.warn('Utterance error, falling back to audio stream for remaining text', e);
-        window.speechSynthesis.cancel();
-        // Fallback to audio stream if speech synthesis fails mid-way
-        playGoogleAudioChunks(chunks.slice(chunkIdx - 1), currentLang);
-      };
-
-      window.speechSynthesis.speak(utterance);
-    };
-
-    speakNextChunk();
+    // Use our local backend neural TTS engine (Microsoft Natural Neural + gTTS) for crystal-clear Indic audio
+    playBackendAudio(cleanText, currentLang);
   };
 
   return (

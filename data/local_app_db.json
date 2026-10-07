@@ -768,6 +768,19 @@
       "status": "accepted",
       "created_at": "2026-10-06T17:52:28.943922+00:00",
       "updated_at": "2026-10-06T17:52:28.951219+00:00"
+    },
+    {
+      "id": "rfq_2e940f0e",
+      "buyer_id": "usr_buyer_001",
+      "listing_id": "list_c8b30955",
+      "seller_id": "usr_e2e_farmer_01",
+      "crop": "Paddy (Rice)",
+      "fpo_name": "Thanjavur Delta Organic Collective",
+      "requested_quantity_tonnes": 2.0,
+      "offered_price_per_tonne_inr": 29000.0,
+      "delivery_terms": "Total Estimated: \u20b958,000",
+      "status": "pending",
+      "created_at": "2026-10-07T02:57:11.065007+00:00"
     }
   ],
   "transactions": [
@@ -1102,6 +1115,14 @@
       "notification_type": "inquiry",
       "id": "11cea88c-503e-4ecb-bf78-af8d0a8dae29",
       "created_at": "2026-10-06T17:52:28.948371+00:00"
+    },
+    {
+      "user_id": "usr_e2e_farmer_01",
+      "title": "New Buyer Inquiry for Paddy (Rice)",
+      "message": "Buyer requested 2.0 tonnes at \u20b929000.0/t.",
+      "notification_type": "inquiry",
+      "id": "72619aed-36e8-4741-bf6b-ce8df9275f97",
+      "created_at": "2026-10-07T02:57:11.078248+00:00"
     }
   ]
 }
