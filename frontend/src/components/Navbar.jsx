@@ -66,31 +66,37 @@ export const Navbar = ({ currentView, setCurrentView }) => {
         en: `Farmer Portal. Welcome ${user?.name || 'Farmer'}. You have registered plots in ${user?.district || 'Thanjavur'}. Paddy forecast shows 4.52 tonnes per hectare, total production 11.3 tonnes against estimated demand of 9.63 tonnes. Status is potential surplus risk. Blackgram forecast is 1.06 tonnes and balanced. You can register new crop forecasts, inspect SHAP yield drivers, or publish produce directly to the B2B marketplace.`,
         ta: `உழவர் போர்டல். வணக்கம் ${user?.name || 'உழவரே'}. தஞ்சாவூர் மாவட்டத்தில் உங்கள் பண்ணை நிலங்கள் பதிவு செய்யப்பட்டுள்ளன. 2.5 ஹெக்டேர் நெல் பயிருக்கு கணிக்கப்பட்ட விளைச்சல் 4.52 டன்கள், மொத்த உற்பத்தி 11.3 டன்கள், தேவை 9.63 டன்கள். சாத்தியமான உபரி ஆபத்து உள்ளது. உளுந்து பயிர் உற்பத்தி 1.06 டன்கள் சமநிலையில் உள்ளது. புதிய பயிரை பதிவு செய்ய அல்லது விளைபொருட்களை சந்தையில் விற்க பொத்தான்களைப் பயன்படுத்தவும்.`,
         hi: `किसान पोर्टल. नमस्ते ${user?.name || 'किसान भाई'}. तंजावुर में आपके पंजीकृत खेत उपलब्ध हैं. 2.5 हेक्टेयर धान की फसल के लिए अनुमानित उपज 4.52 टन/हेक्टेयर, कुल उत्पादन 11.3 टन तथा मांग 9.63 टन है. संभावित अधिशेष जोखिम है. उड़द फसल की उपज 1.06 टन संतुलित है. नई फसल जोड़ने या उत्पाद को सीधे मंडी में बेचने के लिए विकल्पों का प्रयोग करें.`,
+        te: `రైతు పోర్టల్. నమస్కారం ${user?.name || 'రైతు సోదరా'}. తంజావూరు జిల్లాలో మీ పంట పొలాలు నమోదయ్యాయి. 2.5 హెక్టార్ల వరి పంటకు అంచనా దిగుబడి 4.52 టన్నులు, మొత్తం ఉత్పత్తి 11.3 టన్నులు, డిమాండ్ 9.63 టన్నులు. సంభావ్య మిగులు ప్రమాదం ఉంది. మినుము పంట దిగుబడి 1.06 టన్నులు సమతుల్యంగా ఉంది. కొత్త పంటను నమోదు చేయడానికి లేదా నేరుగా మార్కెట్‌లో విక్రయించడానికి క్రింది ఎంపికలను ఉపయోగించండి.`,
       },
       buyer: {
         en: `Buyer Procurement Portal. Browse verified farmer collective produce listings including Paddy Rice at 28,500 rupees per tonne and Cotton at 64,000 rupees per tonne. Select your required quantity in tonnes on each produce card to see the dynamic total calculated live, and click Submit Purchase Inquiry to initiate procurement.`,
         ta: `வாங்குபவர் கொள்முதல் போர்டல். சான்றளிக்கப்பட்ட உழவர் உற்பத்தியாளர் அமைப்புகளிடமிருந்து நெல் டன் ₹28,500 மற்றும் பருத்தி டன் ₹64,000 என மொத்த விற்பனை விளைபொருட்கள் உள்ளன. ஒவ்வொரு விளைபொருளின் டன்களை உள்ளிடவும், மொத்த தொகை நேரலையாக கணக்கிடப்படும், பின்னர் கொள்முதல் கோரிக்கையை அனுப்பவும்.`,
         hi: `खरीदार पोर्टल. सत्यापित किसान संगठनों से थोक कृषि उत्पाद देखें जैसे जैविक धान ₹28,500 प्रति टन और कपास ₹64,000 प्रति टन. प्रत्येक कार्ड पर अपनी आवश्यक टन मात्रा चुनें, कुल लागत तुरंत गणना की जाएगी, और खरीद अनुरोध सबमिट करें.`,
+        te: `కొనుగోలుదారుల పోర్టల్. ధృవీకరించబడిన రైతు ఉత్పత్తిదారుల సంఘాల నుండి ధాన్యం టన్ను ₹28,500 మరియు పత్తి టన్ను ₹64,000 వంటి హోల్‌సేల్ ఉత్పత్తులను చూడండి. మీ అవసరమైన టన్నుల పరిమాణాన్ని ఎంచుకోండి, మొత్తం ధర ప్రత్యక్షంగా లెక్కించబడుతుంది, మరియు కొనుగోలు విచారణను సమర్పించండి.`,
       },
       admin: {
         en: `FPO Admin Portal. Operational intelligence for producer collectives. Monitor Ridge regression accuracy at 0.479 RMSE, feature ablation benchmarks, government OGD data provenance, and tamper-evident audit logs.`,
         ta: `உழவர் கூட்டமைப்பு நிர்வாகி போர்டல். மாடல் செயல்திறன், அம்ச நீக்குதல் சோதனைகள், அரசு தரவு மூலங்கள் மற்றும் தணிக்கை பதிவுகளை இங்கே ஆய்வு செய்யலாம்.`,
         hi: `प्रशासक पोर्टल. किसान महासंघों के लिए परिचालन बुद्धिमत्ता. मॉडल सटीकता, फीचर प्रभाव विश्लेषण, आधिकारिक डेटा स्रोत और ऑडिट लॉग की निगरानी करें.`,
+        te: `నిర్వాహక పోర్టల్. రైతు మహాసంఘాల కోసం కార్యాచరణ సమాచారం. మోడల్ ఖచ్చితత్వం, ఫీచర్ అబ్లేషన్ బెంచ్‌మార్క్‌లు, ప్రభుత్వ డేటా వనరులు మరియు ఆడిట్ లాగ్‌లను ఇక్కడ సమీక్షించండి.`,
       },
       marketplace: {
         en: `B2B Agricultural Marketplace. Direct wholesale trading between farmer cooperatives and verified institutional buyers with transparent volume and pricing.`,
         ta: `விவசாய சந்தை. உழவர் குழுக்களுக்கும் நிறுவன வாங்குபவர்களுக்கும் இடையிலான நேரடி மொத்த வர்த்தக தளம்.`,
         hi: `कृषि बाज़ार. किसान उत्पादक समूहों और संस्थागत खरीदारों के बीच पारदर्शी थोक व्यापार मंच.`,
+        te: `వ్యవసాయ మార్కెట్. రైతు సంఘాలు మరియు సంస్థాగత కొనుగోలుదారుల మధ్య ప్రత్యక్ష హోల్‌సేల్ వాణిజ్య వేదిక.`,
       },
       prediction: {
         en: `AI Yield and Risk Prediction Engine. Predict agricultural productivity using Ridge regression with game-theoretic SHAP explainability and local consumption demand.`,
         ta: `விளைச்சல் மற்றும் இடர் கணிப்பு தளம். SHAP விளக்கங்கள் மற்றும் நுகர்வு தேவைகளுடன் பயிர் உற்பத்தி முன்னறிவிப்பு.`,
         hi: `एआई उपज और जोखिम पूर्वानुमान इंजन. SHAP व्याख्या और मांग विश्लेषण के साथ फसल उत्पादकता का सटीक अनुमान.`,
+        te: `దిగుబడి మరియు ప్రమాద అంచనా ఇంజిన్. SHAP వివరణలు మరియు స్థానిక డిమాండ్ విశ్లేషణతో పంట ఉత్పాదకత అంచనా.`,
       },
       home: {
         en: `FPO AI. Explainable AI agricultural decision support system empowering rural farmers and institutional buyers across India.`,
         ta: `FPO AI முகப்புப்பக்கம். இந்திய விவசாயிகளுக்கான விளக்கக்கூடிய செயற்கை நுண்ணறிவு மற்றும் நேரடி கொள்முதல் தளம்.`,
         hi: `FPO AI मुख्य पृष्ठ. भारतीय किसानों और खरीदारों के लिए पारदर्शी एआई और सीधे व्यापार का एकीकृत मंच.`,
+        te: `FPO AI హోమ్‌పేజీ. భారతదేశంలోని గ్రామీణ రైతులు మరియు సంస్థాగత కొనుగోలుదారుల కోసం వివరణాత్మక AI వ్యవసాయ నిర్ణయ మద్దతు వ్యవస్థ.`,
       },
     };
 
@@ -201,6 +207,7 @@ export const Navbar = ({ currentView, setCurrentView }) => {
                 <option value="en">🇬🇧 English</option>
                 <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
                 <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                <option value="te">🇮🇳 తెలుగు (Telugu)</option>
               </select>
             </div>
 

@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import enTranslation from './locales/en.json';
 import taTranslation from './locales/ta.json';
 import hiTranslation from './locales/hi.json';
+import teTranslation from './locales/te.json';
 
 const savedLanguage = localStorage.getItem('fpo_language') || 'en';
 
@@ -14,6 +15,7 @@ i18n
       en: { translation: enTranslation },
       ta: { translation: taTranslation },
       hi: { translation: hiTranslation },
+      te: { translation: teTranslation },
     },
     lng: savedLanguage,
     fallbackLng: 'en',

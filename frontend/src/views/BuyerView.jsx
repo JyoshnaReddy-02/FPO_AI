@@ -150,6 +150,7 @@ export const BuyerView = () => {
       en: `Welcome to the Institutional Buyer Procurement Portal. Here you can source verified agricultural commodities directly from farmer producer organizations with zero middlemen. For every produce listing, select your required order quantity in tonnes using the plus or minus buttons or quick presets. The total order value will be calculated automatically based on the wholesale price per tonne. When ready, click Submit Purchase Inquiry to initiate procurement.`,
       ta: `வாங்குபவர் மொத்த கொள்முதல் போர்டலுக்கு வரவேற்கிறோம். இங்கே இடைத்தரகர்கள் இல்லாமல் சான்றளிக்கப்பட்ட உழவர் உற்பத்தியாளர் நிறுவனங்களிடமிருந்து நேரடியாக விவசாய விளைபொருட்களை வாங்கலாம். ஒவ்வொரு விளைபொருள் அட்டைக்கும் உங்களுக்கு தேவையான அளவை டன்களில் கூட்டல் கழித்தல் பொத்தான்கள் மூலம் தேர்ந்தெடுக்கவும். டன் ஒன்றுக்கான மொத்த விற்பனை விலைக்கு ஏற்ப மொத்த தொகை உடனுக்குடன் தானாக கணக்கிடப்படும். பின்னர் உழவர் நிறுவனத்திற்கு கொள்முதல் கோரிக்கை அனுப்ப பொத்தானை அழுத்தவும்.`,
       hi: `संस्थागत खरीदार खरीद पोर्टल में आपका स्वागत है. यहाँ आप बिचौलियों के बिना सीधे प्रमाणित किसान उत्पादक संगठनों से कृषि उपज खरीद सकते हैं. प्रत्येक उत्पाद कार्ड पर प्लस या माइनस बटन दबाकर अपनी आवश्यक टन मात्रा चुनें. प्रति टन थोक मूल्य के आधार पर कुल ऑर्डर लागत तुरंत स्वचालित रूप से जुड़ जाएगी. इसके बाद किसान संगठन को खरीद अनुरोध भेजने के लिए सबमिट बटन पर क्लिक करें.`,
+      te: `సంస్థాగత కొనుగోలుదారుల సేకరణ పోర్టల్‌కు స్వాగతం. ఇక్కడ మీరు దళారులు లేకుండా నేరుగా ధృవీకరించబడిన రైతు ఉత్పత్తిదారుల సంఘాల నుండి వ్యవసాయ ఉత్పత్తులను కొనుగోలు చేయవచ్చు. ప్రతి ఉత్పత్తికి ప్లస్ లేదా మైనస్ బటన్లను ఉపయోగించి మీకు అవసరమైన ఆర్డర్ పరిమాణాన్ని టన్నులలో ఎంచుకోండి. టన్ను హోల్‌సేల్ ధర ఆధారంగా మొత్తం విలువ స్వయంచాలకంగా లెక్కించబడుతుంది. ఆపై కొనుగోలు విచారణను పంపడానికి బటన్‌ను క్లిక్ చేయండి.`,
     };
 
     speakText(narrations[lang] || narrations.en);
@@ -162,17 +163,17 @@ export const BuyerView = () => {
         <div className="space-y-2">
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-1 rounded-md bg-blue-800/80 text-blue-200 text-xs font-semibold">
-              🏢 Institutional Procurement
+              🏢 {t('buyer.headerBadge')}
             </span>
             <span className="text-xs text-blue-300">
-              Verified Farmer Producer Organizations Only
+              {t('buyer.headerSub')}
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Direct Farm Produce Procurement
+            {t('buyer.title')}
           </h1>
           <p className="text-blue-100 text-xs sm:text-sm max-w-2xl">
-            Source bulk commodities with harvest provenance and transparent pricing directly from federated FPOs.
+            {t('buyer.subtitle')}
           </p>
         </div>
 
@@ -188,7 +189,7 @@ export const BuyerView = () => {
             title="Listen to Buyer Portal audio overview"
           >
             {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-blue-200" />}
-            <span>{isSpeaking ? 'Stop Audio' : '🔊 Listen to Page Guide'}</span>
+            <span>{isSpeaking ? t('farmer.stopAudio') : t('buyer.listenPageGuide')}</span>
           </button>
         </div>
       </div>
@@ -204,7 +205,7 @@ export const BuyerView = () => {
           }`}
         >
           <ShoppingBag className="w-4 h-4" />
-          <span>Browse Available Harvests ({listings.length})</span>
+          <span>{t('buyer.browseHarvests')} ({listings.length})</span>
         </button>
 
         <button
@@ -216,7 +217,7 @@ export const BuyerView = () => {
           }`}
         >
           <Truck className="w-4 h-4" />
-          <span>My Contracts & Deliveries</span>
+          <span>{t('buyer.myContracts')}</span>
         </button>
       </div>
 

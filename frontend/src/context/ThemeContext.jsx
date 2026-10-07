@@ -134,14 +134,18 @@ export const ThemeProvider = ({ children }) => {
       matchedVoice = available.find(
         (v) => v.lang.toLowerCase().includes('hi') || v.name.toLowerCase().includes('hindi')
       );
+    } else if (currentLang === 'te') {
+      matchedVoice = available.find(
+        (v) => v.lang.toLowerCase().includes('te') || v.name.toLowerCase().includes('telugu')
+      );
     } else {
       matchedVoice = available.find(
         (v) => v.lang.toLowerCase().includes('en-in') || v.lang.toLowerCase().startsWith('en')
       );
     }
 
-    // If Tamil or Hindi and no native browser voice is installed, use Google TTS stream for crystal-clear Indic audio
-    if ((currentLang === 'ta' || currentLang === 'hi') && !matchedVoice) {
+    // If Tamil, Hindi, or Telugu and no native browser voice is installed, use Google TTS stream for crystal-clear Indic audio
+    if ((currentLang === 'ta' || currentLang === 'hi' || currentLang === 'te') && !matchedVoice) {
       playGoogleAudioChunks(chunks, currentLang);
       return;
     }
@@ -168,7 +172,7 @@ export const ThemeProvider = ({ children }) => {
         utterance.voice = matchedVoice;
         utterance.lang = matchedVoice.lang;
       } else {
-        utterance.lang = currentLang === 'ta' ? 'ta-IN' : currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+        utterance.lang = currentLang === 'ta' ? 'ta-IN' : currentLang === 'hi' ? 'hi-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN';
       }
       utterance.rate = 0.92;
 

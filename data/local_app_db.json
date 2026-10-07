@@ -492,6 +492,41 @@
         "hist_yield_lag_std": 0.45
       },
       "created_at": "2026-10-06T17:52:29.038270+00:00"
+    },
+    {
+      "id": "pred_6abd32efb905",
+      "user_id": "usr_buyer_001",
+      "crop_cycle_id": null,
+      "state_id": "a0000000-0000-0000-0000-000000000001",
+      "district_id": "b0000000-0000-0000-0000-000000000001",
+      "crop_id": "d0000000-0000-0000-0000-000000000001",
+      "season_id": "c0000000-0000-0000-0000-000000000001",
+      "cultivated_area_ha": 3.0,
+      "predicted_yield_t_per_ha": 4.52,
+      "predicted_production_tonnes": 13.56,
+      "estimated_demand_tonnes": 11.55,
+      "potential_surplus_tonnes": 2.01,
+      "risk_status": "Potential Surplus Risk",
+      "risk_percentage": 17.4,
+      "feature_snapshot": {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kuruvai",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 980.0,
+        "temp_max_c": 33.5,
+        "temp_min_c": 23.2,
+        "humidity_pct": 76.0,
+        "soil_ph": 6.8,
+        "soil_nitrogen": 240.0,
+        "soil_phosphorus": 18.0,
+        "soil_potassium": 280.0,
+        "soil_oc_pct": 0.65,
+        "hist_yield_lag_mean": 4.65,
+        "hist_yield_lag_std": 0.45
+      },
+      "created_at": "2026-10-07T02:19:47.394969+00:00"
     }
   ],
   "crop_listings": [
@@ -1004,6 +1039,19 @@
       },
       "id": "62d57e4a-5865-4f4f-91cc-07ef977ae263",
       "created_at": "2026-10-06T17:52:29.038270+00:00"
+    },
+    {
+      "action_type": "PREDICTION_GENERATED",
+      "entity_type": "PREDICTION",
+      "entity_id": "pred_6abd32efb905",
+      "details": {
+        "crop": "Paddy (Rice)",
+        "district": "Thanjavur",
+        "predicted_yield": 4.52,
+        "risk_status": "Potential Surplus Risk"
+      },
+      "id": "f281cecb-67ca-493e-9262-2c2dda40bc7e",
+      "created_at": "2026-10-07T02:19:47.394969+00:00"
     }
   ],
   "notifications": [

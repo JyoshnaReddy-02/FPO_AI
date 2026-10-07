@@ -240,6 +240,8 @@ export const FarmerView = ({ setCurrentView }) => {
       announcement = `வணக்கம் ${user?.name || 'உழவரே'}. நீங்கள் ${activeCrops.length} பதிவு செய்யப்பட்ட நிலங்களைக் கொண்டுள்ளீர்கள். மொத்த கணிக்கப்பட்ட உற்பத்தி ${totalProduction} டன்கள். மதிப்பிடப்பட்ட தேவை ${totalDemand} டன்கள். உங்கள் நெல் பயிருக்கு 2.5 ஹெக்டேரில் கணிக்கப்பட்ட விளைச்சல் 4.52 டன்கள், சாத்தியமான உபரி ஆபத்து உள்ளது. உளுந்து பயிர் உற்பத்தி 1.06 டன்கள் சமநிலையில் உள்ளது. விளைபொருட்களை நேரடியாக சந்தையில் விற்க அல்லது புதிய பயிர் சேர்க்க கீழே உள்ள விருப்பங்களை பயன்படுத்தவும்.`;
     } else if (lang === 'hi') {
       announcement = `नमस्ते ${user?.name || 'किसान भाई'}. आपके पास ${activeCrops.length} पंजीकृत खेत हैं. कुल अनुमानित उत्पादन ${totalProduction} टन है. अनुमानित मांग ${totalDemand} टन है. धान की फसल के लिए अनुमानित उपज 4.52 टन/हेक्टेयर है, संभावित अधिशेष जोखिम है. उड़द फसल 1.06 टन संतुलित है. उत्पाद को बाज़ार में बेचने के लिए नीचे दिए गए बटन पर क्लिक करें.`;
+    } else if (lang === 'te') {
+      announcement = `నమస్కారం ${user?.name || 'రైతు సోదరా'}. మీకు ${activeCrops.length} నమోదైన పొలాలు ఉన్నాయి. మొత్తం అంచనా ఉత్పత్తి ${totalProduction} టన్నులు. అంచనా డిమాండ్ ${totalDemand} టన్నులు. వరి పంటకు అంచనా దిగుబడి 4.52 టన్నులు, సంభావ్య మిగులు ప్రమాదం ఉంది. మినుము పంట ఉత్పత్తి 1.06 టన్నులు సమతుల్యంగా ఉంది. పంటలను మార్కెట్‌లో విక్రయించడానికి లేదా కొత్త పంటను జోడించడానికి క్రింది ఎంపికలను ఉపయోగించండి.`;
     } else {
       announcement = `Hello ${user?.name || 'Farmer'}. You have ${activeCrops.length} active registered plots in ${user?.district || 'Thanjavur'}. Total predicted production is ${totalProduction} tonnes against an Estimated Demand of ${totalDemand} tonnes. Paddy shows 4.52 tonnes/ha with potential surplus risk. Blackgram shows 1.06 tonnes and is balanced. You can register new forecasts or list crops directly on the marketplace.`;
     }
@@ -280,7 +282,7 @@ export const FarmerView = ({ setCurrentView }) => {
             title="Read summary in active language"
           >
             {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-emerald-200" />}
-            <span>{isSpeaking ? 'Stop Audio' : '🔊 Listen to Plots Overview'}</span>
+            <span>{isSpeaking ? t('farmer.stopAudio') : t('farmer.listenOverview')}</span>
           </button>
 
           <button
@@ -302,10 +304,10 @@ export const FarmerView = ({ setCurrentView }) => {
             <MapPin className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalArea} <span className="text-xs font-semibold text-slate-400">ha</span>
+            {totalArea} <span className="text-xs font-semibold text-slate-400">{t('common.hectares')}</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Across {activeCrops.length} active parcel plots
+            {t('farmer.acrossPlots', { count: activeCrops.length })}
           </p>
         </div>
 
@@ -315,10 +317,10 @@ export const FarmerView = ({ setCurrentView }) => {
             <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalProduction} <span className="text-xs font-semibold text-slate-400">tonnes</span>
+            {totalProduction} <span className="text-xs font-semibold text-slate-400">{t('common.tonnes')}</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Formula: Yield (t/ha) × Cultivated Area
+            {t('farmer.formulaProduction')}
           </p>
         </div>
 
@@ -328,23 +330,23 @@ export const FarmerView = ({ setCurrentView }) => {
             <Scale className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
-            {totalDemand} <span className="text-xs font-semibold text-slate-400">tonnes</span>
+            {totalDemand} <span className="text-xs font-semibold text-slate-400">{t('common.tonnes')}</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            NSSO HCES 2023–24 consumption target
+            {t('farmer.consumptionTarget')}
           </p>
         </div>
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-            <span>Marketplace Listings</span>
+            <span>{t('farmer.marketplaceListings')}</span>
             <Store className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white">
             {activeCrops.filter(c => c.isListed).length} / {activeCrops.length}
           </div>
           <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-            Ready for direct B2B institutional buyers
+            {t('farmer.readyForBuyers')}
           </p>
         </div>
       </div>
@@ -357,7 +359,7 @@ export const FarmerView = ({ setCurrentView }) => {
             <span>{t('farmer.activeCropPlots')}</span>
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            Click "List on Marketplace" to make your crop available for buyers
+            {t('farmer.clickToMakeAvailable')}
           </span>
         </div>
 
@@ -376,11 +378,11 @@ export const FarmerView = ({ setCurrentView }) => {
                     <div>
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                          {c.season} Season
+                          {t(`seasons.${c.season.toLowerCase()}`, `${c.season} Season`)}
                         </span>
                         {c.isListed && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                            ✅ Active on Marketplace
+                            ✅ {t('farmer.activeOnMarketplace')}
                           </span>
                         )}
                       </div>
@@ -388,7 +390,7 @@ export const FarmerView = ({ setCurrentView }) => {
                         {c.crop}
                       </h3>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {c.variety || 'High-Yield Standard Cultivar'} • {c.area} ha parcel in {c.district}
+                        {c.variety || 'High-Yield Standard Cultivar'} • {c.area} {t('common.hectares')} {c.district}
                       </p>
                     </div>
 
@@ -400,7 +402,7 @@ export const FarmerView = ({ setCurrentView }) => {
                           ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-300'
                           : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300'
                       }`}>
-                        {c.riskStatus} ({c.riskPercentage})
+                        {c.riskStatus === 'Potential Surplus Risk' ? t('common.potentialSurplusRisk') : c.riskStatus === 'Shortage Risk' ? t('common.shortageRisk') : t('common.balanced')} ({c.riskPercentage})
                       </span>
                     </div>
                   </div>
@@ -408,16 +410,16 @@ export const FarmerView = ({ setCurrentView }) => {
                   {/* Production & Demand Breakdown */}
                   <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-center text-xs">
                     <div>
-                      <span className="text-slate-400 text-[10px] block">Predicted Yield</span>
+                      <span className="text-slate-400 text-[10px] block">{t('farmer.predictedYield')}</span>
                       <span className="font-extrabold text-slate-800 dark:text-slate-200">{c.predictedYield} t/ha</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] block">Total Harvest</span>
-                      <span className="font-black text-emerald-600 dark:text-emerald-400">{c.predictedProduction} tonnes</span>
+                      <span className="text-slate-400 text-[10px] block">{t('farmer.totalHarvest')}</span>
+                      <span className="font-black text-emerald-600 dark:text-emerald-400">{c.predictedProduction} {t('common.tonnes')}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 text-[10px] block">Est. Demand</span>
-                      <span className="font-extrabold text-blue-600 dark:text-blue-400">{c.estimatedDemand} tonnes</span>
+                      <span className="text-slate-400 text-[10px] block">{t('common.estimatedDemand')}</span>
+                      <span className="font-extrabold text-blue-600 dark:text-blue-400">{c.estimatedDemand} {t('common.tonnes')}</span>
                     </div>
                   </div>
 
@@ -426,7 +428,7 @@ export const FarmerView = ({ setCurrentView }) => {
                     <div className="flex items-center justify-between font-bold text-emerald-900 dark:text-emerald-300">
                       <span className="flex items-center space-x-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>AI Yield Drivers</span>
+                        <span>{t('farmer.aiYieldDrivers')}</span>
                       </span>
                       <button
                         onClick={() => speakText(explanationText)}
@@ -448,7 +450,7 @@ export const FarmerView = ({ setCurrentView }) => {
                     onClick={() => setCurrentView('prediction')}
                     className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center space-x-1"
                   >
-                    <span>View SHAP Drivers</span>
+                    <span>{t('farmer.viewShapDrivers')}</span>
                     <ArrowRight className="w-3 h-3" />
                   </button>
 
@@ -462,7 +464,7 @@ export const FarmerView = ({ setCurrentView }) => {
                     }`}
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>{c.isListed ? `Listed: ₹${c.listedPrice?.toLocaleString('en-IN') || '28,500'}/t` : 'List Crop on Marketplace'}</span>
+                    <span>{c.isListed ? t('farmer.listedAt', { price: c.listedPrice?.toLocaleString('en-IN') || '28,500' }) : t('farmer.listCropOnMarketplace')}</span>
                   </button>
                 </div>
               </div>
