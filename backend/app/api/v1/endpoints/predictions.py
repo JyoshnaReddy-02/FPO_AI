@@ -2,11 +2,28 @@
 
 from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Query, status
-from app.schemas.prediction import PredictionRequest, PredictionResponse
-from app.services.prediction_service import process_prediction
+from app.schemas.prediction import PredictionRequest, PredictionResponse, SimulationResponse
+from app.services.prediction_service import process_prediction, simulate_prediction
 from app.services.supabase_client import get_supabase_client
 
 router = APIRouter()
+
+
+@router.post(
+    "/predictions/simulate",
+    response_model=SimulationResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Simulate What-If Crop Yield, 90% Interval & Crop Alternatives (No DB Write)",
+)
+async def simulate_prediction_endpoint(req: PredictionRequest) -> SimulationResponse:
+    """Stateless What-If simulator returning prediction, 90% conformal interval, SHAP, and 6-crop comparison."""
+    try:
+        return simulate_prediction(req)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Simulation failed: {str(e)}",
+        )
 
 
 @router.post(

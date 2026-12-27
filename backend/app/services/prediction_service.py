@@ -1,6 +1,6 @@
 """Business logic for Yield Prediction, Demand Estimation, and SHAP Explainability."""
 
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,14 +8,34 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from app.schemas.prediction import PredictionRequest, PredictionResponse, PredictionExplanationResponse
+from app.schemas.prediction import (
+    PredictionRequest,
+    PredictionResponse,
+    PredictionExplanationResponse,
+    PredictionInterval,
+    CropSimulationOption,
+    SimulationResponse,
+)
 from app.services.supabase_client import get_supabase_client
 from app.ml.shap_explainer import load_production_explainer, FarmShapExplainer
 
-MODELS_LATEST_DIR = Path(r"D:\FPO_AI\models\latest")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+MODELS_LATEST_DIR = REPO_ROOT / "models" / "latest"
+PROCESSED_DATA_PATH = REPO_ROOT / "data" / "processed" / "crop_yield_processed.csv"
 
-# Cache model in memory
+SUPPORTED_CROPS = [
+    "Paddy (Rice)",
+    "Maize (Corn)",
+    "Groundnut (Peanut)",
+    "Blackgram (Urad)",
+    "Greengram (Moong)",
+    "Cotton",
+]
+
+# Cache model and conformal calibration in memory
 _cached_payload: Optional[Dict[str, Any]] = None
+_cached_conformal: Optional[Dict[str, Any]] = None
+_cached_crop_lags: Optional[Dict[str, Dict[str, float]]] = None
 
 
 def get_production_model_bundle() -> Dict[str, Any]:
@@ -31,6 +51,119 @@ def get_production_model_bundle() -> Dict[str, Any]:
 
     _cached_payload = joblib.load(model_path)
     return _cached_payload
+
+
+def _conformal_quantile(abs_scores: np.ndarray, alpha: float = 0.10) -> float:
+    """Finite-sample split-conformal quantile: ceil((n + 1)(1 - alpha)) / n."""
+    n = len(abs_scores)
+    level = min(1.0, float(np.ceil((n + 1) * (1.0 - alpha)) / n))
+    return float(np.quantile(abs_scores, level, method="higher"))
+
+
+def get_conformal_calibration(alpha: float = 0.10) -> Dict[str, Any]:
+    """Calibrates 90% split-conformal intervals strictly on 2019-2020 validation residuals.
+
+    Never reads 2021-2023 test observations and never retrains the served model.
+    """
+    global _cached_conformal
+    if _cached_conformal is not None:
+        return _cached_conformal
+
+    bundle = get_production_model_bundle()
+    model = bundle["model"]
+    preprocessor = bundle["preprocessor"]
+
+    if not PROCESSED_DATA_PATH.exists():
+        _cached_conformal = {
+            "global_q": 0.70,
+            "global_n": 0,
+            "per_crop": {},
+        }
+        return _cached_conformal
+
+    df = pd.read_csv(PROCESSED_DATA_PATH)
+    val_df = df[(df["crop_year"] >= 2019) & (df["crop_year"] <= 2020)].copy()
+    if len(val_df) == 0:
+        _cached_conformal = {"global_q": 0.70, "global_n": 0, "per_crop": {}}
+        return _cached_conformal
+
+    val_pred = model.predict(preprocessor.transform(val_df))
+    val_df["abs_res"] = np.abs(val_df["yield_tonnes_per_ha"].values - val_pred)
+
+    global_q = round(_conformal_quantile(val_df["abs_res"].values, alpha=alpha), 4)
+    per_crop: Dict[str, Dict[str, Any]] = {}
+    for crop_name, grp in val_df.groupby("crop"):
+        scores = grp["abs_res"].values
+        if len(scores) >= 10:
+            per_crop[str(crop_name)] = {
+                "q": round(_conformal_quantile(scores, alpha=alpha), 4),
+                "n": int(len(scores)),
+            }
+
+    _cached_conformal = {
+        "global_q": global_q,
+        "global_n": int(len(val_df)),
+        "per_crop": per_crop,
+    }
+    return _cached_conformal
+
+
+def _get_crop_default_lag(district: str, crop: str, fallback_yield: float) -> Tuple[float, float]:
+    """Returns realistic pre-test (<=2020) historical lag mean/std for a district-crop pair."""
+    global _cached_crop_lags
+    if _cached_crop_lags is None:
+        _cached_crop_lags = {"by_pair": {}, "by_crop": {}}
+        if PROCESSED_DATA_PATH.exists():
+            df = pd.read_csv(PROCESSED_DATA_PATH)
+            hist = df[df["crop_year"] <= 2020]
+            for (d_name, c_name), grp in hist.groupby(["district", "crop"]):
+                recent = grp[grp["crop_year"] >= 2018]["yield_tonnes_per_ha"]
+                series = recent if len(recent) > 0 else grp["yield_tonnes_per_ha"]
+                _cached_crop_lags["by_pair"][f"{d_name}||{c_name}"] = (
+                    round(float(series.mean()), 3),
+                    round(float(series.std() if len(series) > 1 else 0.25), 3),
+                )
+            for c_name, grp in hist.groupby("crop"):
+                recent = grp[grp["crop_year"] >= 2018]["yield_tonnes_per_ha"]
+                series = recent if len(recent) > 0 else grp["yield_tonnes_per_ha"]
+                _cached_crop_lags["by_crop"][str(c_name)] = (
+                    round(float(series.mean()), 3),
+                    round(float(series.std() if len(series) > 1 else 0.25), 3),
+                )
+
+    pair_key = f"{district}||{crop}"
+    if pair_key in _cached_crop_lags["by_pair"]:
+        return _cached_crop_lags["by_pair"][pair_key]
+    if crop in _cached_crop_lags["by_crop"]:
+        return _cached_crop_lags["by_crop"][crop]
+    return (fallback_yield, 0.45)
+
+
+def _build_prediction_interval(crop: str, predicted_yield: float, area_ha: float) -> PredictionInterval:
+    """Computes a 90% split-conformal prediction interval for yield and derived production."""
+    cal = get_conformal_calibration(alpha=0.10)
+    if crop in cal["per_crop"]:
+        half_w = float(cal["per_crop"][crop]["q"])
+        n_cal = int(cal["per_crop"][crop]["n"])
+        scope = "per-crop"
+    else:
+        half_w = float(cal["global_q"])
+        n_cal = int(cal["global_n"])
+        scope = "global"
+
+    y_lo = max(0.2, round(predicted_yield - half_w, 2))
+    y_hi = round(predicted_yield + half_w, 2)
+    return PredictionInterval(
+        confidence_level=0.90,
+        yield_lower_t_per_ha=y_lo,
+        yield_upper_t_per_ha=y_hi,
+        half_width_t_per_ha=round(half_w, 3),
+        production_lower_tonnes=round(y_lo * area_ha, 2),
+        production_upper_tonnes=round(y_hi * area_ha, 2),
+        scope=scope,
+        calibration_samples=n_cal,
+        method="Split Conformal (2019-2020 validation residuals)",
+    )
 
 
 # District environmental defaults
@@ -65,12 +198,13 @@ def calculate_estimated_demand(crop: str, area_ha: float) -> float:
     return round(float(area_ha * rate), 2)
 
 
-def process_prediction(req: PredictionRequest) -> PredictionResponse:
-    """Executes end-to-end prediction, demand estimation, XAI explanation, and persistence."""
+def _compute_prediction_core(req: PredictionRequest, crop_override: Optional[str] = None, include_xai: bool = True) -> Dict[str, Any]:
+    """Executes inference, conformal 90% interval, demand/risk assessment, and optional SHAP."""
     bundle = get_production_model_bundle()
     model = bundle["model"]
     preprocessor = bundle["preprocessor"]
     version_tag = bundle.get("version_tag", "v2.0-production")
+    target_crop = crop_override or req.crop
 
     # Resolve environmental and soil values with fallback to district medians
     dist_info = DISTRICT_DEFAULTS.get(req.district, DISTRICT_DEFAULTS["Thanjavur"])
@@ -83,13 +217,16 @@ def process_prediction(req: PredictionRequest) -> PredictionResponse:
     sp = req.soil_phosphorus if req.soil_phosphorus is not None else dist_info["p"]
     sk = req.soil_potassium if req.soil_potassium is not None else dist_info["k"]
     soc = req.soil_oc_pct if req.soil_oc_pct is not None else dist_info["oc"]
-    hist_mean = dist_info["hist_yield"]
 
-    # Assemble feature snapshot DataFrame
+    if crop_override is None and req.crop == "Paddy (Rice)":
+        hist_mean, hist_std = dist_info["hist_yield"], 0.45
+    else:
+        hist_mean, hist_std = _get_crop_default_lag(req.district, target_crop, dist_info["hist_yield"])
+
     feature_dict = {
         "state": req.state,
         "district": req.district,
-        "crop": req.crop,
+        "crop": target_crop,
         "season": req.season,
         "cultivated_area_ha": req.cultivated_area_ha,
         "rainfall_mm": rain,
@@ -102,7 +239,7 @@ def process_prediction(req: PredictionRequest) -> PredictionResponse:
         "soil_potassium": sk,
         "soil_oc_pct": soc,
         "hist_yield_lag_mean": hist_mean,
-        "hist_yield_lag_std": 0.45,
+        "hist_yield_lag_std": hist_std,
     }
     input_df = pd.DataFrame([feature_dict])
 
@@ -111,13 +248,16 @@ def process_prediction(req: PredictionRequest) -> PredictionResponse:
     raw_yield = float(model.predict(X_proc)[0])
     predicted_yield = max(0.2, round(raw_yield, 2))
 
-    # 2. Production Calculation (Production = Yield * Area)
+    # 2. 90% Split-Conformal Prediction Interval
+    interval = _build_prediction_interval(target_crop, predicted_yield, req.cultivated_area_ha)
+
+    # 3. Production Calculation (Production = Yield * Area)
     predicted_production = round(predicted_yield * req.cultivated_area_ha, 2)
 
-    # 3. Estimated Demand Calculation
-    estimated_demand = calculate_estimated_demand(req.crop, req.cultivated_area_ha)
+    # 4. Estimated Demand Calculation
+    estimated_demand = calculate_estimated_demand(target_crop, req.cultivated_area_ha)
 
-    # 4. Risk Categorization (Potential Surplus Risk / Balanced / Shortage Risk)
+    # 5. Risk Categorization (Potential Surplus Risk / Balanced / Shortage Risk)
     potential_surplus = round(predicted_production - estimated_demand, 2)
     diff_pct = round(((predicted_production - estimated_demand) / estimated_demand) * 100.0, 1)
 
@@ -128,20 +268,92 @@ def process_prediction(req: PredictionRequest) -> PredictionResponse:
     else:
         risk_status = "Balanced"
 
-    # 5. SHAP Explainability Engine
-    explainer = load_production_explainer()
-    local_xai = explainer.explain_local(input_df)
+    explanation_resp = None
+    if include_xai:
+        explainer = load_production_explainer()
+        local_xai = explainer.explain_local(input_df)
+        explanation_resp = PredictionExplanationResponse(
+            base_expected_yield_t_per_ha=local_xai["base_expected_yield_t_per_ha"],
+            top_positive_features=local_xai["top_positive_features"],
+            top_negative_features=local_xai["top_negative_features"],
+            all_attributions=local_xai["all_attributions"],
+            explanations=local_xai["explanations"],
+        )
+
+    return {
+        "crop": target_crop,
+        "predicted_yield": predicted_yield,
+        "predicted_production": predicted_production,
+        "estimated_demand": estimated_demand,
+        "potential_surplus": potential_surplus,
+        "risk_status": risk_status,
+        "diff_pct": diff_pct,
+        "version_tag": version_tag,
+        "feature_dict": feature_dict,
+        "interval": interval,
+        "explanation": explanation_resp,
+    }
+
+
+def simulate_prediction(req: PredictionRequest) -> SimulationResponse:
+    """Runs What-If simulation with 90% conformal interval & 6-crop comparison (zero DB writes)."""
+    core = _compute_prediction_core(req, include_xai=True)
+
+    comparisons: List[CropSimulationOption] = []
+    for crop_name in SUPPORTED_CROPS:
+        if crop_name == req.crop:
+            c_res = core
+        else:
+            c_res = _compute_prediction_core(req, crop_override=crop_name, include_xai=False)
+        comparisons.append(CropSimulationOption(
+            crop=crop_name,
+            predicted_yield_t_per_ha=c_res["predicted_yield"],
+            yield_lower_t_per_ha=c_res["interval"].yield_lower_t_per_ha,
+            yield_upper_t_per_ha=c_res["interval"].yield_upper_t_per_ha,
+            predicted_production_tonnes=c_res["predicted_production"],
+            estimated_demand_tonnes=c_res["estimated_demand"],
+            risk_status=c_res["risk_status"],
+            risk_percentage=c_res["diff_pct"],
+            is_selected=(crop_name == req.crop),
+        ))
+
+    comparisons.sort(key=lambda c: c.predicted_yield_t_per_ha, reverse=True)
+
+    return SimulationResponse(
+        state=req.state,
+        district=req.district,
+        crop=req.crop,
+        season=req.season,
+        cultivated_area_ha=req.cultivated_area_ha,
+        predicted_yield_t_per_ha=core["predicted_yield"],
+        predicted_production_tonnes=core["predicted_production"],
+        estimated_demand_tonnes=core["estimated_demand"],
+        potential_surplus_tonnes=core["potential_surplus"],
+        risk_status=core["risk_status"],
+        risk_percentage=core["diff_pct"],
+        model_version=core["version_tag"],
+        feature_snapshot=core["feature_dict"],
+        prediction_interval=core["interval"],
+        explanation=core["explanation"],
+        crop_comparisons=comparisons,
+    )
+
+
+def process_prediction(req: PredictionRequest) -> PredictionResponse:
+    """Executes end-to-end prediction, 90% conformal interval, demand estimation, XAI, and persistence."""
+    core = _compute_prediction_core(req, include_xai=True)
+    predicted_yield = core["predicted_yield"]
+    predicted_production = core["predicted_production"]
+    estimated_demand = core["estimated_demand"]
+    potential_surplus = core["potential_surplus"]
+    risk_status = core["risk_status"]
+    diff_pct = core["diff_pct"]
+    version_tag = core["version_tag"]
+    feature_dict = core["feature_dict"]
+    explanation_resp = core["explanation"]
 
     pred_id = f"pred_{uuid.uuid4().hex[:12]}"
     now_iso = datetime.now(timezone.utc).isoformat()
-
-    explanation_resp = PredictionExplanationResponse(
-        base_expected_yield_t_per_ha=local_xai["base_expected_yield_t_per_ha"],
-        top_positive_features=local_xai["top_positive_features"],
-        top_negative_features=local_xai["top_negative_features"],
-        all_attributions=local_xai["all_attributions"],
-        explanations=local_xai["explanations"],
-    )
 
     response = PredictionResponse(
         id=pred_id,
@@ -161,6 +373,7 @@ def process_prediction(req: PredictionRequest) -> PredictionResponse:
         demand_methodology_label="Estimated Demand (HCES 2023-24)",
         model_version=version_tag,
         feature_snapshot=feature_dict,
+        prediction_interval=core["interval"],
         explanation=explanation_resp,
         created_at=now_iso,
     )

@@ -1,0 +1,85 @@
+evaluation,exclude_2005,task,unit,model,hyperparameters,is_primary_family,split,n_samples,mae,mse,rmse,r2,mape_pct,wape_pct,zeros_excluded_mape
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,train,1512,0.3105,0.1998,0.4469,0.9467,12.94,10.86,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,validation,216,0.3172,0.1904,0.4363,0.9478,11.71,10.32,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,test,324,0.3553,0.2298,0.4793,0.937,12.48,11.33,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,train,1512,2473.0868,16155534.3553,4019.3948,0.9623,12.94,10.95,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,validation,216,2647.7196,14433825.3232,3799.1875,0.9671,11.71,10.19,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,test,324,2769.1436,16175106.0428,4021.8287,0.9595,12.48,11.19,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=0.01,True,train,1512,0.3111,0.1994,0.4466,0.9468,12.99,10.89,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=0.01,True,validation,216,0.3203,0.1893,0.4351,0.9481,11.97,10.42,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=0.01,True,test,324,0.3605,0.2321,0.4818,0.9363,12.85,11.49,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=0.01,True,train,1512,2475.5948,16100491.7166,4012.5418,0.9624,12.99,10.96,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=0.01,True,validation,216,2678.0119,14497772.5505,3807.5941,0.967,11.97,10.31,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=0.01,True,test,324,2818.6599,16411555.9258,4051.1179,0.9589,12.85,11.39,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Random Forest,baseline,True,train,1512,0.1534,0.048,0.2191,0.9872,6.18,5.37,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Random Forest,baseline,True,validation,216,0.3194,0.2017,0.4491,0.9447,11.44,10.39,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Random Forest,baseline,True,test,324,0.3816,0.2611,0.511,0.9284,13.48,12.17,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Random Forest,baseline,True,train,1512,1225.0538,3877328.5959,1969.0933,0.991,6.18,5.43,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Random Forest,baseline,True,validation,216,2671.2873,15229422.6726,3902.4893,0.9653,11.44,10.28,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Random Forest,baseline,True,test,324,3020.8476,18827945.9796,4339.1181,0.9529,13.48,12.21,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,train,1512,0.1192,0.0311,0.1764,0.9917,5.15,4.17,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,validation,216,0.3445,0.2376,0.4874,0.9348,12.22,11.21,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,test,324,0.3992,0.2794,0.5286,0.9234,14.34,12.73,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,train,1512,946.6044,2475731.6158,1573.4458,0.9942,5.15,4.19,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,validation,216,2856.0648,16787098.973,4097.2062,0.9617,12.22,10.99,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,test,324,3154.5839,20277535.0292,4503.0584,0.9492,14.34,12.75,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,train,1512,0.1895,0.067,0.2589,0.9821,8.95,6.63,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,validation,216,0.3308,0.216,0.4647,0.9408,11.56,10.76,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,test,324,0.3786,0.2544,0.5044,0.9302,13.33,12.07,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,train,1512,1510.5871,5301407.5926,2302.4786,0.9876,8.95,6.69,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,validation,216,2782.2931,16462779.9103,4057.4351,0.9625,11.56,10.71,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,test,324,2978.4197,18024396.6615,4245.5149,0.9549,13.33,12.04,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,XGBoost,baseline,True,train,1512,0.1954,0.0731,0.2705,0.9805,9.17,6.84,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,XGBoost,baseline,True,validation,216,0.3392,0.2361,0.4859,0.9353,11.88,11.03,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,XGBoost,baseline,True,test,324,0.3824,0.2651,0.5148,0.9273,13.4,12.19,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,XGBoost,baseline,True,train,1512,1551.1746,5685283.5517,2384.3833,0.9867,9.17,6.87,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,XGBoost,baseline,True,validation,216,2831.4387,18003946.6447,4243.1058,0.959,11.88,10.9,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,XGBoost,baseline,True,test,324,3020.3057,18854441.8738,4342.1702,0.9528,13.4,12.21,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,train,1512,0.2288,0.1007,0.3174,0.9731,10.37,8.01,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,validation,216,0.3328,0.2149,0.4636,0.9411,11.64,10.83,0
+Eval_A_Original_Leaked2005,False,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,0.3791,0.2641,0.5139,0.9275,13.15,12.09,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,train,1512,1820.7131,7926110.021,2815.3348,0.9815,10.37,8.06,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,validation,216,2785.6569,16319637.6773,4039.7571,0.9628,11.64,10.72,0
+Eval_A_Original_Leaked2005,False,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,2950.1414,17737255.3552,4211.5621,0.9556,13.15,11.92,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,train,1404,0.3192,0.2069,0.4549,0.9449,13.25,11.12,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,validation,216,0.3209,0.1868,0.4323,0.9488,11.97,10.44,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,test,324,0.3644,0.2352,0.4849,0.9355,13.06,11.62,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,train,1404,2536.2735,16668271.5043,4082.6795,0.9614,13.25,11.17,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,validation,216,2695.6051,14530940.5941,3811.9471,0.9669,11.97,10.37,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,test,324,2857.8723,16757274.2966,4093.565,0.958,13.06,11.55,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=1.0,True,train,1404,0.3192,0.2069,0.4549,0.9449,13.25,11.12,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=1.0,True,validation,216,0.3209,0.1868,0.4323,0.9488,11.97,10.44,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=1.0,True,test,324,0.3644,0.2352,0.4849,0.9355,13.06,11.62,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=1.0,True,train,1404,2536.2735,16668271.5043,4082.6795,0.9614,13.25,11.17,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=1.0,True,validation,216,2695.6051,14530940.5941,3811.9471,0.9669,11.97,10.37,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=1.0,True,test,324,2857.8723,16757274.2966,4093.565,0.958,13.06,11.55,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Random Forest,baseline,True,train,1404,0.1507,0.0451,0.2124,0.988,6.02,5.25,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Random Forest,baseline,True,validation,216,0.3312,0.2182,0.4671,0.9402,11.8,10.77,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Random Forest,baseline,True,test,324,0.3934,0.2669,0.5166,0.9268,14.22,12.54,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Random Forest,baseline,True,train,1404,1195.1166,3638553.9303,1907.4994,0.9916,6.02,5.26,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Random Forest,baseline,True,validation,216,2740.0162,16348945.486,4043.3829,0.9627,11.8,10.54,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Random Forest,baseline,True,test,324,3115.4543,19297596.0568,4392.9029,0.9517,14.22,12.59,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,train,1404,0.0984,0.0209,0.1447,0.9944,4.22,3.43,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,validation,216,0.3487,0.2418,0.4918,0.9337,12.35,11.34,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,test,324,0.402,0.2798,0.5289,0.9233,14.39,12.82,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,train,1404,775.5763,1622950.0718,1273.9506,0.9962,4.22,3.41,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,validation,216,2885.8804,17293685.2557,4158.5677,0.9606,12.35,11.11,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,test,324,3185.2274,20811481.0092,4561.9602,0.9479,14.39,12.87,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,train,1404,0.1944,0.0693,0.2633,0.9816,9.05,6.77,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,validation,216,0.3421,0.2438,0.4937,0.9332,11.81,11.13,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,test,324,0.3929,0.2765,0.5259,0.9241,13.81,12.53,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,train,1404,1558.9325,5593764.6357,2365.1141,0.9871,9.05,6.86,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,validation,216,2820.337,16864148.0917,4106.5981,0.9616,11.81,10.85,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,test,324,3096.1424,19587959.9349,4425.8287,0.951,13.81,12.51,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,XGBoost,baseline,True,train,1404,0.2033,0.0789,0.2809,0.979,9.39,7.08,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,XGBoost,baseline,True,validation,216,0.3459,0.2398,0.4897,0.9342,12.23,11.25,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,XGBoost,baseline,True,test,324,0.3957,0.2848,0.5337,0.9219,13.97,12.61,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,XGBoost,baseline,True,train,1404,1633.316,6399197.3667,2529.6635,0.9852,9.39,7.19,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,XGBoost,baseline,True,validation,216,2869.3168,17865299.2664,4226.7362,0.9593,12.23,11.04,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,XGBoost,baseline,True,test,324,3071.8565,19436795.1222,4408.7181,0.9513,13.97,12.41,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,train,1404,0.2334,0.1033,0.3215,0.9725,10.53,8.13,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,validation,216,0.3344,0.2075,0.4556,0.9431,11.98,10.88,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,0.3911,0.2796,0.5287,0.9233,13.68,12.47,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,train,1404,1860.2167,8186916.1222,2861.2788,0.9811,10.53,8.19,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,validation,216,2802.8748,16179521.0355,4022.3775,0.9631,11.98,10.79,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,3041.8748,18976291.3196,4356.1785,0.9525,13.68,12.29,0

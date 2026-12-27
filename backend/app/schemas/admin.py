@@ -75,5 +75,6 @@ class AdminOverviewResponse(BaseModel):
     total_listings: int
     total_buyer_requests: int
     total_transactions: int
+    total_users: Optional[int] = 0
     model_version: str
     system_status: str

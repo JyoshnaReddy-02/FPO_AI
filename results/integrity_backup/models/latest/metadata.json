@@ -1,0 +1,43 @@
+{
+  "version_tag": "v2.0-production",
+  "algorithm": "Ridge(alpha=0.01)",
+  "feature_group": "D (Ag + Weather + Soil + Historical)",
+  "features": [
+    "state",
+    "district",
+    "crop",
+    "season",
+    "cultivated_area_ha",
+    "rainfall_mm",
+    "temp_max_c",
+    "temp_min_c",
+    "humidity_pct",
+    "soil_ph",
+    "soil_nitrogen",
+    "soil_phosphorus",
+    "soil_potassium",
+    "soil_oc_pct",
+    "hist_yield_lag_mean",
+    "hist_yield_lag_std"
+  ],
+  "metrics": {
+    "validation": {
+      "mae": 0.3203,
+      "rmse": 0.4351,
+      "r2": 0.9481,
+      "mape": 11.97
+    },
+    "test": {
+      "mae": 0.3605,
+      "rmse": 0.4818,
+      "r2": 0.9363,
+      "mape": 12.85
+    }
+  },
+  "xgb_benchmark_metrics": {
+    "mae": 0.3791,
+    "rmse": 0.5139,
+    "r2": 0.9275,
+    "mape": 13.15
+  }
+}

@@ -1,0 +1,15 @@
+evaluation,exclude_2005,task,unit,model,hyperparameters,is_primary_family,split,n_samples,mae,mse,rmse,r2,mape_pct,wape_pct,zeros_excluded_mape
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Linear Regression (Ridge),alpha=1.0,True,test,324,2857.8723,16757274.2966,4093.565,0.958,13.06,11.55,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned Ridge,alpha=1.0,True,test,324,2857.8723,16757274.2966,4093.565,0.958,13.06,11.55,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,3041.8748,18976291.3196,4356.1785,0.9525,13.68,12.29,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Random Forest,baseline,True,test,324,3115.4543,19297596.0568,4392.9029,0.9517,14.22,12.59,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,XGBoost,baseline,True,test,324,3071.8565,19436795.1222,4408.7181,0.9513,13.97,12.41,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Gradient Boosting,baseline,False,test,324,3096.1424,19587959.9349,4425.8287,0.951,13.81,12.51,0
+Eval_B_LeakageFree,True,Production / Supply (Derived),tonnes,Extra Trees,baseline,False,test,324,3185.2274,20811481.0092,4561.9602,0.9479,14.39,12.87,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Linear Regression (Ridge),alpha=1.0,True,test,324,0.3644,0.2352,0.4849,0.9355,13.06,11.62,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned Ridge,alpha=1.0,True,test,324,0.3644,0.2352,0.4849,0.9355,13.06,11.62,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Random Forest,baseline,True,test,324,0.3934,0.2669,0.5166,0.9268,14.22,12.54,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Gradient Boosting,baseline,False,test,324,0.3929,0.2765,0.5259,0.9241,13.81,12.53,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Tuned XGBoost,"n_est=150, depth=4, lr=0.06, sub=0.85, col=0.85",True,test,324,0.3911,0.2796,0.5287,0.9233,13.68,12.47,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,Extra Trees,baseline,False,test,324,0.402,0.2798,0.5289,0.9233,14.39,12.82,0
+Eval_B_LeakageFree,True,Yield Prediction (ML),t/ha,XGBoost,baseline,True,test,324,0.3957,0.2848,0.5337,0.9219,13.97,12.61,0

@@ -18,7 +18,8 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-PROCESSED_DATA_PATH = Path(r"D:\FPO_AI\data\processed\crop_yield_processed.csv")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+PROCESSED_DATA_PATH = REPO_ROOT / "data" / "processed" / "crop_yield_processed.csv"
 
 TARGET_COL = "yield_tonnes_per_ha"
 

@@ -1,0 +1,17 @@
+feature_group,group_name,num_raw_features,num_encoded_features,model,val_rmse,val_r2,test_mae,test_mse,test_rmse,test_r2,test_mape_pct,test_wape_pct
+A,Basic Ag Features,5,24,Linear Regression (Ridge),0.4395,0.947,0.4079,0.2676,0.5173,0.9266,15.88,13.0
+A,Basic Ag Features,5,24,Random Forest,0.513,0.9278,0.4289,0.2938,0.542,0.9194,16.58,13.67
+A,Basic Ag Features,5,24,Gradient Boosting,0.5003,0.9314,0.4084,0.2733,0.5228,0.925,15.7,13.02
+A,Basic Ag Features,5,24,XGBoost,0.4855,0.9354,0.418,0.2823,0.5313,0.9226,16.17,13.33
+B,Ag + Weather,9,28,Linear Regression (Ridge),0.4382,0.9473,0.405,0.2679,0.5176,0.9265,15.62,12.91
+B,Ag + Weather,9,28,Random Forest,0.4641,0.9409,0.4119,0.2744,0.5238,0.9247,16.6,13.13
+B,Ag + Weather,9,28,Gradient Boosting,0.4712,0.9391,0.4198,0.2838,0.5327,0.9222,16.69,13.38
+B,Ag + Weather,9,28,XGBoost,0.4885,0.9346,0.4252,0.2855,0.5343,0.9217,16.99,13.56
+C,Ag + Weather + Soil,14,33,Linear Regression (Ridge),0.4382,0.9473,0.405,0.2679,0.5176,0.9265,15.62,12.91
+C,Ag + Weather + Soil,14,33,Random Forest,0.4699,0.9394,0.4111,0.2731,0.5226,0.9251,16.54,13.11
+C,Ag + Weather + Soil,14,33,Gradient Boosting,0.4769,0.9376,0.4154,0.2809,0.53,0.923,16.6,13.24
+C,Ag + Weather + Soil,14,33,XGBoost,0.4908,0.9339,0.4187,0.284,0.5329,0.9221,16.61,13.35
+D,Ag + Weather + Soil + Historical Yield,16,35,Linear Regression (Ridge),0.4323,0.9488,0.3644,0.2352,0.4849,0.9355,13.06,11.62
+D,Ag + Weather + Soil + Historical Yield,16,35,Random Forest,0.4671,0.9402,0.3934,0.2669,0.5166,0.9268,14.22,12.54
+D,Ag + Weather + Soil + Historical Yield,16,35,Gradient Boosting,0.4937,0.9332,0.3929,0.2765,0.5259,0.9241,13.81,12.53
+D,Ag + Weather + Soil + Historical Yield,16,35,XGBoost,0.4897,0.9342,0.3957,0.2848,0.5337,0.9219,13.97,12.61

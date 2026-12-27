@@ -1,7 +1,7 @@
 {
-  "val_rmse": 0.4334,
-  "test_rmse": 0.4886,
+  "val_rmse": 0.4351,
+  "test_rmse": 0.4818,
   "test_mae": 0.3605,
-  "test_r2": 0.9345,
-  "test_mape": 12.44
+  "test_r2": 0.9363,
+  "test_mape": 12.85
 }

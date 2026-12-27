@@ -1,0 +1,55 @@
+state,district,crop,district_population,annual_per_capita_consumption_kg,data_source,methodology_label
+Tamil Nadu,Thanjavur,Paddy (Rice),2400000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Thanjavur,Maize (Corn),2400000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Thanjavur,Groundnut (Peanut),2400000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Thanjavur,Blackgram (Urad),2400000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Thanjavur,Greengram (Moong),2400000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Thanjavur,Cotton,2400000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Tiruvarur,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Nagapattinam,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Coimbatore,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Madurai,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Tamil Nadu,Salem,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,East Godavari,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Andhra Pradesh,Anantapur,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Paddy (Rice),1800000,105.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Maize (Corn),1800000,18.0,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Groundnut (Peanut),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Blackgram (Urad),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Greengram (Moong),1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand
+Karnataka,Mandya,Cotton,1800000,8.5,NSSO HCES 2023-24 Consumption Benchmark,Estimated Demand

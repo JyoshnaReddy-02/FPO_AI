@@ -169,6 +169,11 @@ def submit_buyer_request(data: BuyerRequestCreate) -> Dict[str, Any]:
 
     if data.requested_quantity_tonnes <= 0:
         raise ValueError("Requested quantity must be greater than 0 tonnes")
+    min_order = float(listing.get("min_order_quantity_tonnes") or 0.0)
+    if data.requested_quantity_tonnes < min_order:
+        raise ValueError(
+            f"Requested quantity ({data.requested_quantity_tonnes} tonnes) is below the minimum order quantity ({min_order} tonnes)"
+        )
 
     req_id = f"rfq_{uuid.uuid4().hex[:8]}"
     now_iso = datetime.now(timezone.utc).isoformat()

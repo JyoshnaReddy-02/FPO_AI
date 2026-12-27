@@ -1,0 +1,36 @@
+raw_feature,feature,rf_importance,xgb_importance
+hist_yield_lag_mean,Hist. Yield 3-Yr Lag Mean,0.9458155342109117,0.7607498
+rainfall_mm,Rainfall (mm),0.008770441944245278,0.006543986
+humidity_pct,Humidity (%),0.007130431761802226,0.0065850257
+temp_max_c,Max Temp (°C),0.006388736757432319,0.006039404
+cultivated_area_ha,Cultivated Area (ha),0.0063325138295811,0.0038350625
+hist_yield_lag_std,Hist. Yield 3-Yr Lag Std,0.00549578082750627,0.009654743
+temp_min_c,Min Temp (°C),0.00435450080917713,0.005255069
+crop_Maize (Corn),Crop: Maize (Corn),0.003559217732271188,0.09615422
+crop_Paddy (Rice),Crop: Paddy (Rice),0.002851390899018609,0.006917226
+soil_ph,Soil pH,0.0012813284839227098,0.0057240883
+soil_oc_pct,Soil Organic Carbon (%),0.001077027081026907,0.006097427
+soil_phosphorus,Soil Phosphorus (kg/ha),0.0010096327957122044,0.0060862456
+season_Kuruvai,Season: Kuruvai,0.0006534378599430007,0.0032970596
+soil_potassium,Soil Potassium (kg/ha),0.0006331824281613421,0.0
+district_Salem,District: Salem,0.0006158805263867547,0.0102182
+soil_nitrogen,Soil Nitrogen (kg/ha),0.0006054349524135307,0.00569842
+district_Thanjavur,District: Thanjavur,0.00047215989420394016,0.012887012
+district_Madurai,District: Madurai,0.00039984722709040534,0.0060157212
+season_Kharif,Season: Kharif,0.00030468102337037335,0.0062352405
+district_Tiruvarur,District: Tiruvarur,0.00030028505465289583,0.0069372407
+state_Tamil Nadu,State: Tamil Nadu,0.0002664733825292582,0.004401602
+season_Samba,Season: Samba,0.00026333250232520977,0.004978348
+district_Nagapattinam,District: Nagapattinam,0.0002462336835341842,0.0
+district_East Godavari,District: East Godavari,0.00019902680329688153,0.0018701407
+crop_Cotton,Crop: Cotton,0.0001655870152212625,0.0061792936
+state_Andhra Pradesh,State: Andhra Pradesh,0.00016356113018293247,0.007085274
+crop_Groundnut (Peanut),Crop: Groundnut (Peanut),0.0001317269162407431,0.002923823
+district_Coimbatore,District: Coimbatore,0.0001225639386097711,0.0
+state_Karnataka,State: Karnataka,0.00011638795530864082,0.0
+district_Mandya,District: Mandya,0.00011191247179151643,0.0
+district_Anantapur,District: Anantapur,5.903510338359352e-05,0.0
+season_Rabi,Season: Rabi,5.6650614499204615e-05,0.0
+crop_Greengram (Moong),Crop: Greengram (Moong),2.3041362262511643e-05,0.0014644575
+crop_Blackgram (Urad),Crop: Blackgram (Urad),2.036418531712545e-05,0.00016581653
+season_Summer,Season: Summer,2.6568366673543065e-06,0.0

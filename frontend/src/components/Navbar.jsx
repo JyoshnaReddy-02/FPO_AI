@@ -45,18 +45,13 @@ export const Navbar = ({ currentView, setCurrentView }) => {
     else if (newRole === 'admin') setCurrentView('admin');
   };
 
-  const navItems = role === 'farmer' ? [
-    { id: 'farmer', label: t('nav.farmerDashboard'), icon: Sprout },
-    { id: 'prediction', label: t('nav.yieldPrediction'), icon: TrendingUp },
-    { id: 'marketplace', label: t('nav.marketplace'), icon: ShoppingBag },
-  ] : role === 'buyer' ? [
-    { id: 'buyer', label: t('nav.buyerDashboard'), icon: ShoppingBag },
+  // Desktop sub-nav omits the current portal root to avoid duplicating the Portal Switcher tab
+  const navItems = role === 'buyer' ? [
     { id: 'marketplace', label: t('nav.marketplace'), icon: ShoppingBag },
     { id: 'prediction', label: t('nav.yieldPrediction'), icon: TrendingUp },
   ] : [
-    { id: 'admin', label: t('nav.adminDashboard'), icon: BarChart3 },
-    { id: 'marketplace', label: t('nav.marketplace'), icon: ShoppingBag },
     { id: 'prediction', label: t('nav.yieldPrediction'), icon: TrendingUp },
+    { id: 'marketplace', label: t('nav.marketplace'), icon: ShoppingBag },
   ];
 
   const handleVoiceHelp = () => {
@@ -107,35 +102,35 @@ export const Navbar = ({ currentView, setCurrentView }) => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-emerald-900/10 dark:border-slate-800 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 py-3">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 h-16 py-2">
           
           {/* Brand & Identity */}
-          <div className="flex items-center space-x-3 cursor-pointer" onClick={() => handlePortalSwitch('farmer')}>
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-green-700 flex items-center justify-center text-white shadow-md shadow-emerald-600/20 ring-2 ring-emerald-500/20">
-              <Sprout className="w-6 h-6 animate-pulse" />
+          <div className="flex items-center space-x-2.5 shrink-0 cursor-pointer" onClick={() => handlePortalSwitch('farmer')}>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-green-700 flex items-center justify-center text-white shadow-md shadow-emerald-600/20 ring-2 ring-emerald-500/20 shrink-0">
+              <Sprout className="w-5 h-5" />
             </div>
-            <div>
+            <div className="whitespace-nowrap">
               <div className="flex items-center space-x-2">
-                <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
+                <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                   FPO <span className="text-emerald-600 dark:text-emerald-400">AI</span>
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-full border border-emerald-300 dark:border-emerald-700">
+                <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 rounded-full border border-emerald-300 dark:border-emerald-700 whitespace-nowrap">
                   XAI v1.0
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:block">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden 2xl:block">
                 {t('brand.tagline')}
               </p>
             </div>
           </div>
 
           {/* Dedicated Portal Switcher Tabs */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs">
+          <div className="flex items-center shrink-0 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xs">
             <button
               id="role-btn-farmer"
               onClick={() => handlePortalSwitch('farmer')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 ${
+              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 role === 'farmer' && currentView === 'farmer'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-200/60 dark:hover:bg-slate-700'
@@ -147,7 +142,7 @@ export const Navbar = ({ currentView, setCurrentView }) => {
             <button
               id="role-btn-buyer"
               onClick={() => handlePortalSwitch('buyer')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 ${
+              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 role === 'buyer' && currentView === 'buyer'
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-200/60 dark:hover:bg-slate-700'
@@ -159,7 +154,7 @@ export const Navbar = ({ currentView, setCurrentView }) => {
             <button
               id="role-btn-admin"
               onClick={() => handlePortalSwitch('admin')}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 ${
+              className={`px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 role === 'admin' && currentView === 'admin'
                   ? 'bg-purple-700 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-200/60 dark:hover:bg-slate-700'
@@ -171,7 +166,7 @@ export const Navbar = ({ currentView, setCurrentView }) => {
           </div>
 
           {/* Desktop Sub-Navigation Links for current portal */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1 shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentView === item.id;
@@ -180,13 +175,13 @@ export const Navbar = ({ currentView, setCurrentView }) => {
                   key={item.id}
                   id={`nav-link-${item.id}`}
                   onClick={() => setCurrentView(item.id)}
-                  className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                  className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 ring-1 ring-emerald-600/20'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -194,7 +189,7 @@ export const Navbar = ({ currentView, setCurrentView }) => {
           </nav>
 
           {/* Controls: Language, Theme, TTS */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
 
             {/* Language Switcher */}
             <div className="relative flex items-center">
@@ -251,14 +246,14 @@ export const Navbar = ({ currentView, setCurrentView }) => {
 
             {/* Auth / Profile Button */}
             {isAuthenticated ? (
-              <div className="flex items-center space-x-1.5 pl-1">
+              <div className="flex items-center space-x-1.5 pl-1 shrink-0">
                 <button
                   id="user-profile-button"
                   onClick={() => setShowAuthModal(true)}
-                  className="flex items-center space-x-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors"
+                  className="flex items-center space-x-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors whitespace-nowrap"
                   title="View Account Details"
                 >
-                  <User className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <User className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span className="hidden xl:inline">{user?.name?.split(' ')[0]}</span>
                   <span className="text-[10px] uppercase px-1.5 py-0.2 rounded-md bg-emerald-200/60 dark:bg-emerald-800/60 text-emerald-900 dark:text-emerald-200 font-bold">
                     {role}
@@ -267,10 +262,10 @@ export const Navbar = ({ currentView, setCurrentView }) => {
                 <button
                   id="logout-button"
                   onClick={logout}
-                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 text-xs font-semibold flex items-center space-x-1 transition-colors"
+                  className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 text-xs font-semibold flex items-center space-x-1 transition-colors whitespace-nowrap"
                   title="Sign Out"
                 >
-                  <LogOut className="w-3.5 h-3.5 text-rose-500" />
+                  <LogOut className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                   <span className="hidden sm:inline text-rose-600 dark:text-rose-400 font-bold">Sign Out</span>
                 </button>
               </div>

@@ -26,10 +26,11 @@ if str(backend_dir) not in sys.path:
 from app.ml.preprocessor import prepare_experiment_data, FEATURE_GROUPS, TARGET_COL
 from app.ml.models_baseline import compute_metrics
 
-MODELS_V2_DIR = Path(r"D:\FPO_AI\models\v2")
-MODELS_LATEST_DIR = Path(r"D:\FPO_AI\models\latest")
-RESEARCH_EXP_DIR = Path(r"D:\FPO_AI\research_outputs\experiments")
-RESEARCH_METRICS_DIR = Path(r"D:\FPO_AI\research_outputs\metrics")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+MODELS_V2_DIR = REPO_ROOT / "models" / "v2"
+MODELS_LATEST_DIR = REPO_ROOT / "models" / "latest"
+RESEARCH_EXP_DIR = REPO_ROOT / "research_outputs" / "experiments"
+RESEARCH_METRICS_DIR = REPO_ROOT / "research_outputs" / "metrics"
 
 
 def run_feature_ablation_experiments() -> pd.DataFrame:

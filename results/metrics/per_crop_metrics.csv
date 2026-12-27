@@ -1,0 +1,85 @@
+evaluation,model,crop,n_test,yield_mae_t_ha,yield_mse_t_ha2,yield_rmse_t_ha,yield_r2,yield_mape_pct,yield_wape_pct,prod_mae_tonnes,prod_rmse_tonnes,prod_r2,prod_mape_pct
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Blackgram (Urad),54,0.196,0.0565,0.2377,-0.5439,15.82,16.83,1322.8865,1669.6666,0.8544,15.82
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Cotton,27,0.3184,0.1475,0.384,-0.2249,13.9,13.83,2590.8774,3457.0296,0.8688,13.9
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Greengram (Moong),54,0.1634,0.0364,0.1907,-0.7933,15.13,15.69,1434.8668,1795.389,0.8225,15.13
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Groundnut (Peanut),54,0.2595,0.1036,0.3219,0.0202,10.99,11.12,2086.2873,2747.0937,0.9244,10.99
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Maize (Corn),54,0.5863,0.5643,0.7512,-0.2524,10.42,10.57,4268.6215,5810.9909,0.9161,10.42
+Eval_A_Original_Leaked2005,Linear Regression (Ridge),Paddy (Rice),81,0.5118,0.3627,0.6022,0.0949,10.39,10.12,4137.8408,5400.6026,0.928,10.39
+Eval_A_Original_Leaked2005,Tuned Ridge,Blackgram (Urad),54,0.2084,0.0638,0.2527,-0.7447,16.7,17.89,1399.3499,1775.0393,0.8355,16.7
+Eval_A_Original_Leaked2005,Tuned Ridge,Cotton,27,0.3213,0.1525,0.3906,-0.2671,13.85,13.95,2660.9582,3550.6323,0.8616,13.85
+Eval_A_Original_Leaked2005,Tuned Ridge,Greengram (Moong),54,0.1787,0.0422,0.2053,-1.0781,16.49,17.15,1573.74,1941.3487,0.7925,16.49
+Eval_A_Original_Leaked2005,Tuned Ridge,Groundnut (Peanut),54,0.2644,0.109,0.3301,-0.0307,11.1,11.33,2137.6513,2839.8476,0.9192,11.1
+Eval_A_Original_Leaked2005,Tuned Ridge,Maize (Corn),54,0.5806,0.5578,0.7469,-0.2379,10.29,10.47,4230.3485,5774.4437,0.9171,10.29
+Eval_A_Original_Leaked2005,Tuned Ridge,Paddy (Rice),81,0.5135,0.3625,0.6021,0.0954,10.38,10.16,4160.2602,5406.0033,0.9279,10.38
+Eval_A_Original_Leaked2005,Random Forest,Blackgram (Urad),54,0.2148,0.0702,0.265,-0.9187,17.32,18.44,1461.336,1880.5368,0.8153,17.32
+Eval_A_Original_Leaked2005,Random Forest,Cotton,27,0.3672,0.1916,0.4378,-0.592,15.53,15.95,3129.4055,4050.1372,0.82,15.53
+Eval_A_Original_Leaked2005,Random Forest,Greengram (Moong),54,0.1721,0.0434,0.2083,-1.1392,16.08,16.52,1538.0098,1976.9144,0.7848,16.08
+Eval_A_Original_Leaked2005,Random Forest,Groundnut (Peanut),54,0.3099,0.1391,0.3729,-0.3152,12.73,13.28,2519.0406,3289.8223,0.8916,12.73
+Eval_A_Original_Leaked2005,Random Forest,Maize (Corn),54,0.6194,0.6473,0.8046,-0.4366,11.0,11.17,4504.9834,6157.1979,0.9058,11.0
+Eval_A_Original_Leaked2005,Random Forest,Paddy (Rice),81,0.5267,0.3807,0.617,0.05,10.65,10.42,4358.0086,5691.3527,0.92,10.65
+Eval_A_Original_Leaked2005,Extra Trees,Blackgram (Urad),54,0.2458,0.0868,0.2946,-1.3713,19.65,21.11,1654.5257,2087.1143,0.7725,19.65
+Eval_A_Original_Leaked2005,Extra Trees,Cotton,27,0.3563,0.1982,0.4453,-0.6468,14.58,15.47,3012.3669,4067.6437,0.8184,14.58
+Eval_A_Original_Leaked2005,Extra Trees,Greengram (Moong),54,0.1993,0.0526,0.2294,-1.5944,18.38,19.14,1762.0599,2160.355,0.743,18.38
+Eval_A_Original_Leaked2005,Extra Trees,Groundnut (Peanut),54,0.3253,0.1549,0.3935,-0.4645,13.29,13.94,2617.8203,3424.8127,0.8825,13.29
+Eval_A_Original_Leaked2005,Extra Trees,Maize (Corn),54,0.5803,0.6004,0.7748,-0.3324,10.16,10.46,4205.4098,5898.0629,0.9136,10.16
+Eval_A_Original_Leaked2005,Extra Trees,Paddy (Rice),81,0.5776,0.4551,0.6746,-0.1357,11.53,11.42,4787.6697,6210.3505,0.9048,11.53
+Eval_A_Original_Leaked2005,Gradient Boosting,Blackgram (Urad),54,0.2157,0.0696,0.2638,-0.9025,17.34,18.52,1453.2306,1880.9533,0.8152,17.34
+Eval_A_Original_Leaked2005,Gradient Boosting,Cotton,27,0.3712,0.1852,0.4304,-0.5388,15.52,16.12,3058.565,3897.3592,0.8333,15.52
+Eval_A_Original_Leaked2005,Gradient Boosting,Greengram (Moong),54,0.1686,0.0408,0.2021,-1.0132,15.79,16.19,1490.0872,1891.5133,0.803,15.79
+Eval_A_Original_Leaked2005,Gradient Boosting,Groundnut (Peanut),54,0.2929,0.1314,0.3624,-0.2422,11.96,12.55,2429.7778,3201.7614,0.8973,11.96
+Eval_A_Original_Leaked2005,Gradient Boosting,Maize (Corn),54,0.6364,0.6481,0.8051,-0.4384,11.41,11.48,4624.8313,6149.8631,0.906,11.41
+Eval_A_Original_Leaked2005,Gradient Boosting,Paddy (Rice),81,0.5147,0.3625,0.6021,0.0953,10.5,10.18,4228.8726,5499.3197,0.9253,10.5
+Eval_A_Original_Leaked2005,XGBoost,Blackgram (Urad),54,0.2202,0.0746,0.2731,-1.0377,17.7,18.91,1487.1113,1897.0903,0.8121,17.7
+Eval_A_Original_Leaked2005,XGBoost,Cotton,27,0.3525,0.1776,0.4215,-0.4757,14.77,15.31,2893.5502,3748.0666,0.8458,14.77
+Eval_A_Original_Leaked2005,XGBoost,Greengram (Moong),54,0.1695,0.0405,0.2013,-0.9974,15.92,16.27,1502.977,1916.2727,0.7978,15.92
+Eval_A_Original_Leaked2005,XGBoost,Groundnut (Peanut),54,0.2887,0.126,0.355,-0.1914,11.83,12.37,2344.1513,3083.7796,0.9047,11.83
+Eval_A_Original_Leaked2005,XGBoost,Maize (Corn),54,0.6357,0.6684,0.8176,-0.4834,11.26,11.46,4587.7459,6114.2797,0.9071,11.26
+Eval_A_Original_Leaked2005,XGBoost,Paddy (Rice),81,0.5361,0.3947,0.6283,0.015,10.87,10.6,4502.049,5884.3002,0.9145,10.87
+Eval_A_Original_Leaked2005,Tuned XGBoost,Blackgram (Urad),54,0.2183,0.0733,0.2708,-1.0046,17.48,18.75,1498.0136,1933.9966,0.8047,17.48
+Eval_A_Original_Leaked2005,Tuned XGBoost,Cotton,27,0.3464,0.1771,0.4208,-0.4709,14.54,15.04,2908.2604,3821.631,0.8397,14.54
+Eval_A_Original_Leaked2005,Tuned XGBoost,Greengram (Moong),54,0.1632,0.037,0.1925,-0.8262,15.24,15.67,1463.9663,1836.1944,0.8143,15.24
+Eval_A_Original_Leaked2005,Tuned XGBoost,Groundnut (Peanut),54,0.2765,0.1229,0.3506,-0.1622,11.28,11.85,2224.9304,2992.7411,0.9103,11.28
+Eval_A_Original_Leaked2005,Tuned XGBoost,Maize (Corn),54,0.6642,0.7249,0.8514,-0.6087,11.83,11.98,4737.126,6262.6459,0.9025,11.83
+Eval_A_Original_Leaked2005,Tuned XGBoost,Paddy (Rice),81,0.5196,0.3587,0.5989,0.1047,10.51,10.28,4215.1214,5405.6708,0.9279,10.51
+Eval_B_LeakageFree,Linear Regression (Ridge),Blackgram (Urad),54,0.2171,0.0691,0.2628,-0.8876,17.34,18.64,1459.0576,1880.6806,0.8153,17.34
+Eval_B_LeakageFree,Linear Regression (Ridge),Cotton,27,0.3306,0.1613,0.4016,-0.3395,14.07,14.36,2770.6914,3681.3877,0.8513,14.07
+Eval_B_LeakageFree,Linear Regression (Ridge),Greengram (Moong),54,0.1857,0.0456,0.2135,-1.247,17.11,17.83,1646.2244,2041.8096,0.7704,17.11
+Eval_B_LeakageFree,Linear Regression (Ridge),Groundnut (Peanut),54,0.2663,0.1125,0.3354,-0.0636,11.09,11.41,2156.0082,2896.2788,0.916,11.09
+Eval_B_LeakageFree,Linear Regression (Ridge),Maize (Corn),54,0.5756,0.5539,0.7442,-0.2292,10.17,10.38,4203.0669,5770.8142,0.9172,10.17
+Eval_B_LeakageFree,Linear Regression (Ridge),Paddy (Rice),81,0.5175,0.3662,0.6051,0.0861,10.41,10.24,4198.3538,5438.7906,0.927,10.41
+Eval_B_LeakageFree,Tuned Ridge,Blackgram (Urad),54,0.2171,0.0691,0.2628,-0.8876,17.34,18.64,1459.0576,1880.6806,0.8153,17.34
+Eval_B_LeakageFree,Tuned Ridge,Cotton,27,0.3306,0.1613,0.4016,-0.3395,14.07,14.36,2770.6914,3681.3877,0.8513,14.07
+Eval_B_LeakageFree,Tuned Ridge,Greengram (Moong),54,0.1857,0.0456,0.2135,-1.247,17.11,17.83,1646.2244,2041.8096,0.7704,17.11
+Eval_B_LeakageFree,Tuned Ridge,Groundnut (Peanut),54,0.2663,0.1125,0.3354,-0.0636,11.09,11.41,2156.0082,2896.2788,0.916,11.09
+Eval_B_LeakageFree,Tuned Ridge,Maize (Corn),54,0.5756,0.5539,0.7442,-0.2292,10.17,10.38,4203.0669,5770.8142,0.9172,10.17
+Eval_B_LeakageFree,Tuned Ridge,Paddy (Rice),81,0.5175,0.3662,0.6051,0.0861,10.41,10.24,4198.3538,5438.7906,0.927,10.41
+Eval_B_LeakageFree,Random Forest,Blackgram (Urad),54,0.2542,0.0968,0.3111,-1.6457,20.17,21.83,1746.8776,2291.6678,0.7257,20.17
+Eval_B_LeakageFree,Random Forest,Cotton,27,0.3781,0.2108,0.4591,-0.7511,15.49,16.42,3310.3667,4405.2148,0.787,15.49
+Eval_B_LeakageFree,Random Forest,Greengram (Moong),54,0.1894,0.0482,0.2196,-1.3779,17.62,18.19,1672.2033,2061.3797,0.766,17.62
+Eval_B_LeakageFree,Random Forest,Groundnut (Peanut),54,0.319,0.1475,0.3841,-0.3951,13.02,13.67,2572.9166,3390.4951,0.8849,13.02
+Eval_B_LeakageFree,Random Forest,Maize (Corn),54,0.5989,0.6111,0.7818,-0.3563,10.61,10.8,4328.2277,5908.6035,0.9132,10.61
+Eval_B_LeakageFree,Random Forest,Paddy (Rice),81,0.5398,0.3949,0.6284,0.0144,10.78,10.68,4478.2115,5783.5709,0.9174,10.78
+Eval_B_LeakageFree,Extra Trees,Blackgram (Urad),54,0.2454,0.0874,0.2956,-1.3877,19.6,21.07,1641.4773,2071.4012,0.7759,19.6
+Eval_B_LeakageFree,Extra Trees,Cotton,27,0.3782,0.2204,0.4694,-0.8307,15.29,16.42,3174.2494,4329.6817,0.7943,15.29
+Eval_B_LeakageFree,Extra Trees,Greengram (Moong),54,0.2002,0.0558,0.2362,-1.7512,18.42,19.22,1778.0305,2222.5287,0.728,18.42
+Eval_B_LeakageFree,Extra Trees,Groundnut (Peanut),54,0.3272,0.1578,0.3972,-0.4917,13.34,14.02,2643.8542,3526.2138,0.8754,13.34
+Eval_B_LeakageFree,Extra Trees,Maize (Corn),54,0.6067,0.6191,0.7868,-0.3739,10.6,10.94,4455.1328,6102.0933,0.9075,10.6
+Eval_B_LeakageFree,Extra Trees,Paddy (Rice),81,0.5622,0.4323,0.6575,-0.0789,11.18,11.12,4670.4966,6142.5158,0.9069,11.18
+Eval_B_LeakageFree,Gradient Boosting,Blackgram (Urad),54,0.2242,0.0751,0.274,-1.0516,18.0,19.25,1538.5823,2002.0326,0.7907,18.0
+Eval_B_LeakageFree,Gradient Boosting,Cotton,27,0.3342,0.1626,0.4032,-0.3505,13.93,14.51,2835.8688,3756.7398,0.8451,13.93
+Eval_B_LeakageFree,Gradient Boosting,Greengram (Moong),54,0.1811,0.0452,0.2126,-1.2283,16.96,17.39,1624.9088,2030.1873,0.773,16.96
+Eval_B_LeakageFree,Gradient Boosting,Groundnut (Peanut),54,0.3023,0.1385,0.3722,-0.31,12.46,12.96,2399.7866,3155.802,0.9002,12.46
+Eval_B_LeakageFree,Gradient Boosting,Maize (Corn),54,0.6774,0.7155,0.8459,-0.5878,12.18,12.22,4879.0892,6351.058,0.8998,12.18
+Eval_B_LeakageFree,Gradient Boosting,Paddy (Rice),81,0.5368,0.4025,0.6344,-0.0044,10.87,10.62,4477.7021,5890.4665,0.9143,10.87
+Eval_B_LeakageFree,XGBoost,Blackgram (Urad),54,0.1944,0.0586,0.242,-0.6005,16.39,16.69,1188.6925,1541.9535,0.8758,16.39
+Eval_B_LeakageFree,XGBoost,Cotton,27,0.4445,0.3792,0.6158,-2.15,18.8,19.3,3395.1749,4417.2486,0.7858,18.8
+Eval_B_LeakageFree,XGBoost,Greengram (Moong),54,0.1862,0.045,0.2121,-1.2181,17.44,17.88,1673.3746,2052.3597,0.7681,17.44
+Eval_B_LeakageFree,XGBoost,Groundnut (Peanut),54,0.3053,0.1406,0.3749,-0.3293,12.59,13.08,2414.9778,3188.4546,0.8982,12.59
+Eval_B_LeakageFree,XGBoost,Maize (Corn),54,0.6691,0.7103,0.8428,-0.5763,11.98,12.07,4857.8826,6489.3179,0.8953,11.98
+Eval_B_LeakageFree,XGBoost,Paddy (Rice),81,0.5311,0.3765,0.6136,0.0605,10.66,10.5,4399.0827,5656.7032,0.921,10.66
+Eval_B_LeakageFree,Tuned XGBoost,Blackgram (Urad),54,0.1909,0.055,0.2345,-0.5029,16.22,16.39,1202.5097,1504.8595,0.8817,16.22
+Eval_B_LeakageFree,Tuned XGBoost,Cotton,27,0.4257,0.2815,0.5306,-1.3386,17.8,18.49,3374.1798,4314.6532,0.7957,17.8
+Eval_B_LeakageFree,Tuned XGBoost,Greengram (Moong),54,0.1758,0.0406,0.2016,-1.0035,16.49,16.88,1556.159,1935.1657,0.7938,16.49
+Eval_B_LeakageFree,Tuned XGBoost,Groundnut (Peanut),54,0.3141,0.1497,0.387,-0.416,12.75,13.46,2534.7507,3363.3282,0.8867,12.75
+Eval_B_LeakageFree,Tuned XGBoost,Maize (Corn),54,0.6419,0.6999,0.8366,-0.5533,11.38,11.58,4531.3689,6080.9495,0.9081,11.38
+Eval_B_LeakageFree,Tuned XGBoost,Paddy (Rice),81,0.5407,0.3942,0.6279,0.0162,10.89,10.69,4492.9136,5787.9323,0.9173,10.89

@@ -23,8 +23,9 @@ if str(backend_dir) not in sys.path:
 
 from app.ml.preprocessor import prepare_experiment_data
 
-RESEARCH_SHAP_DIR = Path(r"D:\FPO_AI\research_outputs\shap")
-MODELS_LATEST_DIR = Path(r"D:\FPO_AI\models\latest")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+RESEARCH_SHAP_DIR = REPO_ROOT / "research_outputs" / "shap"
+MODELS_LATEST_DIR = REPO_ROOT / "models" / "latest"
 
 
 class FarmShapExplainer:

@@ -100,3 +100,61 @@ def test_get_predictions_list_and_detail():
     detail_data = detail_res.json()
     assert detail_data["id"] == created_id
     assert detail_data["user_id"] == "usr_lookup_test"
+
+
+def test_prediction_interval_90_conformal_bounds():
+    """Verify POST /api/v1/predictions returns valid 90% split-conformal interval."""
+    payload = {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kuruvai",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 980.0,
+        "soil_nitrogen": 240.0,
+    }
+    res = client.post("/api/v1/predictions", json=payload)
+    assert res.status_code == 200
+    data = res.json()
+    pi = data["prediction_interval"]
+    assert pi is not None
+    assert pi["confidence_level"] == 0.90
+    assert pi["scope"] == "per-crop"
+    assert pi["calibration_samples"] >= 10
+    assert pi["yield_lower_t_per_ha"] <= data["predicted_yield_t_per_ha"] <= pi["yield_upper_t_per_ha"]
+    assert pi["production_lower_tonnes"] == round(pi["yield_lower_t_per_ha"] * 3.0, 2)
+    assert pi["production_upper_tonnes"] == round(pi["yield_upper_t_per_ha"] * 3.0, 2)
+
+
+def test_simulate_prediction_stateless_and_six_crops():
+    """Verify POST /api/v1/predictions/simulate returns 6 crop comparisons with zero DB writes."""
+    before_count = client.get("/api/v1/predictions?limit=100").json()["count"]
+
+    payload = {
+        "state": "Tamil Nadu",
+        "district": "Thanjavur",
+        "crop": "Paddy (Rice)",
+        "season": "Kuruvai",
+        "cultivated_area_ha": 3.0,
+        "rainfall_mm": 980.0,
+        "soil_nitrogen": 240.0,
+        "soil_ph": 6.8,
+        "user_id": "usr_sim_test",
+    }
+    res = client.post("/api/v1/predictions/simulate", json=payload)
+    assert res.status_code == 200, f"Error: {res.text}"
+    data = res.json()
+
+    # Zero DB persistence check
+    after_count = client.get("/api/v1/predictions?limit=100").json()["count"]
+    assert after_count == before_count
+
+    # 6 distinct crop comparisons with realistic crop-specific lags (Blackgram < Paddy)
+    comps = data["crop_comparisons"]
+    assert len(comps) == 6
+    assert sum(1 for c in comps if c["is_selected"]) == 1
+    by_crop = {c["crop"]: c for c in comps}
+    assert by_crop["Blackgram (Urad)"]["predicted_yield_t_per_ha"] < by_crop["Paddy (Rice)"]["predicted_yield_t_per_ha"]
+    for c in comps:
+        assert c["yield_lower_t_per_ha"] <= c["predicted_yield_t_per_ha"] <= c["yield_upper_t_per_ha"]
+

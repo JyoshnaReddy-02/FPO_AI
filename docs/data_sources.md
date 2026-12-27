@@ -1,7 +1,9 @@
 # FPO AI: Authoritative Data Sources & Provenance Documentation
 
 ## Overview
-The FPO AI research platform relies on public datasets from official Indian government and scientific repositories. In compliance with open research guidelines, all source provenance, licensing, spatial-temporal levels, and transformations are documented here.
+The FPO AI research platform is designed around public datasets from official Indian government and scientific repositories. In compliance with open research guidelines, all target source provenance, licensing, spatial-temporal levels, and transformations are documented here.
+
+> **Transparency Note (Bundled Pilot Data):** The bundled CSV files currently stored under `data/raw/` (`ogd_crop_production.csv`, `imd_weather_series.csv`, `soil_health_card.csv`, and `hces_demand_benchmarks.csv`) are **synthetically generated pilot datasets** created by `backend/app/ml/data_pipeline.py` (`generate_authoritative_raw_datasets()`, `np.random.seed(42)`) to align with the public schemas below. Real AGMARKNET price arrival data is not yet bundled.
 
 ## 1. Crop Production & Area Statistics
 * **Source Organization**: Directorate of Economics and Statistics (DES), Ministry of Agriculture and Farmers Welfare (DA&FW), Government of India.

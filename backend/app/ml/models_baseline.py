@@ -30,8 +30,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from app.ml.preprocessor import prepare_experiment_data, TARGET_COL
 
-MODELS_V1_DIR = Path(r"D:\FPO_AI\models\v1")
-RESEARCH_METRICS_DIR = Path(r"D:\FPO_AI\research_outputs\metrics")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+MODELS_V1_DIR = REPO_ROOT / "models" / "v1"
+RESEARCH_METRICS_DIR = REPO_ROOT / "research_outputs" / "metrics"
 
 
 def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:

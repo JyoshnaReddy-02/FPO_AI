@@ -1,0 +1,36 @@
+raw_feature,feature,mean_abs_shap_t_ha
+hist_yield_lag_mean,Hist. Yield 3-Yr Lag Mean,0.6835771083557042
+crop_Paddy (Rice),Crop: Paddy (Rice),0.5317277302072524
+crop_Maize (Corn),Crop: Maize (Corn),0.494552719207014
+crop_Greengram (Moong),Crop: Greengram (Moong),0.27834218039490594
+crop_Blackgram (Urad),Crop: Blackgram (Urad),0.25869501640550463
+crop_Groundnut (Peanut),Crop: Groundnut (Peanut),0.10270265544045432
+rainfall_mm,Rainfall (mm),0.07053801283260433
+season_Kharif,Season: Kharif,0.06767164761155174
+crop_Cotton,Crop: Cotton,0.06743047090086284
+temp_max_c,Max Temp (°C),0.05970693938300693
+season_Rabi,Season: Rabi,0.056596515888253256
+season_Summer,Season: Summer,0.054149298432117875
+season_Kuruvai,Season: Kuruvai,0.034479097125863827
+temp_min_c,Min Temp (°C),0.027704726396983327
+season_Samba,Season: Samba,0.021710471003923263
+humidity_pct,Humidity (%),0.01760799665885369
+hist_yield_lag_std,Hist. Yield 3-Yr Lag Std,0.01247863100644018
+soil_oc_pct,Soil Organic Carbon (%),0.0123495141655615
+state_Tamil Nadu,State: Tamil Nadu,0.008430063742667686
+district_Salem,District: Salem,0.007895158039201803
+soil_phosphorus,Soil Phosphorus (kg/ha),0.006005868577314651
+cultivated_area_ha,Cultivated Area (ha),0.005506390910075508
+soil_potassium,Soil Potassium (kg/ha),0.005334037920255382
+soil_ph,Soil pH,0.004863736487278798
+soil_nitrogen,Soil Nitrogen (kg/ha),0.004292016292722591
+state_Andhra Pradesh,State: Andhra Pradesh,0.004078972834497078
+district_East Godavari,District: East Godavari,0.0027942778999539737
+district_Madurai,District: Madurai,0.0016286102201041675
+district_Thanjavur,District: Thanjavur,0.0015997654882955927
+state_Karnataka,State: Karnataka,0.0013592439020247856
+district_Mandya,District: Mandya,0.001359243902024761
+district_Tiruvarur,District: Tiruvarur,0.0011622779673432103
+district_Coimbatore,District: Coimbatore,0.00111597793431764
+district_Anantapur,District: Anantapur,0.0006661714643616514
+district_Nagapattinam,District: Nagapattinam,0.00037518327217864335

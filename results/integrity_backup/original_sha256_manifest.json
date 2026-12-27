@@ -1,0 +1,114 @@
+{
+  "data\\local_app_db.json": {
+    "size": 87368,
+    "sha256": "124b25b1391af536c5db1875f80fd8d4177043deecbec7bd366ecfa4c68e97a4"
+  },
+  "data\\metadata\\data_dictionary.md": {
+    "size": 3441,
+    "sha256": "d19b74912be98ac566212961a680c390b5ac76291ef5a3c3bd1868462d11e071"
+  },
+  "data\\metadata\\provenance.json": {
+    "size": 3858,
+    "sha256": "e26f7a4b4e6c013201c1ec71d8821ca4d6f1f7c0be08c05604e08ed150dff633"
+  },
+  "data\\metadata\\quality_report.md": {
+    "size": 1088,
+    "sha256": "350adaa03242d78cc3fe7d702398afb6f6d71639de5019faf3177f6753e372c0"
+  },
+  "data\\processed\\crop_yield_processed.csv": {
+    "size": 354648,
+    "sha256": "c03dd831bda36513c7c4893b3ec29db9a75ef4071737192ed0ef0f80bfff6feb"
+  },
+  "data\\raw\\hces_demand_benchmarks.csv": {
+    "size": 5864,
+    "sha256": "91963e54d69245e9a9995a89a7be019c64435c02932a94e62e2b1b865ddef0f5"
+  },
+  "data\\raw\\imd_weather_series.csv": {
+    "size": 70600,
+    "sha256": "c33e52247ed77d460982414980e9680cb1fb07e46c140b464667389343815854"
+  },
+  "data\\raw\\ogd_crop_production.csv": {
+    "size": 191895,
+    "sha256": "d91996c9b43f62034129483cec3be4ed09c64c2f55dd10fa5e3d3337cce3160a"
+  },
+  "data\\raw\\soil_health_card.csv": {
+    "size": 872,
+    "sha256": "5ff9cc36db9fb9eb9a122b3cd1d8957597143c2c54276af576a1924d34e6dad7"
+  },
+  "models\\latest\\background_X.npy": {
+    "size": 56128,
+    "sha256": "9cc949a05c50bb2adc1e69286caadb174cba9029b5a436b48e1b4de5e3753ae3"
+  },
+  "models\\latest\\feature_schema.json": {
+    "size": 1295,
+    "sha256": "b5d688f6792fe3baa66d6b51bbee7873e612457ee38c4b774c64dce4d42b929b"
+  },
+  "models\\latest\\metadata.json": {
+    "size": 846,
+    "sha256": "9ff81298a67b9f2a9ae196279154a79454a8b902206e63e6c17bccde42d4ebff"
+  },
+  "models\\latest\\metrics.json": {
+    "size": 118,
+    "sha256": "3c58809892169b93886b5a19f1d82425a861f130441daede721a5501ebe8c527"
+  },
+  "models\\latest\\model.joblib": {
+    "size": 203068,
+    "sha256": "05ccb228ce612b22cfa60ad8f9e74e271e38e10ccab7ab5b04037b9e67eadee9"
+  },
+  "models\\latest\\model.pkl": {
+    "size": 6050,
+    "sha256": "aa5d9f32c1e6581a0ae6ad0b41009202563eafd2b27a04bc60043428126ee7f9"
+  },
+  "models\\latest\\shap_explainer.joblib": {
+    "size": 2,
+    "sha256": "057cbbfb4f5936e7b5e66856bf25d1fb46a0413143c0e7528ba137d2c2d024d1"
+  },
+  "models\\v1\\baseline_champion.joblib": {
+    "size": 5820,
+    "sha256": "3d70e1c494e23ac175e39613ac4a15060f4b08615f3bf2e331c0e9ac61c415d7"
+  },
+  "models\\v2\\model_champion.joblib": {
+    "size": 203068,
+    "sha256": "05ccb228ce612b22cfa60ad8f9e74e271e38e10ccab7ab5b04037b9e67eadee9"
+  },
+  "models\\v2\\model_v2.joblib": {
+    "size": 6050,
+    "sha256": "aa5d9f32c1e6581a0ae6ad0b41009202563eafd2b27a04bc60043428126ee7f9"
+  },
+  "research_outputs\\experiments\\feature_ablation.csv": {
+    "size": 866,
+    "sha256": "b93e3633214ba48f83b97929bf462e98c62ad5e455a4d7c6ae4bb35a50125343"
+  },
+  "research_outputs\\experiments\\feature_ablation_results.csv": {
+    "size": 1225,
+    "sha256": "9a6f2a0d05242030abe59ca75bb218343e30197deb1cbd56d8ecc6af17fb8ef1"
+  },
+  "research_outputs\\experiments\\global_vs_cropspecific.csv": {
+    "size": 520,
+    "sha256": "aa4676e5b85c583602f534e3f9b4e3dc808e282dc2c50eccf0410f37bb6b3103"
+  },
+  "research_outputs\\experiments\\hyperparameter_tuning.json": {
+    "size": 10530,
+    "sha256": "52a0cd8581aef0a451291e87a68d8eb38cb12f6a1c5fce127be946c52471827e"
+  },
+  "research_outputs\\metrics\\baseline_comparison.csv": {
+    "size": 468,
+    "sha256": "ddcab74fc153f8f5ea44064d2cd1b7699d36c24d22d0bc48d798df2e31db2ad4"
+  },
+  "research_outputs\\metrics\\baseline_metrics.json": {
+    "size": 1502,
+    "sha256": "323eadfecdc6c3674f2e1a6ca84fffd846051d2010dd2225318cbb87aff488df"
+  },
+  "research_outputs\\metrics\\tuned_metrics.json": {
+    "size": 846,
+    "sha256": "9ff81298a67b9f2a9ae196279154a79454a8b902206e63e6c17bccde42d4ebff"
+  },
+  "research_outputs\\shap\\global_feature_importance.json": {
+    "size": 3447,
+    "sha256": "929da2d9c7b3a7f47cd2b72d1ff420cdf425d1924dd579fb5b7af09c013db041"
+  },
+  "research_outputs\\shap\\global_importance.csv": {
+    "size": 1376,
+    "sha256": "633a2f706ca9e1e11042604af2245f75a7181643ba496ee7dbdc798cdb7ac80f"
+  }
+}

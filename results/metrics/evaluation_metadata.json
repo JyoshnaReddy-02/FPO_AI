@@ -1,0 +1,76 @@
+{
+  "leakage_audit": {
+    "year_2005_total_rows": 108,
+    "year_2005_exact_lag_eq_target": 108,
+    "post_2005_total_rows": 1944,
+    "post_2005_coincidental_matches": 2
+  },
+  "eval_a_tuned_ridge_alpha": 0.01,
+  "eval_a_alpha_curve": [
+    {
+      "alpha": 0.01,
+      "val_rmse": 0.4351
+    },
+    {
+      "alpha": 0.1,
+      "val_rmse": 0.4352
+    },
+    {
+      "alpha": 0.5,
+      "val_rmse": 0.4357
+    },
+    {
+      "alpha": 1.0,
+      "val_rmse": 0.4363
+    },
+    {
+      "alpha": 5.0,
+      "val_rmse": 0.4395
+    },
+    {
+      "alpha": 10.0,
+      "val_rmse": 0.4404
+    }
+  ],
+  "eval_b_tuned_ridge_alpha": 1.0,
+  "eval_b_alpha_curve": [
+    {
+      "alpha": 0.01,
+      "val_rmse": 0.4348
+    },
+    {
+      "alpha": 0.1,
+      "val_rmse": 0.4341
+    },
+    {
+      "alpha": 0.5,
+      "val_rmse": 0.4325
+    },
+    {
+      "alpha": 1.0,
+      "val_rmse": 0.4323
+    },
+    {
+      "alpha": 5.0,
+      "val_rmse": 0.4367
+    },
+    {
+      "alpha": 10.0,
+      "val_rmse": 0.4387
+    },
+    {
+      "alpha": 25.0,
+      "val_rmse": 0.4381
+    },
+    {
+      "alpha": 50.0,
+      "val_rmse": 0.4365
+    }
+  ],
+  "best_yield_model_eval_b": "Linear Regression (Ridge)",
+  "best_supply_model_eval_b": "Linear Regression (Ridge)",
+  "yield_test_min_actual": 0.7338,
+  "yield_test_max_actual": 7.4584,
+  "prod_test_min_actual": 1522.8,
+  "prod_test_max_actual": 85527.7
+}

@@ -32,11 +32,11 @@ export const Footer = () => {
               <span>Data Provenance</span>
             </h4>
             <ul className="space-y-1.5 text-slate-400 text-[11px]">
-              <li>• India OGD / data.gov.in (District Crop Statistics)</li>
-              <li>• India Meteorological Dept (IMD Gridded Rainfall)</li>
-              <li>• National Soil Health Card (DAC&FW / NRSC)</li>
-              <li>• AGMARKNET (Daily Market Arrivals & Modal Prices)</li>
-              <li>• NSSO / HCES 2023–24 (Demand Consumption Metrics)</li>
+              <li>• Public-schema-aligned synthetic pilot dataset</li>
+              <li>• Crop Schema: India OGD / data.gov.in</li>
+              <li>• Weather Schema: IMD Gridded Rainfall</li>
+              <li>• Soil Schema: Soil Health Card (DAC&amp;FW)</li>
+              <li>• Demand Benchmark: NSSO / HCES 2023–24</li>
             </ul>
           </div>
 
@@ -47,11 +47,11 @@ export const Footer = () => {
               <span>Explainable AI Stack</span>
             </h4>
             <ul className="space-y-1.5 text-slate-400 text-[11px]">
-              <li>• SHAP TreeExplainer & KernelExplainer</li>
+              <li>• SHAP LinearExplainer (served Ridge model)</li>
+              <li>• Per-Crop Split-Conformal 90% Intervals</li>
               <li>• Unit Conversion: Production / Area → Tonnes/Ha</li>
-              <li>• Time-Aware Cross Validation Splits</li>
-              <li>• Zero Temporal Data Leakage Auditing</li>
-              <li>• Multi-Crop & Crop-Specific Comparative Baselines</li>
+              <li>• Chronological Train / Val / Test Splits</li>
+              <li>• Leakage Sensitivity Audit (incl. vs excl. 2005)</li>
             </ul>
           </div>
 
@@ -62,7 +62,7 @@ export const Footer = () => {
               <span>Transparent Disclaimers</span>
             </h4>
             <div className="p-2.5 rounded bg-slate-800/60 border border-slate-700/60 text-[11px] text-slate-300 leading-normal">
-              <strong>Mandatory Notice:</strong> Demand numbers are strictly designated as <em>"Estimated Demand"</em>. Surplus/shortage alerts represent probabilistic <em>"Potential Risk"</em> indicators designed for FPO planning, not financial guarantees.
+              <strong>Mandatory Notice:</strong> Demand uses rule-based benchmarks labeled <em>&quot;Estimated Demand&quot;</em>, and surplus/shortage alerts use ±15% threshold rules. Crop price prediction is not yet implemented. Bundled datasets are synthetic pilot data for planning &amp; research demonstration, not financial guarantees.
             </div>
           </div>
         </div>

@@ -47,6 +47,18 @@ class PredictionExplanationResponse(BaseModel):
     explanations: MultilingualNarrative
 
 
+class PredictionInterval(BaseModel):
+    confidence_level: float = 0.90
+    yield_lower_t_per_ha: float
+    yield_upper_t_per_ha: float
+    half_width_t_per_ha: float
+    production_lower_tonnes: float
+    production_upper_tonnes: float
+    scope: str = Field(..., description="per-crop | global")
+    calibration_samples: int
+    method: str = "Split Conformal (2019-2020 validation residuals)"
+
+
 class PredictionResponse(BaseModel):
     id: str
     user_id: str
@@ -65,5 +77,38 @@ class PredictionResponse(BaseModel):
     demand_methodology_label: str = "Estimated Demand (HCES 2023-24)"
     model_version: str
     feature_snapshot: Dict[str, Any]
+    prediction_interval: Optional[PredictionInterval] = None
     explanation: PredictionExplanationResponse
     created_at: str
+
+
+class CropSimulationOption(BaseModel):
+    crop: str
+    predicted_yield_t_per_ha: float
+    yield_lower_t_per_ha: float
+    yield_upper_t_per_ha: float
+    predicted_production_tonnes: float
+    estimated_demand_tonnes: float
+    risk_status: str
+    risk_percentage: float
+    is_selected: bool
+
+
+class SimulationResponse(BaseModel):
+    state: str
+    district: str
+    crop: str
+    season: str
+    cultivated_area_ha: float
+    predicted_yield_t_per_ha: float
+    predicted_production_tonnes: float
+    estimated_demand_tonnes: float
+    potential_surplus_tonnes: float
+    risk_status: str
+    risk_percentage: float
+    model_version: str
+    feature_snapshot: Dict[str, Any]
+    prediction_interval: PredictionInterval
+    explanation: PredictionExplanationResponse
+    crop_comparisons: List[CropSimulationOption]
+

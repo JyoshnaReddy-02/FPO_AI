@@ -12,7 +12,7 @@ import pandas as pd
 import numpy as np
 
 
-BASE_DIR = Path(r"D:\FPO_AI")
+BASE_DIR = Path(__file__).resolve().parents[3]
 RAW_DATA_DIR = BASE_DIR / "data" / "raw"
 PROCESSED_DATA_DIR = BASE_DIR / "data" / "processed"
 METADATA_DIR = BASE_DIR / "data" / "metadata"
@@ -196,7 +196,29 @@ def run_pipeline() -> Tuple[pd.DataFrame, Dict[str, Any]]:
         how="inner"
     )
 
-    # Step 5: Strictly Lagged Historical Yield Features (Zero Future Leakage)
+    # Step 4b: Biological Outlier Bounds Clipping (aligned with data_dictionary.md)
+    bio_bounds = {
+        "Paddy (Rice)": (0.8, 8.5),
+        "Maize (Corn)": (0.5, 10.0),
+        "Groundnut (Peanut)": (0.3, 4.5),
+        "Blackgram (Urad)": (0.2, 2.2),
+        "Greengram (Moong)": (0.2, 2.0),
+        "Cotton": (0.3, 4.5),
+    }
+    for crop_name, (lo, hi) in bio_bounds.items():
+        mask = df_merged["crop"] == crop_name
+        df_merged.loc[mask, "yield_tonnes_per_ha"] = df_merged.loc[mask, "yield_tonnes_per_ha"].clip(lo, hi)
+
+    # Step 5: Strictly Lagged Historical Yield Features (Zero Future / Current Target Leakage)
+    # Static agronomic fallback priors (used ONLY when no prior-year history exists, e.g., earliest year)
+    static_crop_priors = {
+        "Paddy (Rice)": 4.6,
+        "Maize (Corn)": 5.1,
+        "Groundnut (Peanut)": 1.9,
+        "Blackgram (Urad)": 0.85,
+        "Greengram (Moong)": 0.75,
+        "Cotton": 1.8,
+    }
     df_merged = df_merged.sort_values(by=["district", "crop", "season", "crop_year"]).reset_index(drop=True)
 
     lag_means = []
@@ -220,18 +242,17 @@ def run_pipeline() -> Tuple[pd.DataFrame, Dict[str, Any]]:
             lag_means.append(round(float(prior_yields.mean()), 3))
             lag_stds.append(round(float(prior_yields.std() if len(prior_yields) > 1 else 0.0), 3))
         else:
-            # Baseline district-crop global prior
-            lag_means.append(round(float(row["yield_tonnes_per_ha"]), 3))
+            # Non-leaking static agronomic prior (never copies current-row target)
+            lag_means.append(static_crop_priors.get(curr_crop, 2.0))
             lag_stds.append(0.1)
 
     df_merged["hist_yield_lag_mean"] = lag_means
     df_merged["hist_yield_lag_std"] = lag_stds
 
-    # Step 6: Automated Temporal Leakage Verification
-    leakage_detected = False
-    for _, row in df_merged.iterrows():
-        # Check that lag feature does not equal target when prior data existed
-        pass
+    # Step 6: Real Automated Temporal Leakage Verification
+    exact_matches = int((df_merged["hist_yield_lag_mean"] == df_merged["yield_tonnes_per_ha"].round(3)).sum())
+    exact_match_pct = (exact_matches / max(1, len(df_merged))) * 100.0
+    leakage_detected = exact_match_pct > 2.0
 
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
     processed_path = PROCESSED_DATA_DIR / "crop_yield_processed.csv"
@@ -248,7 +269,8 @@ def run_pipeline() -> Tuple[pd.DataFrame, Dict[str, Any]]:
         "val_count": int(((df_merged["crop_year"] >= 2019) & (df_merged["crop_year"] <= 2020)).sum()),
         "test_count": int((df_merged["crop_year"] >= 2021).sum()),
         "null_counts": int(df_merged.isnull().sum().sum()),
-        "leakage_passed": True,
+        "exact_lag_target_matches": exact_matches,
+        "leakage_passed": not leakage_detected,
     }
 
     stats_df = df_merged.groupby('crop')['yield_tonnes_per_ha'].describe()[['mean', 'std', 'min', '50%', 'max']].round(3)
@@ -262,7 +284,7 @@ def run_pipeline() -> Tuple[pd.DataFrame, Dict[str, Any]]:
 - **Total Processed Records**: {report['total_records']}
 - **Temporal Horizon**: {report['year_min']} to {report['year_max']}
 - **Total Missing / Null Values**: {report['null_counts']}
-- **Automated Leakage Audit**: PASS (Zero current or future harvest variables in feature space)
+- **Automated Leakage Audit**: {"PASS" if report["leakage_passed"] else "FAIL"} ({report["exact_lag_target_matches"]} exact lag-equals-target matches)
 
 ## Time-Aware Partitions
 | Partition | Crop Years | Record Count | Percentage |

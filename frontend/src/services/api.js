@@ -2,7 +2,7 @@
  * API Client for FPO AI Backend
  */
 
-const API_BASE = 'http://localhost:8000/api/v1';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 
 export async function fetchHealth() {
   const res = await fetch(`${API_BASE}/health`);
@@ -19,6 +19,19 @@ export async function submitPrediction(payload) {
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(errorData.detail || 'Prediction failed');
+  }
+  return res.json();
+}
+
+export async function simulatePrediction(payload) {
+  const res = await fetch(`${API_BASE}/predictions/simulate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || 'Simulation failed');
   }
   return res.json();
 }
@@ -124,5 +137,27 @@ export async function fetchAdminActivityLogs(limit = 50) {
 export async function fetchAdminOverview() {
   const res = await fetch(`${API_BASE}/admin/overview`);
   if (!res.ok) throw new Error('Failed to fetch admin overview');
+  return res.json();
+}
+
+export async function fetchAdminUsers() {
+  const res = await fetch(`${API_BASE}/admin/users`);
+  if (!res.ok) throw new Error('Failed to fetch admin user directory');
+  return res.json();
+}
+
+export async function exportAdminUsersCsv() {
+  const res = await fetch(`${API_BASE}/admin/users/export`);
+  if (!res.ok) throw new Error('Failed to export user CSV');
+  return res.blob();
+}
+
+export async function syncAdminUsers(users) {
+  const res = await fetch(`${API_BASE}/admin/users/sync`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(users),
+  });
+  if (!res.ok) throw new Error('Failed to sync users');
   return res.json();
 }
